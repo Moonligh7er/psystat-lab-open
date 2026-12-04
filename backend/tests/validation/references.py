@@ -95,6 +95,25 @@ INDEP_T_P_VALUE = Reference(
     tolerance_rel=1e-9,
 )
 
+# Welch's t-test (the app's default) on the same data. Computed with statsmodels, an
+# implementation independent of the scipy call the endpoint makes; R's t.test() default
+# (var.equal = FALSE) uses the same Welch–Satterthwaite formula. Equal group sizes, so t
+# matches the pooled test while df and p differ.
+WELCH_T_P_VALUE = Reference(
+    value=0.00045748230461113763,
+    source="statsmodels 0.14 CompareMeans.ttest_ind(usevar='unequal')",
+    kind="scipy-ref",
+    citation="statsmodels.stats.weightstats.CompareMeans.ttest_ind(usevar='unequal'); same formula as R stats::t.test default",
+    tolerance_rel=1e-8,
+)
+WELCH_DF = Reference(
+    value=11.858869650441031,
+    source="statsmodels 0.14 (Welch–Satterthwaite df)",
+    kind="analytical",
+    citation="df = (s1²/n1 + s2²/n2)² / [(s1²/n1)²/(n1−1) + (s2²/n2)²/(n2−1)]",
+    tolerance_rel=1e-10,
+)
+
 
 # ═════════════════════════════════════════════════════════════════════════════
 # Paired t-test — scipy reference on Rosner Ex. 8.14 data

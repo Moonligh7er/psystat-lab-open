@@ -44,6 +44,32 @@ class TestTTest:
         # Equal groups produce NaN p-value (sanitized to None)
         assert data["p_value"] is None or data["p_value"] == 1.0
 
+    def test_welch_is_default_and_student_is_optional(self):
+        from scipy import stats as sp
+        g1 = [10.1, 11.4, 9.8, 10.9, 10.3, 11.0]
+        g2 = [8.0, 14.5, 6.2, 16.1, 9.9, 12.7, 5.5, 15.0, 11.3, 7.4]  # much wider spread
+        welch = client.post("/api/stats/t-test", json={"group1": g1, "group2": g2}).json()
+        student = client.post("/api/stats/t-test", json={"group1": g1, "group2": g2, "equal_var": True}).json()
+        assert welch["method"].startswith("Welch") and welch["equal_var"] is False
+        assert student["method"].startswith("Student") and student["equal_var"] is True
+        assert welch["p_value"] == pytest.approx(sp.ttest_ind(g1, g2, equal_var=False).pvalue, rel=1e-10)
+        assert student["p_value"] == pytest.approx(sp.ttest_ind(g1, g2).pvalue, rel=1e-10)
+        assert student["df"] == 14
+        assert 9 < welch["df"] < 14  # Welch–Satterthwaite df is smaller with unequal spreads
+        # Effect sizes don't depend on the test
+        assert welch["cohens_d"] == pytest.approx(student["cohens_d"])
+        assert welch["hedges_g"] == pytest.approx(student["hedges_g"])
+        # Welch CI is centred on the same difference but uses its own SE
+        assert (welch["ci_lower"] + welch["ci_upper"]) / 2 == pytest.approx((student["ci_lower"] + student["ci_upper"]) / 2)
+
+    def test_apa_names_welch_and_reports_fractional_df(self):
+        r = client.post("/api/stats/t-test", json={"group1": [1, 2, 3, 4, 5.5], "group2": [2, 9, 4, 12, 7, 1]}).json()
+        apa = client.post("/api/apa/format", json={"test_type": "ttest", "results": r}).json()
+        text = " ".join(apa["apa_lines"])
+        assert "Welch's independent-samples t-test" in text
+        assert f"t({r['df']:.2f})" in text
+        assert "does not assume equal variances" in text
+
 
 class TestPairedTTest:
     def test_basic(self):

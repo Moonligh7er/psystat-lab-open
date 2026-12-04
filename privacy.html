@@ -137,7 +137,7 @@
 
 <main class="page">
   <h1 class="page-title">Privacy Policy</h1>
-  <p class="page-subtitle">Effective Date: March 1, 2026 &middot; Last Updated: November 25, 2026</p>
+  <p class="page-subtitle">Effective Date: March 1, 2026 &middot; Last Updated: December 3, 2026</p>
 
   <div class="toc">
     <h2>Table of Contents</h2>
@@ -172,9 +172,9 @@
     <h2 style="border-top:none;padding-top:0;margin-bottom:12px;">For Researchers: IRB-Ready Data-Handling Statement</h2>
     <p style="color:var(--text2);font-size:.925rem;margin-bottom:16px;">The paragraph below is written to be pasted directly into an IRB protocol, DMP, or methods section. It describes actual system behavior, not marketing intent. If your IRB needs more detail, contact us and we will provide a signed data-processing addendum.</p>
     <blockquote style="border-left:3px solid var(--primary);padding:16px 20px;background:rgba(11,15,26,.4);border-radius:0 8px 8px 0;color:var(--text);font-size:.95rem;line-height:1.7;">
-      <p style="color:var(--text);margin-bottom:12px;">Statistical analyses in this study were conducted using PsyStat Lab (version <em>[insert app version from the citation your analysis produced]</em>). Raw participant data files were parsed on the researcher&rsquo;s device and were not transmitted to the vendor. For each analysis, only the numeric columns being tested were transmitted over TLS 1.2+ to the vendor&rsquo;s compute backend (Railway), which returned computed results and retained no dataset content after the request completed. Analyses the researcher explicitly saved were stored in the researcher&rsquo;s vendor account (Supabase, row-level security, encrypted at rest by the provider) as numeric inputs, computed results, and any user-authored notes &mdash; never as raw participant rows.</p>
+      <p style="color:var(--text);margin-bottom:12px;">Statistical analyses in this study were conducted using PsyStat Lab (version <em>[insert app version from the citation your analysis produced]</em>). Raw participant data files were parsed on the researcher&rsquo;s device and were not transmitted to the vendor. For each analysis, only the numeric columns being tested were transmitted over TLS 1.2+ to the vendor&rsquo;s compute backend (Railway), which returned computed results and retained no dataset content after the request completed. <em>[If you turned on &ldquo;Compute in this browser&rdquo; in the web app, add: Analyses of the supported types ran entirely in the researcher&rsquo;s web browser and their data were not transmitted to the vendor.]</em> Analyses the researcher explicitly saved were stored in the researcher&rsquo;s vendor account (Supabase, row-level security, encrypted at rest by the provider) as numeric inputs, computed results, and any user-authored notes &mdash; never as raw participant rows.</p>
       <p style="color:var(--text);margin-bottom:12px;">Where the researcher used the in-app AI assistant, the vendor transmitted a bounded context bundle to Anthropic (Claude API) consisting of test type, variable names, and result summaries from prior saved analyses, capped at approximately 8&nbsp;KB per prompt; raw participant rows were never included in this channel. Text-to-speech features, when used, transmitted only the plain-text string requested to be spoken to Modal (Kokoro TTS).</p>
-      <p style="color:var(--text);margin-bottom:0;">Subprocessors involved in delivering the Service: Supabase (authentication and encrypted storage of saved analyses), Railway (transient statistical computation), Anthropic (AI assistant), Modal (optional text-to-speech), Vercel (web hosting), Stripe and RevenueCat (billing), Google Analytics (aggregate page-view metrics for the marketing site and web app only), and Sentry (crash reports without analysis data). The vendor does not sell participant data, does not use participant data to train machine-learning models, and does not display advertising on any tier.</p>
+      <p style="color:var(--text);margin-bottom:0;">Subprocessors involved in delivering the Service: Supabase (authentication and encrypted storage of saved analyses), Railway (transient statistical computation), Anthropic (AI assistant), Modal (optional text-to-speech), Vercel (web hosting), jsDelivr (delivery of the open-source in-browser statistics engine, only when &ldquo;Compute in this browser&rdquo; is on; no analysis data), Stripe and RevenueCat (billing), Google Analytics (aggregate page-view metrics for the marketing site and web app only), and Sentry (crash reports without analysis data). The vendor does not sell participant data, does not use participant data to train machine-learning models, and does not display advertising on any tier.</p>
     </blockquote>
     <p style="color:var(--text3);font-size:.85rem;margin-top:16px;margin-bottom:0;">If your institution requires a Business Associate Agreement (BAA) for HIPAA-covered data, please note that PsyStat is <strong style="color:var(--text2);">not currently HIPAA-BAA covered</strong>; do not upload identifiable protected health information.</p>
   </div>
@@ -190,12 +190,13 @@
       <li><strong>Password</strong> — stored as a cryptographic hash; we never store plaintext passwords.</li>
       <li><strong>ORCID identifier</strong> (optional) — if you choose to link your ORCID for researcher identification.</li>
       <li><strong>Institutional affiliation</strong> (optional) — university or organization name you may provide.</li>
-      <li><strong>Display name</strong> (optional) — a name or alias used within the application.</li>
+      <li><strong>Display name</strong> (optional) — a name or alias you set in Settings. It is shown to the people on analyses you share or join, and on your notes, instead of your email address.</li>
     </ul>
     <p>Account data is stored in our Supabase database with row-level security policies ensuring that users can only access their own records.</p>
 
     <h3>2.2 Analysis Data</h3>
     <p>Raw files you upload (CSV, spreadsheets) are parsed on your device and are not transmitted to our servers as raw files. When you run an analysis, we transmit only the numeric columns you are analyzing to our compute backend (Railway) over TLS. That backend runs the computation and returns results; it retains nothing after the request completes.</p>
+    <p><strong>Compute in this browser (web app, optional, off by default).</strong> If you turn this on in Settings, the common analyses it supports (t-tests, ANOVA, chi-square, regression, descriptives, bootstrap and permutation tests, effect sizes, assumption checks, power and equivalence analyses) run inside your browser using the same statistics code as our server, and their data is not sent to us at all. Turning it on downloads an open-source Python engine (Pyodide with numpy, scipy and statsmodels, about 45&nbsp;MB) from our site and from the jsDelivr CDN; those downloads carry no analysis data. If the in-browser engine fails, the app shows an error and does not send that analysis to our server instead. Other analyses use the server as described above.</p>
     <p>If (and only if) you explicitly save an analysis, we store the following in your Supabase account, protected by row-level security:</p>
     <ul>
       <li><strong>Statistical inputs</strong> — the numeric columns you submitted for the test, variable names, test parameters, and analysis settings. Never the original raw file.</li>
@@ -203,7 +204,7 @@
       <li><strong>Notes and annotations</strong> — any notes, labels, or interpretations you attach to your analyses.</li>
       <li><strong>Saved projects</strong> — collections of analyses organized into research projects.</li>
     </ul>
-    <p>Analysis data is stored in Supabase and is accessible only to you. We do not access, review, or use your analysis data for any purpose other than providing the Service, unless required by law.</p>
+    <p>Analysis data is stored in Supabase and is accessible only to you, and to the people you choose to share an analysis with (see 2.7). We do not access, review, or use your analysis data for any purpose other than providing the Service, unless required by law.</p>
 
     <h3>2.3 Usage Data</h3>
     <p>We collect anonymized and aggregated usage information, including:</p>
@@ -278,6 +279,17 @@
         </tr>
       </tbody>
     </table>
+
+    <h3 id="sharing">2.7 Shared Analyses and Notes</h3>
+    <p>On a paid plan (or as a beta tester) you can share a saved analysis with other signed-in users by creating a share link; anyone can join a shared analysis and discuss it with notes for free. Sharing is always your choice:</p>
+    <ul>
+      <li><strong>Share links</strong> give either view-only or view-and-comment access. You confirm before your first share that you are allowed to share the analysis. A link can expire after 7 or 30 days or never, and you can revoke it at any time. Revoking a link, or its expiry, ends the access of everyone who joined through it. We store only a cryptographic hash of each link, not the link itself, so a full link is shown to you once, when you create it.</li>
+      <li><strong>What people you share with can see:</strong> the analysis results, and its statistical inputs only if you turned that on for the link (off by default). They never see your private notes field on the analysis or any of your other analyses.</li>
+      <li><strong>Who can see whom:</strong> people on a shared analysis see each other by the display name each person chose in Settings (or &ldquo;Unnamed member&rdquo;), never by email address. Participants on a paid plan can also see whether the others are on a paid or the free plan, to filter notes by it.</li>
+      <li><strong>Notes</strong> are visible to everyone on that analysis and are delivered live through Supabase Realtime. Notes written by someone who later loses access stay on the analysis under their display name until they or the owner delete them, or their account is deleted.</li>
+      <li><strong>Before you sign up:</strong> if you open a share link while signed out, your browser remembers it for up to one day so you can return to it after signing up.</li>
+    </ul>
+    <p>Do not share analyses containing identifiable participant data unless your ethics approval permits it.</p>
   </div>
 
   <!-- 3 -->
@@ -335,7 +347,7 @@
         <tr>
           <td><strong>Supabase</strong></td>
           <td>Database, authentication, file storage, real-time sync</td>
-          <td>Account data, analysis data, AI conversation history</td>
+          <td>Account data, analysis data, share links (hashed) and notes on shared analyses, AI conversation history</td>
           <td><a href="https://supabase.com/privacy" target="_blank" rel="noopener">supabase.com/privacy</a></td>
         </tr>
         <tr>
@@ -361,6 +373,12 @@
           <td>Backend API and statistical computation hosting</td>
           <td>Numeric analysis inputs (transient; not retained after the request)</td>
           <td><a href="https://railway.app/legal/privacy" target="_blank" rel="noopener">railway.app/legal/privacy</a></td>
+        </tr>
+        <tr>
+          <td><strong>jsDelivr</strong></td>
+          <td>Delivers the open-source in-browser statistics engine (only if you turn on &ldquo;Compute in this browser&rdquo;)</td>
+          <td>IP address and request metadata (standard CDN logs). No analysis inputs, no results.</td>
+          <td><a href="https://www.jsdelivr.com/terms/privacy-policy-jsdelivr-net" target="_blank" rel="noopener">jsdelivr.com privacy policy</a></td>
         </tr>
         <tr>
           <td><strong>Stripe</strong></td>
@@ -417,7 +435,8 @@
     <p>Upon account deletion, the following data is permanently removed:</p>
     <ul>
       <li>Your account profile and credentials.</li>
-      <li>All saved analyses, results, datasets, and notes.</li>
+      <li>All saved analyses, results, datasets, and notes, including the share links you created and everyone&rsquo;s access and notes on analyses you shared.</li>
+      <li>Your access to analyses others shared with you, and the notes you wrote on them.</li>
       <li>All AI conversation history.</li>
       <li>All usage data linked to your account.</li>
       <li>All subscription information (active subscriptions will be canceled).</li>

@@ -1,0 +1,12 @@
+{
+  "name": "psystat-pyodide-parity",
+  "private": true,
+  "type": "module",
+  "description": "Replays the server's answers (cases.json from make_cases.py) inside Pyodide and compares them",
+  "scripts": {
+    "parity": "node parity.mjs"
+  },
+  "devDependencies": {
+    "pyodide": "314.0.8"
+  }
+}

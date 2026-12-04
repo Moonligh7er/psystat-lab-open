@@ -20,6 +20,9 @@ class TTestRequest(BaseModel):
     group1: list[float]
     group2: list[float]
     alternative: str = "two-sided"  # "two-sided", "less", "greater"
+    # False (default): Welch's t-test, which doesn't assume equal spreads.
+    # True: Student's t-test with a pooled variance (slightly more power when spreads really are equal).
+    equal_var: bool = False
 
 
 class PairedTTestRequest(BaseModel):
@@ -61,28 +64,39 @@ def independent_t_test(req: TTestRequest):
     if len(g1) < 2 or len(g2) < 2:
         raise HTTPException(400, "Each group must have at least 2 observations.")
 
-    t_stat, p_value = sp_stats.ttest_ind(g1, g2, alternative=req.alternative)
-    # Cohen's d
-    pooled_std = np.sqrt(((len(g1) - 1) * g1.std(ddof=1)**2 + (len(g2) - 1) * g2.std(ddof=1)**2) / (len(g1) + len(g2) - 2))
+    n1, n2 = len(g1), len(g2)
+    t_stat, p_value = sp_stats.ttest_ind(g1, g2, equal_var=req.equal_var, alternative=req.alternative)
+    # Cohen's d (pooled SD, the conventional standardiser whichever test is used)
+    pooled_df = n1 + n2 - 2
+    pooled_std = np.sqrt(((n1 - 1) * g1.std(ddof=1)**2 + (n2 - 1) * g2.std(ddof=1)**2) / pooled_df)
     cohens_d = (g1.mean() - g2.mean()) / pooled_std if pooled_std > 0 else 0.0
     # Levene's test for equality of variances
     lev_stat, lev_p = sp_stats.levene(g1, g2)
 
-    # 95% CI for mean difference
-    df = len(g1) + len(g2) - 2
+    # df and standard error of the mean difference for the chosen test
     mean_diff = float(g1.mean() - g2.mean())
-    se_diff = float(pooled_std * np.sqrt(1 / len(g1) + 1 / len(g2)))
+    v1, v2 = float(g1.var(ddof=1)) / n1, float(g2.var(ddof=1)) / n2
+    welch_den = (v1 ** 2) / (n1 - 1) + (v2 ** 2) / (n2 - 1)
+    if req.equal_var or welch_den == 0:
+        df = float(pooled_df)
+        se_diff = float(pooled_std * np.sqrt(1 / n1 + 1 / n2))
+    else:
+        df = float((v1 + v2) ** 2 / welch_den)  # Welch–Satterthwaite
+        se_diff = float(np.sqrt(v1 + v2))
+    # 95% CI for mean difference
     ci_low, ci_high = t_dist.interval(0.95, df, loc=mean_diff, scale=se_diff)
 
     # Glass's delta (using control group = group2 SD)
     g2_std = float(g2.std(ddof=1))
     glass_delta = mean_diff / g2_std if g2_std > 0 else 0.0
 
-    # Hedges' g (bias-corrected Cohen's d)
-    correction = 1 - (3 / (4 * df - 1))
+    # Hedges' g (bias-corrected Cohen's d; the correction uses the pooled df)
+    correction = 1 - (3 / (4 * pooled_df - 1))
     hedges_g = float(cohens_d) * correction
 
     return {
+        "method": "Student's t-test (equal variances assumed)" if req.equal_var else "Welch's t-test (unequal variances allowed)",
+        "equal_var": req.equal_var,
         "t_statistic": float(t_stat),
         "p_value": float(p_value),
         "cohens_d": float(cohens_d),

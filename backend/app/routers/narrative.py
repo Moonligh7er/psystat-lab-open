@@ -98,7 +98,15 @@ def _apa_ttest(r: Dict[str, Any]) -> str:
     p = _first(r, "p_value", "p")
     d = _first(r, "cohens_d", "d")
     sig = _sig_word(p)
-    base = f"An independent-samples t-test {'revealed a significant' if _is_sig(p) else 'did not reveal a significant'} difference, t({_fmt(df, 0) if df else '?'}) = {_fmt(t)}, {_fmt_p(p)}"
+    welch = r.get("equal_var") is False
+    if not df:
+        df_txt = "?"
+    elif isinstance(df, float) and not df.is_integer():
+        df_txt = _fmt(df, 2)  # Welch's fractional df
+    else:
+        df_txt = _fmt(df, 0)
+    name = "A Welch's independent-samples t-test" if welch else "An independent-samples t-test"
+    base = f"{name} {'revealed a significant' if _is_sig(p) else 'did not reveal a significant'} difference, t({df_txt}) = {_fmt(t)}, {_fmt_p(p)}"
     if d is not None:
         base += f", d = {_fmt(d)}"
     return base + "."

@@ -107,11 +107,11 @@ def check_assumptions(req: AssumptionCheckRequest):
             "statistic": float(lev_stat),
             "p_value": float(lev_p),
             "passed": hov_passed,
-            "message": f"Levene's F = {lev_stat:.2f}, {_p(lev_p)}. {'Variances are equal.' if hov_passed else 'Unequal variances detected.'}",
-            "recommendation": None if hov_passed else "Use Welch's t-test (does not assume equal variances)."
+            "message": f"Levene's F = {lev_stat:.2f}, {_p(lev_p)}. {'No evidence of unequal variances.' if hov_passed else 'Unequal variances detected.'}",
+            "recommendation": None if hov_passed else "Use Welch's t-test (the Stats Studio default), not Student's, since it doesn't assume equal variances."
         })
         if not hov_passed:
-            warnings.append("Unequal variances. Use Welch's t-test.")
+            warnings.append("Unequal variances: use Welch's t-test (the default), not Student's.")
             passed_all = False
 
         # 3. Sample size

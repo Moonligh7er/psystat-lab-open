@@ -82,15 +82,26 @@ def _format_apa(req: APARequest) -> dict:
         n2 = r.get("group2_n", 0)
 
         lines.append(f"Group 1 (M = {m1:.2f}, SD = {sd1:.2f}, n = {n1}) vs. Group 2 (M = {m2:.2f}, SD = {sd2:.2f}, n = {n2}).")
-        lines.append(f"An independent-samples t-test revealed a {'statistically significant' if p < req.alpha else 'non-significant'} difference, t({df}) = {t:.2f}, {_p_fmt(p)}, d = {_fmt(d)}.")
+        # Welch's df is fractional (report 2 decimals); Student's df is a whole number.
+        welch = r.get("equal_var") is False
+        if isinstance(df, (int, float)) and not float(df).is_integer():
+            df_txt = f"{df:.2f}"
+        elif isinstance(df, (int, float)):
+            df_txt = str(int(df))
+        else:
+            df_txt = str(df)
+        test_name = "A Welch's independent-samples t-test" if welch else "An independent-samples t-test"
+        lines.append(f"{test_name} revealed a {'statistically significant' if p < req.alpha else 'non-significant'} difference, t({df_txt}) = {t:.2f}, {_p_fmt(p)}, d = {_fmt(d)}.")
         lines.append(f"The effect size was {_effect_label(d)} (Cohen's d = {_fmt(d)}).")
 
         lev_p = r.get("levene_p")
-        if lev_p is not None:
+        if welch:
+            lines.append("Welch's t-test was used, which does not assume equal variances.")
+        elif lev_p is not None:
             if lev_p < 0.05:
                 lines.append(f"Note: Levene's test indicated unequal variances, F = {r.get('levene_statistic', 0):.2f}, {_p_fmt(lev_p)}. Consider Welch's t-test.")
             else:
-                lines.append(f"Levene's test confirmed homogeneity of variances, F = {r.get('levene_statistic', 0):.2f}, {_p_fmt(lev_p)}.")
+                lines.append(f"Levene's test did not indicate unequal variances, F = {r.get('levene_statistic', 0):.2f}, {_p_fmt(lev_p)}.")
 
         interpretation = "significant" if p < req.alpha else "non-significant"
 
