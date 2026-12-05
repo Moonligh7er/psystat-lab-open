@@ -496,7 +496,7 @@ function renderCards() {
   grid.innerHTML = "";
 
   if (filtered.length === 0) {
-    grid.innerHTML = '<div class="no-results"><p>No modules match your search.</p><p style="font-size:.85rem">Try a different keyword or category.</p></div>';
+    grid.innerHTML = '<div class="no-results"><p>No modules match your search.</p><p class="no-results-hint">Try a different keyword or category.</p></div>';
     return;
   }
 
@@ -507,7 +507,7 @@ function renderCards() {
 
     card.innerHTML = `
       <div class="card-header">
-        <div class="card-icon" style="background:${f.color}20; color:${f.color}">${f.icon}</div>
+        <div class="card-icon">${f.icon}</div>
         <div>
           <div class="card-title">${f.name}</div>
           <div class="card-cat">${f.category}</div>
@@ -524,6 +524,10 @@ function renderCards() {
         <div class="methods-list">${f.methods.map(m => `<span class="method-tag">${m}</span>`).join("")}</div>
       </div>
     `;
+    // Set through element.style, not style="" markup, so the CSP needs no 'unsafe-inline'.
+    const icon = card.querySelector('.card-icon');
+    icon.style.background = f.color + '20';
+    icon.style.color = f.color;
     grid.appendChild(card);
   });
 

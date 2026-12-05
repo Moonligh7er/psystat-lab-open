@@ -449,7 +449,7 @@ function renderCards() {
   grid.innerHTML = "";
 
   if (filtered.length === 0) {
-    grid.innerHTML = '<div class="no-results"><p>No modules match your search.</p><p style="font-size:.85rem">Try a different keyword or category.</p></div>';
+    grid.innerHTML = '<div class="no-results"><p>No modules match your search.</p><p class="no-results-hint">Try a different keyword or category.</p></div>';
     return;
   }
 
@@ -459,7 +459,7 @@ function renderCards() {
     card.style.transitionDelay = Math.min(i * 40, 600) + "ms";
 
     card.innerHTML = '<div class="card-header">' +
-      '<div class="card-icon" style="background:' + f.color + '20; color:' + f.color + '">' + f.icon + '</div>' +
+      '<div class="card-icon">' + f.icon + '</div>' +
       '<div>' +
         '<div class="card-title">' + f.name + '</div>' +
         '<div class="card-cat">' + f.category + '</div>' +
@@ -467,6 +467,10 @@ function renderCards() {
     '</div>' +
     '<div class="card-method-count">' + f.methodCount + ' feature' + (f.methodCount !== 1 ? 's' : '') + '</div>' +
     '<div class="card-plain">' + f.plain + '</div>';
+    // Set through element.style, not style="" markup, so the CSP needs no 'unsafe-inline'.
+    var icon = card.querySelector('.card-icon');
+    icon.style.background = f.color + '20';
+    icon.style.color = f.color;
 
     grid.appendChild(card);
   });

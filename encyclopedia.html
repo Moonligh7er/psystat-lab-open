@@ -221,247 +221,8 @@
 }
 </script>
 
-<style>
-  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-  :root {
-    --bg: #0B0F1A;
-    --surface: #131926;
-    --elevated: #1A2236;
-    --border: #1E293B;
-    --text: #F1F5F9;
-    --text2: #94A3B8;
-    --text3: #64748B;
-    --primary: #6366F1;
-    --primary-glow: rgba(99,102,241,.25);
-    --cyan: #06B6D4;
-    --indigo-light: #818CF8;
-  }
-  html { scroll-behavior: smooth; font-size: 16px; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', system-ui, sans-serif;
-    background: var(--bg); color: var(--text); line-height: 1.7;
-    overflow-x: hidden; -webkit-font-smoothing: antialiased;
-  }
-  a { color: var(--cyan); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  ::selection { background: var(--primary); color: #fff; }
-
-  /* Nav */
-  nav {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 16px 0;
-    background: rgba(11,15,26,.85); backdrop-filter: blur(20px) saturate(180%);
-    border-bottom: 1px solid rgba(255,255,255,.04);
-  }
-  nav .inner {
-    max-width: 1280px; margin: 0 auto; padding: 0 24px;
-    display: flex; align-items: center; justify-content: space-between;
-  }
-  nav .logo {
-    display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.1rem;
-  }
-  nav .logo-icon {
-    width: 32px; height: 32px; border-radius: 8px;
-    background: linear-gradient(135deg, #6366F1, #06B6D4);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 1rem; color: #fff; font-weight: 800;
-  }
-  nav .links { display: flex; align-items: center; gap: 24px; font-size: .9rem; }
-  nav .links a { color: var(--text2); }
-  nav .links a:hover { color: var(--text); text-decoration: none; }
-  nav .cta-sm {
-    background: var(--primary); color: #fff !important; padding: 6px 16px;
-    border-radius: 8px; font-weight: 600;
-  }
-  nav .cta-sm:hover { background: #4F46E5; }
-
-  /* Hero */
-  .hero {
-    max-width: 1100px; margin: 0 auto; padding: 130px 24px 40px; text-align: center;
-  }
-  .hero .eyebrow {
-    display: inline-block; padding: 6px 14px; border-radius: 999px;
-    background: rgba(99,102,241,.12); border: 1px solid rgba(99,102,241,.3);
-    color: var(--indigo-light); font-size: .8rem; font-weight: 600;
-    letter-spacing: .04em; text-transform: uppercase; margin-bottom: 20px;
-  }
-  .hero h1 {
-    font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 800; line-height: 1.15;
-    margin-bottom: 20px;
-    background: linear-gradient(135deg, #818CF8, #6366F1, #06B6D4);
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
-  }
-  .hero p.lede {
-    font-size: 1.15rem; color: var(--text2); max-width: 780px; margin: 0 auto 24px;
-    line-height: 1.7;
-  }
-  .hero .stats {
-    display: flex; flex-wrap: wrap; justify-content: center; gap: 32px; margin-top: 32px;
-    color: var(--text3); font-size: .9rem;
-  }
-  .hero .stats strong { color: var(--text); display: block; font-size: 1.4rem; font-weight: 700; }
-
-  /* Search bar */
-  .search-wrap {
-    max-width: 800px; margin: 40px auto 24px; padding: 0 24px;
-  }
-  .search-box {
-    width: 100%; padding: 14px 20px; border-radius: 12px;
-    background: var(--surface); border: 1px solid var(--border);
-    color: var(--text); font-size: 1rem; font-family: inherit;
-    transition: border-color .2s, box-shadow .2s;
-  }
-  .search-box:focus {
-    outline: none; border-color: var(--primary);
-    box-shadow: 0 0 0 3px var(--primary-glow);
-  }
-  .search-box::placeholder { color: var(--text3); }
-
-  /* Category nav (sticky tabs) */
-  .cat-nav {
-    position: sticky; top: 64px; z-index: 50;
-    background: rgba(11,15,26,.92); backdrop-filter: blur(16px);
-    border-bottom: 1px solid var(--border);
-    padding: 12px 0; margin-bottom: 32px;
-  }
-  .cat-nav .scroll {
-    max-width: 1280px; margin: 0 auto; padding: 0 24px;
-    display: flex; gap: 8px; overflow-x: auto; scrollbar-width: thin;
-  }
-  .cat-nav .scroll::-webkit-scrollbar { height: 4px; }
-  .cat-nav .scroll::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
-  .cat-nav a {
-    flex-shrink: 0; padding: 8px 14px; border-radius: 999px;
-    background: var(--surface); border: 1px solid var(--border);
-    color: var(--text2); font-size: .85rem; font-weight: 500;
-    white-space: nowrap; transition: all .15s;
-  }
-  .cat-nav a:hover {
-    color: var(--text); border-color: var(--primary); text-decoration: none;
-  }
-
-  /* Main content */
-  .container {
-    max-width: 1280px; margin: 0 auto; padding: 0 24px 60px;
-  }
-
-  /* Category sections */
-  .cat-section { margin-bottom: 56px; scroll-margin-top: 130px; }
-  .cat-section h2 {
-    font-size: 1.7rem; font-weight: 700; margin-bottom: 8px;
-    color: var(--text); display: flex; align-items: center; gap: 12px;
-  }
-  .cat-section h2 .badge {
-    font-size: .7rem; padding: 4px 10px; border-radius: 6px;
-    background: rgba(99,102,241,.15); color: var(--indigo-light);
-    font-weight: 600; letter-spacing: .03em;
-  }
-  .cat-section .cat-intro {
-    color: var(--text2); margin-bottom: 24px; font-size: 1rem; max-width: 900px;
-  }
-
-  /* Grid of entries */
-  .entries {
-    display: grid; gap: 20px;
-    grid-template-columns: 1fr;
-  }
-  @media (min-width: 720px) {
-    .entries { grid-template-columns: repeat(2, 1fr); }
-  }
-  @media (min-width: 1080px) {
-    .entries { grid-template-columns: repeat(3, 1fr); }
-  }
-
-  .entry {
-    background: var(--surface); border: 1px solid var(--border);
-    border-radius: 14px; padding: 24px; transition: all .2s;
-    display: flex; flex-direction: column;
-  }
-  .entry:hover {
-    border-color: rgba(99,102,241,.4);
-    transform: translateY(-2px);
-    box-shadow: 0 12px 32px rgba(0,0,0,.4);
-  }
-  .entry h3 {
-    font-size: 1.1rem; font-weight: 700; margin-bottom: 10px; color: var(--indigo-light);
-    line-height: 1.3;
-  }
-  .entry .definition {
-    font-size: .92rem; color: var(--text); margin-bottom: 12px; font-weight: 500;
-  }
-  .entry .body {
-    font-size: .88rem; color: var(--text2); line-height: 1.65; margin-bottom: 12px;
-  }
-  .entry .body p { margin-bottom: 10px; }
-  .entry .body p:last-child { margin-bottom: 0; }
-  .entry .meta {
-    margin-top: auto; padding-top: 14px; border-top: 1px solid var(--border);
-    display: flex; flex-wrap: wrap; gap: 8px; font-size: .75rem;
-  }
-  .entry .meta span {
-    padding: 3px 8px; border-radius: 6px;
-    background: var(--elevated); color: var(--text3);
-  }
-  .entry .meta span.module {
-    background: rgba(6,182,212,.1); color: var(--cyan); border: 1px solid rgba(6,182,212,.2);
-  }
-  .entry strong { color: var(--text); font-weight: 600; }
-  .entry em { color: var(--indigo-light); font-style: normal; font-weight: 500; }
-  /* Highlight the entry when navigated to via anchor link */
-  .entry:target {
-    border-color: var(--indigo);
-    box-shadow: 0 0 0 3px rgba(99,102,241,.2), 0 12px 32px rgba(0,0,0,.5);
-    animation: entry-flash 2s ease-out;
-  }
-  @keyframes entry-flash {
-    0%   { background: rgba(99,102,241,.14); }
-    100% { background: var(--surface); }
-  }
-  /* Permalink icon next to each entry heading */
-  .entry h3 .permalink {
-    opacity: 0; margin-left: 8px; font-size: .85rem; color: var(--text3);
-    text-decoration: none; transition: opacity .15s;
-  }
-  .entry:hover h3 .permalink { opacity: 1; }
-  .entry h3 .permalink:hover { color: var(--indigo-light); text-decoration: none; }
-
-  .no-results {
-    text-align: center; padding: 60px 24px; color: var(--text3);
-    background: var(--surface); border: 1px dashed var(--border); border-radius: 12px;
-    display: none;
-  }
-
-  /* Ad container */
-  .ad-container {
-    max-width: 970px; margin: 40px auto; padding: 0 24px; text-align: center;
-  }
-  .ad-label {
-    font-size: .7rem; color: var(--text3); margin-bottom: 8px;
-    text-transform: uppercase; letter-spacing: .08em;
-  }
-
-  /* Footer */
-  footer {
-    border-top: 1px solid var(--border); padding: 40px 24px; text-align: center;
-    color: var(--text3); font-size: .85rem; margin-top: 40px;
-  }
-  footer p { margin-bottom: 12px; }
-  footer .footer-links a { color: var(--text3); margin: 0 12px; }
-  footer .footer-links a:hover { color: var(--text); }
-  footer .ko-fi {
-    display: inline-block; margin-top: 16px; padding: 8px 18px;
-    background: linear-gradient(135deg, #6366F1, #06B6D4); color: #fff !important;
-    border-radius: 8px; font-weight: 600; font-size: .85rem;
-  }
-  footer .ko-fi:hover { text-decoration: none; opacity: .9; }
-
-  @media (max-width: 640px) {
-    .hero { padding: 100px 16px 30px; }
-    .container { padding: 0 16px 40px; }
-    nav .links a:not(.cta-sm) { display: none; }
-    .cat-section h2 { font-size: 1.35rem; }
-    .cat-nav { top: 60px; }
-  }
-</style>
+<link rel="stylesheet" href="/css/encyclopedia.css">
+<link rel="stylesheet" href="/css/inline.css">
 </head>
 <body>
 <canvas data-stat-bg="ridgeline" data-dim="0.6"></canvas>
@@ -469,9 +230,9 @@
 <!-- Nav -->
 <nav>
   <div class="inner">
-    <a href="landing.html" class="logo" style="text-decoration:none;color:var(--text)">
+    <a href="landing.html" class="logo s-90946e1">
       <div class="logo-icon">&Psi;</div>
-      <span>PsyStat <span style="background:linear-gradient(135deg,#818CF8,#06B6D4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Lab</span></span><span style="display:inline-block;background:#7C3AED;color:#fff;font-size:.6rem;font-weight:700;letter-spacing:.06em;padding:2px 7px;border-radius:999px;margin-left:8px;vertical-align:middle;text-transform:uppercase">BETA</span>
+      <span>PsyStat <span class="s-4731380">Lab</span></span><span class="s-ab60951">BETA</span>
     </a>
     <div class="links">
       <a href="landing.html">Home</a>
@@ -580,7 +341,7 @@
         <p>Where p-values answer "is there an effect?", effect sizes answer "how big is it?" Common standardized effect sizes include <strong>Cohen's d</strong> and <strong>Hedges' g</strong> for mean differences, <strong>eta-squared</strong> and <strong>omega-squared</strong> for ANOVA, <strong>R<sup>2</sup></strong> and <strong>f<sup>2</sup></strong> for regression, and <strong>Pearson's r</strong> for correlation.</p>
         <p>Cohen's classic benchmarks (small d = 0.2, medium = 0.5, large = 0.8) are convenient but field-specific; in some areas of social psychology, "small" effects can have substantial practical impact. Always interpret effect sizes against domain norms and against the cost-benefit of the intervention being studied.</p>
         <p>APA's Publication Manual now <em>requires</em> effect sizes alongside test statistics. PsyStat reports them automatically with bootstrap or non-central CIs whenever applicable, and offers Hedges' correction for small samples.</p>
-        <div style="margin-top:8px"><a href="../blog/effect-sizes-beyond-cohen.html" style="font-size:.85rem">&rarr; Deep dive: Effect Sizes Beyond Cohen's d</a></div>
+        <div class="s-c3bdfae"><a class="s-d16c858" href="../blog/effect-sizes-beyond-cohen.html">&rarr; Deep dive: Effect Sizes Beyond Cohen's d</a></div>
       </div>
       <div class="meta"><span class="module">PsyStat: Effect Size Calculator (every test)</span><span>Reporting</span></div>
     </article>
@@ -593,7 +354,7 @@
         <p>Cohen recommended a minimum of .80 power for most psychological research. Studies with low power are not just unlikely to detect real effects &mdash; the effects they <em>do</em> detect are systematically inflated, a phenomenon known as the <em>winner's curse</em> or Type M (magnitude) error (Gelman & Carlin, 2014).</p>
         <p><strong>Use case:</strong> Before running a 2x2 between-subjects experiment expecting a medium-sized interaction (f = .25), an a priori power analysis at alpha = .05 and power = .80 returns N = 128 &mdash; 32 per cell. Skipping this step is the single most common reason underpowered psychology studies fail to replicate.</p>
         <p><em>Avoid post-hoc "observed power" calculations</em> &mdash; they are mathematically redundant with the p-value and provide no additional information.</p>
-        <div style="margin-top:8px"><a href="../blog/power-analysis.html" style="font-size:.85rem">&rarr; Deep dive: Power Analysis</a></div>
+        <div class="s-c3bdfae"><a class="s-d16c858" href="../blog/power-analysis.html">&rarr; Deep dive: Power Analysis</a></div>
       </div>
       <div class="meta"><span class="module">PsyStat: Power Analysis (a priori, sensitivity, compromise)</span><span>Design</span></div>
     </article>
@@ -605,7 +366,7 @@
         <p>Run 20 independent tests at alpha = .05 against a true null and you expect, on average, one "significant" result by chance alone. Multiple comparisons procedures protect against this by either controlling the <strong>family-wise error rate (FWER)</strong> &mdash; the probability of any false positive &mdash; or the <strong>false discovery rate (FDR)</strong> &mdash; the expected proportion of rejected nulls that are actually false.</p>
         <p>The <strong>Bonferroni correction</strong> is the simplest FWER procedure (alpha / k) but is famously conservative. <strong>Holm's step-down</strong> is uniformly more powerful and should generally be preferred. The <strong>Benjamini-Hochberg (1995) FDR</strong> procedure is the standard in genomics, neuroimaging, and high-throughput contexts where some false positives are acceptable in exchange for greater discovery power.</p>
         <p><strong>Worked example:</strong> An fMRI study testing 50,000 voxels uses BH-FDR at q = .05; significant voxels are those whose p-values fall below the line p<sub>(i)</sub> &le; (i/m) &times; q after sorting.</p>
-        <div style="margin-top:8px"><a href="../blog/multiple-comparisons.html" style="font-size:.85rem">&rarr; Deep dive: Multiple Comparisons (Bonferroni, Holm, FDR)</a></div>
+        <div class="s-c3bdfae"><a class="s-d16c858" href="../blog/multiple-comparisons.html">&rarr; Deep dive: Multiple Comparisons (Bonferroni, Holm, FDR)</a></div>
       </div>
       <div class="meta"><span class="module">PsyStat: Post-Hoc &amp; Multiple Testing module</span><span>Inference</span></div>
     </article>
@@ -938,7 +699,7 @@
         <p>Jeffreys' (1961) interpretive scale &mdash; later refined by Lee and Wagenmakers &mdash; calls BFs of 1-3 anecdotal, 3-10 moderate, 10-30 strong, 30-100 very strong, and &gt;100 extreme. These are heuristics, not laws.</p>
         <p>Bayes factors require specifying a prior on the effect size under H<sub>1</sub>. The JZS (Jeffreys-Zellner-Siow) Cauchy prior with scale .707 is the default in the BayesFactor R package and is generally well-behaved. Sensitivity analysis &mdash; reporting BFs across multiple prior scales &mdash; is best practice.</p>
         <p><strong>Use case:</strong> A replication of a marginally significant original study returns BF<sub>01</sub> = 8.4: substantial evidence <em>in favor of</em> the null relative to the original effect size hypothesis.</p>
-        <div style="margin-top:8px"><a href="../blog/bayesian-methods.html" style="font-size:.85rem">&rarr; Deep dive: Bayesian Methods in Psychology</a></div>
+        <div class="s-c3bdfae"><a class="s-d16c858" href="../blog/bayesian-methods.html">&rarr; Deep dive: Bayesian Methods in Psychology</a></div>
       </div>
       <div class="meta"><span class="module">PsyStat: Bayesian Inference module</span><span>Model comparison</span></div>
     </article>
@@ -950,7 +711,7 @@
         <p>Bayes' theorem states posterior &prop; likelihood &times; prior. The posterior is the central object of Bayesian inference: it answers "what should I believe about this parameter, given everything I knew before plus the data I just collected?"</p>
         <p>Summaries of the posterior include the <strong>posterior mean or median</strong> (point estimate), the <strong>95% credible interval</strong> or <strong>highest density interval (HDI)</strong> (range containing 95% of posterior probability), and the <strong>posterior probability of direction</strong> (e.g., P(b &gt; 0 | data)). Unlike a frequentist CI, a 95% credible interval <em>can</em> be interpreted as "there is a 95% probability the parameter lies in this range, given the data and prior."</p>
         <p><strong>Use case:</strong> A Bayesian regression yields a posterior on the slope with median = 0.34, 95% HDI [0.18, 0.51], P(b &gt; 0 | data) = 0.999. The full posterior &mdash; not just the point estimate &mdash; is the inference.</p>
-        <div style="margin-top:8px"><a href="../blog/bayesian-methods.html" style="font-size:.85rem">&rarr; Deep dive: Bayesian Methods in Psychology</a></div>
+        <div class="s-c3bdfae"><a class="s-d16c858" href="../blog/bayesian-methods.html">&rarr; Deep dive: Bayesian Methods in Psychology</a></div>
       </div>
       <div class="meta"><span class="module">PsyStat: Bayesian Regression module</span><span>Inference</span></div>
     </article>
@@ -962,7 +723,7 @@
         <p>Priors range from <strong>non-informative</strong> (uniform, Jeffreys) to <strong>weakly informative</strong> (centered on plausible values with broad spread) to <strong>informative</strong> (sharply concentrated on previous estimates from prior research). The current consensus, championed by Andrew Gelman and others, is that <em>weakly informative priors</em> are usually preferable: they regularize estimates and avoid pathological behavior with small samples without imposing strong substantive commitments.</p>
         <p>For regression coefficients on standardized predictors, a Normal(0, 2.5) or Cauchy(0, 2.5) prior is a common weakly informative default. For variance components, Half-Normal or Half-t priors are well-behaved.</p>
         <p>Always conduct a <strong>sensitivity analysis</strong>: refit the model with several plausible priors and report whether substantive conclusions change. If the data are informative, the posterior is robust to reasonable prior choices; if it isn't, that itself is the headline finding.</p>
-        <div style="margin-top:8px"><a href="../blog/bayesian-methods.html" style="font-size:.85rem">&rarr; Deep dive: Bayesian Methods in Psychology</a></div>
+        <div class="s-c3bdfae"><a class="s-d16c858" href="../blog/bayesian-methods.html">&rarr; Deep dive: Bayesian Methods in Psychology</a></div>
       </div>
       <div class="meta"><span class="module">PsyStat: Bayesian Inference module</span><span>Modeling choice</span></div>
     </article>
@@ -1098,7 +859,7 @@
         <p>The unconditional (null model) ICC = sigma<sup>2</sup><sub>between</sub> / (sigma<sup>2</sup><sub>between</sub> + sigma<sup>2</sup><sub>within</sub>). An ICC of .15 means 15% of the variance in the outcome is between groups and 85% is within groups. ICCs of even .05 can produce substantial inflation of Type I error if ignored, especially with large within-cluster sample sizes.</p>
         <p>The <strong>design effect</strong> = 1 + (n &minus; 1) * ICC, where n is the average cluster size, quantifies how much the effective sample size is reduced by clustering. With ICC = .10 and clusters of size 30, the design effect is 3.9 &mdash; meaning a sample of 600 has the effective inferential power of only 154 independent observations.</p>
         <p>Whenever you suspect nested data, fit an unconditional multilevel model and report the ICC as a justification for the modeling approach. ICCs above ~.05 typically warrant multilevel analysis.</p>
-        <div style="margin-top:8px"><a href="../blog/mixed-models-nested-data.html" style="font-size:.85rem">&rarr; Deep dive: Mixed Models for Nested Data</a></div>
+        <div class="s-c3bdfae"><a class="s-d16c858" href="../blog/mixed-models-nested-data.html">&rarr; Deep dive: Mixed Models for Nested Data</a></div>
       </div>
       <div class="meta"><span class="module">PsyStat: Multilevel Modeling module</span><span>Nested data</span></div>
     </article>
@@ -1110,7 +871,7 @@
         <p>The simplest mixed model: y<sub>ij</sub> = beta<sub>0</sub> + u<sub>0j</sub> + beta<sub>1</sub>X<sub>ij</sub> + e<sub>ij</sub>, where u<sub>0j</sub> is a normally distributed random deviation of group j's intercept from the overall mean. The slope of X is fixed across groups; only the baseline level differs.</p>
         <p>Random intercepts produce <strong>partial pooling</strong>: estimates for each group are shrunk toward the grand mean, with the degree of shrinkage proportional to within-group sample size. Small groups borrow strength from the larger sample; large groups are estimated nearly independently. This shrinkage typically improves out-of-sample prediction.</p>
         <p><strong>Use case:</strong> Modeling student test scores nested in 50 schools, with a random intercept for school. The model estimates an overall intercept of 72.4 and a school-level SD of 6.1 &mdash; meaning a school one SD above average has expected scores ~6 points higher.</p>
-        <div style="margin-top:8px"><a href="../blog/mixed-models-nested-data.html" style="font-size:.85rem">&rarr; Deep dive: Mixed Models for Nested Data</a></div>
+        <div class="s-c3bdfae"><a class="s-d16c858" href="../blog/mixed-models-nested-data.html">&rarr; Deep dive: Mixed Models for Nested Data</a></div>
       </div>
       <div class="meta"><span class="module">PsyStat: Multilevel Modeling module</span><span>Varying baseline</span></div>
     </article>
@@ -1122,7 +883,7 @@
         <p>Specifying y<sub>ij</sub> = beta<sub>0</sub> + u<sub>0j</sub> + (beta<sub>1</sub> + u<sub>1j</sub>) X<sub>ij</sub> + e<sub>ij</sub> means the relationship between X and Y differs from group to group. The variance of u<sub>1j</sub> quantifies how much the slope varies across groups, and a covariance between u<sub>0j</sub> and u<sub>1j</sub> indicates whether high-baseline groups also tend to have steeper or shallower slopes.</p>
         <p>Random slopes are essential when the research question concerns variability in effects across contexts &mdash; e.g., whether an intervention works equally well in all schools or whether the dose-response relationship is uniform across patients. Cross-level interactions explain that variability with level-2 predictors.</p>
         <p><strong>Use case:</strong> Studying within-person practice effects on a cognitive task across 100 people. Random intercept and slope reveal substantial individual differences in learning rate (slope SD = 0.22), which a baseline working-memory measure partially explains as a cross-level interaction.</p>
-        <div style="margin-top:8px"><a href="../blog/mixed-models-nested-data.html" style="font-size:.85rem">&rarr; Deep dive: Mixed Models for Nested Data</a></div>
+        <div class="s-c3bdfae"><a class="s-d16c858" href="../blog/mixed-models-nested-data.html">&rarr; Deep dive: Mixed Models for Nested Data</a></div>
       </div>
       <div class="meta"><span class="module">PsyStat: Multilevel Modeling module</span><span>Varying effects</span></div>
     </article>
@@ -1168,7 +929,7 @@
         <p>Developed and popularized by Judea Pearl, DAGs make causal assumptions visible and testable. Each arrow represents a hypothesized direct causal effect; the absence of an arrow is also a substantive claim &mdash; that no direct causal effect exists. The graph then determines, via the <strong>backdoor criterion</strong>, which variables must be adjusted for to estimate a target causal effect without bias.</p>
         <p>DAGs clarify common confusions: a variable can be a confounder (must adjust for it), a mediator (adjusting blocks the effect of interest), or a collider (adjusting <em>creates</em> bias by opening a previously closed backdoor path). The infamous <strong>Berkson's bias</strong> and <strong>Table 2 fallacy</strong> are special cases of mishandled colliders.</p>
         <p>Tools like dagitty.net let researchers draw a DAG and automatically derive the minimal sufficient adjustment set for any causal query. Drawing the DAG <em>before</em> data analysis is a transparency practice that the field is increasingly adopting.</p>
-        <div style="margin-top:8px"><a href="../blog/causal-inference.html" style="font-size:.85rem">&rarr; Deep dive: Causal Inference in Observational Data</a></div>
+        <div class="s-c3bdfae"><a class="s-d16c858" href="../blog/causal-inference.html">&rarr; Deep dive: Causal Inference in Observational Data</a></div>
       </div>
       <div class="meta"><span class="module">PsyStat: DAG Builder module</span><span>Causal modeling</span></div>
     </article>
@@ -1180,7 +941,7 @@
         <p>The propensity score, introduced by Rosenbaum and Rubin (1983), is the probability of treatment assignment given observed covariates. Its key result: conditioning on the propensity score is sufficient to remove confounding from those covariates, even though it is a single number rather than a high-dimensional vector. Methods include 1:1 nearest-neighbor matching, optimal matching, kernel matching, and inverse probability of treatment weighting (IPTW).</p>
         <p>The critical limitation: propensity scores can only adjust for <em>observed</em> confounders. Hidden confounders bias the estimate just as in any non-randomized comparison &mdash; matching does not solve confounding, it just makes the matched sample look like a randomized trial on the variables you measured.</p>
         <p>Always check <strong>covariate balance</strong> after matching (standardized mean differences below .10 are a common target) and the <strong>region of common support</strong> (units outside the overlap range cannot be matched and must be discarded, narrowing the population to which the result generalizes).</p>
-        <div style="margin-top:8px"><a href="../blog/causal-inference.html" style="font-size:.85rem">&rarr; Deep dive: Causal Inference in Observational Data</a></div>
+        <div class="s-c3bdfae"><a class="s-d16c858" href="../blog/causal-inference.html">&rarr; Deep dive: Causal Inference in Observational Data</a></div>
       </div>
       <div class="meta"><span class="module">PsyStat: Propensity Matching module</span><span>Observational</span></div>
     </article>
@@ -1192,7 +953,7 @@
         <p>An instrument Z must satisfy three conditions: (1) <strong>relevance</strong> &mdash; Z is associated with treatment X; (2) <strong>exclusion restriction</strong> &mdash; Z affects the outcome Y <em>only</em> through X; (3) <strong>independence</strong> &mdash; Z is independent of unmeasured confounders. The classical estimator is two-stage least squares (2SLS): regress X on Z to get predicted X, then regress Y on the predicted X.</p>
         <p>IV identifies the <strong>local average treatment effect (LATE)</strong> for "compliers" &mdash; the units whose treatment status would have changed had the instrument changed. This is not the average treatment effect for the whole population, a subtlety often glossed over in applied work.</p>
         <p>Weak instruments (low relevance) produce wildly unstable IV estimates with bias toward OLS. The first-stage F-statistic should be at least 10, and ideally much higher. Recent advances (Mendelian randomization in epidemiology) leverage genetic variants as instruments under explicit causal assumptions.</p>
-        <div style="margin-top:8px"><a href="../blog/causal-inference.html" style="font-size:.85rem">&rarr; Deep dive: Causal Inference in Observational Data</a></div>
+        <div class="s-c3bdfae"><a class="s-d16c858" href="../blog/causal-inference.html">&rarr; Deep dive: Causal Inference in Observational Data</a></div>
       </div>
       <div class="meta"><span class="module">PsyStat: Causal Inference module</span><span>Endogeneity</span></div>
     </article>
@@ -1204,7 +965,7 @@
         <p>RDD applies when treatment is assigned based on whether a continuous "running variable" exceeds a threshold &mdash; a scholarship awarded above a test score cutoff, a Medicare benefit eligibility starting at age 65, a class-size limit triggering an extra teacher. Units just above and below the cutoff are presumed comparable except for treatment, allowing local causal inference.</p>
         <p>Two flavors: <strong>sharp RDD</strong> (treatment is a deterministic function of the running variable) and <strong>fuzzy RDD</strong> (the cutoff changes the probability of treatment but not deterministically; estimated via IV with the cutoff as instrument). Estimation is typically by local linear regression within an optimally chosen bandwidth (Imbens & Kalyanaraman, 2012).</p>
         <p><strong>Validity checks:</strong> covariates should not jump at the cutoff, the density of the running variable should not show manipulation around the cutoff (McCrary test), and the result should be robust to bandwidth choice. RDD has the strongest internal validity among observational designs &mdash; close to a randomized trial &mdash; but the result only generalizes to units near the cutoff.</p>
-        <div style="margin-top:8px"><a href="../blog/causal-inference.html" style="font-size:.85rem">&rarr; Deep dive: Causal Inference in Observational Data</a></div>
+        <div class="s-c3bdfae"><a class="s-d16c858" href="../blog/causal-inference.html">&rarr; Deep dive: Causal Inference in Observational Data</a></div>
       </div>
       <div class="meta"><span class="module">PsyStat: RDD module</span><span>Quasi-experiment</span></div>
     </article>
@@ -1217,7 +978,7 @@
         <p>The crucial identifying assumption is <strong>parallel trends</strong>: in the absence of treatment, the two groups would have evolved similarly. Pre-treatment data should be inspected for parallel trajectories, and event-study plots showing leads and lags around the treatment date are now standard for transparency.</p>
         <p>Recent econometric work (Goodman-Bacon, 2021; Callaway & Sant'Anna, 2021) has shown that the standard two-way fixed effects estimator can be badly biased when treatment is staggered across units and effects are heterogeneous. New estimators address this and are increasingly the norm.</p>
         <p><strong>Use case:</strong> A state raises its minimum wage in 2020. DiD compares wage and employment changes in that state vs. neighboring states pre- and post-2020.</p>
-        <div style="margin-top:8px"><a href="../blog/causal-inference.html" style="font-size:.85rem">&rarr; Deep dive: Causal Inference in Observational Data</a></div>
+        <div class="s-c3bdfae"><a class="s-d16c858" href="../blog/causal-inference.html">&rarr; Deep dive: Causal Inference in Observational Data</a></div>
       </div>
       <div class="meta"><span class="module">PsyStat: DiD module</span><span>Panel data</span></div>
     </article>
@@ -1229,7 +990,7 @@
         <p>A <strong>confounder</strong> is a common cause of both exposure and outcome (e.g., age affects both smoking and lung cancer). To estimate the causal effect of exposure, you must adjust for confounders. A <strong>mediator</strong> lies on the causal pathway from exposure to outcome (e.g., tar deposition mediates smoking's effect on cancer). Adjusting for it removes part of the very effect you're trying to estimate.</p>
         <p>A <strong>collider</strong> is a common <em>effect</em> of two variables (e.g., a hospital admission caused jointly by injury and illness). Adjusting for a collider opens a non-causal path between its parents and induces spurious association &mdash; the famous <strong>collider stratification bias</strong>. Restricting analysis to a subset based on a collider (e.g., studying only hospitalized patients) creates the same bias.</p>
         <p>The <strong>Table 2 fallacy</strong> (Westreich & Greenland, 2013) is the practice of interpreting all coefficients in a multivariable regression as causal effects of their respective predictors, when in fact only the target exposure has its causal effect identified by the chosen adjustment set; the other coefficients reflect a confused mix of direct and indirect paths.</p>
-        <div style="margin-top:8px"><a href="../blog/causal-inference.html" style="font-size:.85rem">&rarr; Deep dive: Causal Inference in Observational Data</a></div>
+        <div class="s-c3bdfae"><a class="s-d16c858" href="../blog/causal-inference.html">&rarr; Deep dive: Causal Inference in Observational Data</a></div>
       </div>
       <div class="meta"><span class="module">PsyStat: DAG Builder module</span><span>Conceptual</span></div>
     </article>
@@ -1275,7 +1036,7 @@
         <p>The classic diagnostic is the <strong>funnel plot</strong>: effect sizes plotted against precision (or its inverse). Without bias, the plot should be symmetric around the summary effect. Asymmetry &mdash; a gap of small, null-finding studies in the bottom of the plot &mdash; suggests publication bias. <strong>Egger's regression test</strong> formalizes this asymmetry, though it has low power with few studies and can confound bias with genuine small-study effects.</p>
         <p>Adjustment methods include <strong>trim-and-fill</strong> (impute hypothetical missing studies to restore symmetry), <strong>PET-PEESE</strong> (regress effect on standard error to estimate the bias-adjusted effect), and <strong>selection models</strong> that explicitly parameterize the publication process. <strong>p-curve</strong> and <strong>p-uniform</strong> use the distribution of significant p-values to infer evidential value beyond what selective reporting could produce.</p>
         <p>No single method is dispositive. Modern best practice runs several adjustment methods and reports their range as a sensitivity analysis. <strong>Pre-registration</strong> of studies and registries that include null results are the long-term solutions; statistical adjustments are damage control.</p>
-        <div style="margin-top:8px"><a href="../blog/replication-crisis.html" style="font-size:.85rem">&rarr; Deep dive: The Replication Crisis &amp; Pre-Registration</a></div>
+        <div class="s-c3bdfae"><a class="s-d16c858" href="../blog/replication-crisis.html">&rarr; Deep dive: The Replication Crisis &amp; Pre-Registration</a></div>
       </div>
       <div class="meta"><span class="module">PsyStat: Publication Bias module</span><span>Bias correction</span></div>
     </article>
@@ -1309,8 +1070,8 @@
 <section class="cat-section" id="references">
   <h2>Selected References</h2>
   <p class="cat-intro">Foundational and contemporary works that informed the entries above. Many of these are open-access or available through major university libraries.</p>
-  <div class="entry" style="max-width:none">
-    <div class="body" style="font-size:.85rem">
+  <div class="entry s-ca0a451">
+    <div class="body s-d16c858">
       <p>Aiken, L. S., &amp; West, S. G. (1991). <em>Multiple regression: Testing and interpreting interactions.</em> Sage.</p>
       <p>Baron, R. M., &amp; Kenny, D. A. (1986). The moderator-mediator variable distinction in social psychological research. <em>Journal of Personality and Social Psychology, 51</em>(6), 1173-1182.</p>
       <p>Benjamini, Y., &amp; Hochberg, Y. (1995). Controlling the false discovery rate. <em>Journal of the Royal Statistical Society: Series B, 57</em>(1), 289-300.</p>
@@ -1341,10 +1102,10 @@
 <!-- Footer -->
 <footer>
   <p>&copy; 2026 Moonlit Social Labs. All rights reserved.</p>
-  <p style="font-size:.8rem;color:var(--text3);max-width:680px;margin:0 auto">
+  <p class="s-dd62ba2">
     The Statistical Methods Encyclopedia is provided as a free educational reference. Entries are general guidance and do not replace consultation with a qualified statistician for high-stakes analyses. PsyStat Lab is a research tool and does not provide clinical or financial advice.
   </p>
-  <div class="footer-links" style="margin-top:16px">
+  <div class="footer-links s-c98a48d">
     <a href="landing.html">Home</a>
     <a href="features.html">Features</a>
     <a href="about.html">About</a>

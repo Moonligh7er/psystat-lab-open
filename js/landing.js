@@ -86,8 +86,8 @@ MODULES.forEach(cat => {
   row.className = 'cat-row';
   row.innerHTML = `<div class="cat-label">${cat.cat}</div><div class="cat-grid">${
     cat.items.map(m => `
-      <div class="mod-card" style="--icon-color:${m.color}">
-        <div class="mod-icon" style="background:${m.color}20">${m.icon}</div>
+      <div class="mod-card" data-color="${m.color}">
+        <div class="mod-icon">${m.icon}</div>
         <div>
           <div class="mod-name">${m.name}</div>
           <div class="mod-sub">${m.sub}</div>
@@ -95,6 +95,12 @@ MODULES.forEach(cat => {
       </div>
     `).join('')
   }</div>`;
+  // Colours are set through element.style (not style="" markup) so the CSP needs no 'unsafe-inline'.
+  row.querySelectorAll('.mod-card').forEach(card => {
+    const c = card.dataset.color;
+    card.style.setProperty('--icon-color', c);
+    card.querySelector('.mod-icon').style.background = c + '20';
+  });
   grid.appendChild(row);
 });
 

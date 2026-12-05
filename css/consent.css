@@ -1,0 +1,7 @@
+/* Cookie banner (js/consent.js). A stylesheet file, not injected <style> text, so the CSP needs no 'unsafe-inline'. */
+#cookie-consent{position:fixed;bottom:0;left:0;right:0;background:#1E293B;color:#CBD5E1;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;z-index:99999;font-family:system-ui,sans-serif;font-size:14px;border-top:1px solid #334155;flex-wrap:wrap}
+#cookie-consent a{color:#818CF8;text-decoration:underline}
+#cookie-consent .cookie-consent-buttons{display:flex;gap:8px}
+#cookie-consent button{padding:8px 20px;border-radius:8px;border:none;cursor:pointer;font-weight:600;font-size:14px}
+#cookie-accept{background:#6366F1;color:#fff}
+#cookie-reject{background:transparent;color:#94A3B8;border:1px solid #475569 !important}

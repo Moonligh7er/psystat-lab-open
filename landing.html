@@ -110,558 +110,8 @@
 }
 </script>
 
-<style>
-  /* ── Reset & Base ──────────────────────────────────────────────── */
-  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-  :root {
-    --bg: #0B0F1A;
-    --surface: #131926;
-    --elevated: #1A2236;
-    --border: #1E293B;
-    --text: #F1F5F9;
-    --text2: #94A3B8;
-    --text3: #64748B;
-    --primary: #6366F1;
-    --primary-glow: rgba(99,102,241,.25);
-    --cyan: #06B6D4;
-    --emerald: #10B981;
-    --amber: #F59E0B;
-    --rose: #F43F5E;
-    --violet: #8B5CF6;
-    --pink: #EC4899;
-    --orange: #FB923C;
-  }
-  html { scroll-behavior: smooth; font-size: 16px; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', system-ui, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.65;
-    overflow-x: hidden;
-    -webkit-font-smoothing: antialiased;
-  }
-  a { color: var(--cyan); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  ::selection { background: var(--primary); color: #fff; }
-
-  /* ── Utility ───────────────────────────────────────────────────── */
-  .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
-  .text-gradient {
-    background: linear-gradient(135deg, #818CF8, #6366F1, #06B6D4);
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-  .text-gradient-warm {
-    background: linear-gradient(135deg, #F59E0B, #F43F5E, #EC4899);
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-  .badge {
-    display: inline-block; font-size: .7rem; font-weight: 700;
-    letter-spacing: .08em; text-transform: uppercase;
-    padding: 4px 12px; border-radius: 100px;
-    background: var(--primary-glow); color: #818CF8;
-  }
-  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
-
-  /* ── Nav ────────────────────────────────────────────────────────── */
-  nav {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-    padding: 16px 0;
-    background: rgba(11,15,26,.7); backdrop-filter: blur(20px) saturate(180%);
-    border-bottom: 1px solid rgba(255,255,255,.04);
-    transition: background .3s;
-  }
-  nav .inner {
-    max-width: 1200px; margin: 0 auto; padding: 0 24px;
-    display: flex; align-items: center; justify-content: space-between;
-  }
-  nav .logo {
-    font-size: 1.25rem; font-weight: 800; letter-spacing: -.02em;
-    display: flex; align-items: center; gap: 10px;
-  }
-  nav .logo-icon {
-    width: 32px; height: 32px; border-radius: 8px;
-    background: linear-gradient(135deg, #6366F1, #06B6D4);
-    display: flex; align-items: center; justify-content: center;
-    font-size: .9rem; color: #fff;
-  }
-  nav .links { display: flex; gap: 32px; align-items: center; }
-  nav .links a { color: var(--text2); font-size: .875rem; font-weight: 500; transition: color .2s; }
-  nav .links a:hover { color: var(--text); text-decoration: none; }
-  nav .cta-sm {
-    padding: 8px 20px; border-radius: 8px; font-size: .875rem; font-weight: 600;
-    background: var(--primary); color: #fff; transition: transform .15s, box-shadow .15s;
-  }
-  nav .cta-sm:hover { transform: translateY(-1px); box-shadow: 0 4px 20px var(--primary-glow); text-decoration: none; }
-
-  /* ── Hero ───────────────────────────────────────────────────────── */
-  .hero {
-    min-height: 100vh; display: flex; flex-direction: column;
-    align-items: center; justify-content: center; text-align: center;
-    padding: 120px 24px 80px;
-    position: relative;
-  }
-  .hero .overline {
-    font-size: .8rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
-    color: var(--cyan); margin-bottom: 20px;
-    animation: fadeUp .8s ease both;
-  }
-  .hero h1 {
-    font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 800; letter-spacing: -.03em;
-    line-height: 1.1; max-width: 900px; margin-bottom: 24px;
-    animation: fadeUp .8s .1s ease both;
-  }
-  .hero .subtitle {
-    font-size: clamp(1.05rem, 2.2vw, 1.35rem); color: var(--text2);
-    max-width: 640px; line-height: 1.6; margin-bottom: 40px;
-    animation: fadeUp .8s .2s ease both;
-  }
-  .hero .cta-group {
-    display: flex; gap: 16px; flex-wrap: wrap; justify-content: center;
-    animation: fadeUp .8s .35s ease both;
-  }
-  .btn-primary {
-    padding: 14px 36px; border-radius: 12px; font-size: 1rem; font-weight: 700;
-    background: linear-gradient(135deg, #6366F1, #4F46E5); color: #fff;
-    border: none; cursor: pointer; position: relative; overflow: hidden;
-    transition: transform .15s, box-shadow .2s;
-  }
-  .btn-primary:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 30px var(--primary-glow);
-    text-decoration: none;
-  }
-  .btn-primary::after {
-    content: ''; position: absolute; inset: 0;
-    background: linear-gradient(135deg, transparent, rgba(255,255,255,.15));
-    opacity: 0; transition: opacity .2s;
-  }
-  .btn-primary:hover::after { opacity: 1; }
-  .btn-secondary {
-    padding: 14px 36px; border-radius: 12px; font-size: 1rem; font-weight: 600;
-    background: transparent; color: var(--text);
-    border: 1px solid var(--border); cursor: pointer;
-    transition: background .2s, border-color .2s;
-  }
-  .btn-secondary:hover { background: var(--surface); border-color: var(--text3); text-decoration: none; }
-
-  .hero-stats {
-    display: flex; gap: 48px; margin-top: 64px;
-    animation: fadeUp .8s .5s ease both;
-  }
-  .hero-stats .stat { text-align: center; }
-  .hero-stats .stat-num {
-    font-size: 2rem; font-weight: 800; letter-spacing: -.02em;
-  }
-  .hero-stats .stat-label { font-size: .8rem; color: var(--text3); margin-top: 4px; }
-
-  .scroll-hint {
-    position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%);
-    animation: bounce 2s infinite;
-    color: var(--text3); font-size: .8rem; text-align: center;
-  }
-  .scroll-hint span { display: block; font-size: 1.4rem; margin-bottom: 4px; }
-
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(24px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-  @keyframes bounce {
-    0%, 100% { transform: translateX(-50%) translateY(0); }
-    50% { transform: translateX(-50%) translateY(8px); }
-  }
-
-  /* ── Section base ──────────────────────────────────────────────── */
-  section { padding: 100px 0; position: relative; }
-  section .section-head { text-align: center; margin-bottom: 64px; }
-  section .section-head .overline {
-    font-size: .75rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
-    color: var(--primary); margin-bottom: 12px;
-  }
-  section .section-head h2 {
-    font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 800; letter-spacing: -.02em;
-    margin-bottom: 16px;
-  }
-  section .section-head p { color: var(--text2); max-width: 600px; margin: 0 auto; font-size: 1.05rem; }
-
-  /* ── Problem / Pain ────────────────────────────────────────────── */
-  .pain { background: linear-gradient(180deg, transparent, rgba(19,25,38,.74) 18%, rgba(19,25,38,.74) 82%, transparent); }
-  .pain-grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 24px;
-  }
-  .pain-card {
-    padding: 32px; border-radius: 16px;
-    background: var(--elevated); border: 1px solid var(--border);
-    position: relative; overflow: hidden;
-    transition: transform .2s, border-color .2s;
-  }
-  .pain-card:hover { transform: translateY(-4px); border-color: var(--rose); }
-  .pain-card .emoji { font-size: 2rem; margin-bottom: 16px; display: block; }
-  .pain-card h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 8px; }
-  .pain-card p { color: var(--text2); font-size: .92rem; }
-  .pain-card::before {
-    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
-    background: linear-gradient(90deg, var(--rose), var(--orange)); opacity: .6;
-  }
-
-  /* ── Solution / Reveal ─────────────────────────────────────────── */
-  .reveal-banner {
-    text-align: center; padding: 80px 24px;
-    background: linear-gradient(180deg, transparent, rgba(99,102,241,.04), transparent);
-  }
-  .reveal-banner h2 {
-    font-size: clamp(1.6rem, 3.5vw, 2.4rem); font-weight: 800; margin-bottom: 16px;
-  }
-  .reveal-banner p { color: var(--text2); max-width: 600px; margin: 0 auto; font-size: 1.05rem; }
-
-  /* ── Module Showcase ───────────────────────────────────────────── */
-  .modules-section { overflow: hidden; }
-  .module-categories { display: flex; flex-direction: column; gap: 48px; }
-  .cat-row {}
-  .cat-label {
-    font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
-    color: var(--text3); margin-bottom: 16px; padding-left: 4px;
-  }
-  .cat-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-    gap: 12px;
-  }
-  .mod-card {
-    display: flex; align-items: center; gap: 12px;
-    padding: 14px 16px; border-radius: 12px;
-    background: var(--surface); border: 1px solid var(--border);
-    transition: transform .15s, border-color .2s, box-shadow .2s;
-    cursor: default;
-  }
-  .mod-card:hover {
-    transform: translateY(-2px);
-    border-color: var(--icon-color);
-    box-shadow: 0 4px 20px rgba(0,0,0,.3);
-  }
-  .mod-icon {
-    width: 36px; height: 36px; border-radius: 8px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 1rem; flex-shrink: 0;
-  }
-  .mod-card .mod-name { font-size: .88rem; font-weight: 600; }
-  .mod-card .mod-sub { font-size: .72rem; color: var(--text3); margin-top: 2px; }
-
-  /* ── Feature Highlights (alternating) ──────────────────────────── */
-  .highlight {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 64px;
-    align-items: center; padding: 80px 0;
-  }
-  .highlight:nth-child(even) .hl-visual { order: -1; }
-  .hl-text .overline {
-    font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
-    margin-bottom: 12px;
-  }
-  .hl-text h3 { font-size: 1.8rem; font-weight: 800; margin-bottom: 16px; letter-spacing: -.01em; }
-  .hl-text p { color: var(--text2); margin-bottom: 24px; font-size: .95rem; }
-  .hl-text .hl-bullets { list-style: none; display: flex; flex-direction: column; gap: 10px; }
-  .hl-text .hl-bullets li {
-    display: flex; align-items: flex-start; gap: 10px;
-    font-size: .9rem; color: var(--text2);
-  }
-  .hl-text .hl-bullets li .check {
-    color: var(--emerald); font-size: 1rem; flex-shrink: 0; margin-top: 2px;
-  }
-  .hl-text .hl-cta {
-    display: inline-flex; align-items: center; gap: 6px;
-    margin-top: 20px; padding: 8px 14px;
-    background: rgba(99,102,241,.1); border: 1px solid rgba(99,102,241,.3);
-    border-radius: 8px; color: var(--primary); font-size: .85rem;
-    font-weight: 700; text-decoration: none; transition: background .15s, border-color .15s;
-  }
-  .hl-text .hl-cta:hover { background: rgba(99,102,241,.18); border-color: rgba(99,102,241,.55); text-decoration: none; }
-  .hl-text .hl-cta .arrow { transition: transform .15s; }
-  .hl-text .hl-cta:hover .arrow { transform: translateX(2px); }
-  .hl-visual {
-    border-radius: 16px; overflow: hidden; position: relative;
-    background: var(--surface); border: 1px solid var(--border);
-    padding: 32px; min-height: 340px;
-    display: flex; flex-direction: column; justify-content: center;
-  }
-  .hl-visual .mock-label {
-    font-size: .65rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
-    color: var(--text3); margin-bottom: 16px;
-  }
-
-  /* Mock UI elements */
-  .mock-result {
-    padding: 16px; border-radius: 10px; margin-bottom: 12px;
-    background: var(--elevated); border-left: 3px solid var(--emerald);
-  }
-  .mock-result.warning { border-left-color: var(--amber); }
-  .mock-result.info { border-left-color: var(--primary); }
-  .mock-result .mr-title { font-size: .8rem; font-weight: 700; margin-bottom: 6px; }
-  .mock-result .mr-row {
-    display: flex; justify-content: space-between; font-size: .78rem; color: var(--text2);
-    padding: 3px 0;
-  }
-  .mock-result .mr-val { font-weight: 600; color: var(--text); font-family: 'SF Mono', 'Fira Code', monospace; }
-  .mock-apa {
-    padding: 14px 16px; border-radius: 8px;
-    background: rgba(99,102,241,.08); border: 1px dashed rgba(99,102,241,.3);
-    font-family: 'Georgia', serif; font-size: .82rem; color: var(--text2);
-    font-style: italic; line-height: 1.6;
-  }
-
-  .mock-chat {
-    display: flex; flex-direction: column; gap: 12px;
-  }
-  .mock-msg {
-    max-width: 85%; padding: 12px 16px; border-radius: 14px;
-    font-size: .82rem; line-height: 1.5;
-  }
-  .mock-msg.user {
-    align-self: flex-end; background: var(--primary); color: #fff;
-    border-bottom-right-radius: 4px;
-  }
-  .mock-msg.ai {
-    align-self: flex-start; background: var(--elevated); color: var(--text);
-    border-bottom-left-radius: 4px; border: 1px solid var(--border);
-  }
-  .mock-msg .ai-label { font-size: .65rem; font-weight: 700; color: var(--violet); margin-bottom: 4px; }
-
-  .mock-pipeline {
-    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
-  }
-  .mock-step {
-    padding: 8px 14px; border-radius: 8px; font-size: .75rem; font-weight: 600;
-    display: flex; align-items: center; gap: 6px;
-  }
-  .mock-step .step-num {
-    width: 18px; height: 18px; border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    font-size: .6rem; font-weight: 800;
-  }
-  .mock-arrow { color: var(--text3); font-size: .9rem; }
-
-  /* ── Social Proof ──────────────────────────────────────────────── */
-  .social-proof {
-    background: linear-gradient(180deg, transparent, rgba(19,25,38,.74) 18%, rgba(19,25,38,.74) 82%, transparent);
-  }
-  .proof-grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 24px;
-  }
-  .proof-card {
-    padding: 32px; border-radius: 16px;
-    background: var(--elevated); border: 1px solid var(--border);
-    position: relative;
-  }
-  .proof-card .quote-mark {
-    font-size: 3rem; line-height: 1; color: var(--primary); opacity: .3;
-    font-family: Georgia, serif; position: absolute; top: 16px; left: 24px;
-  }
-  .proof-card blockquote {
-    font-size: .92rem; color: var(--text2); line-height: 1.65;
-    margin-bottom: 20px; padding-top: 20px;
-  }
-  .proof-card .attribution { display: flex; align-items: center; gap: 12px; }
-  .proof-card .avatar {
-    width: 40px; height: 40px; border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    font-size: .9rem; font-weight: 700; color: #fff;
-  }
-  .proof-card .attr-name { font-size: .85rem; font-weight: 600; }
-  .proof-card .attr-role { font-size: .75rem; color: var(--text3); }
-
-  /* ── Comparison ────────────────────────────────────────────────── */
-  .comparison { overflow: hidden; }
-  .comp-table {
-    width: 100%; border-collapse: separate; border-spacing: 0;
-    border-radius: 16px; overflow: hidden;
-    background: var(--surface); border: 1px solid var(--border);
-  }
-  .comp-table th, .comp-table td { padding: 16px 20px; text-align: left; }
-  .comp-table thead th {
-    background: var(--elevated); font-size: .8rem; font-weight: 700;
-    letter-spacing: .06em; text-transform: uppercase; color: var(--text2);
-    border-bottom: 1px solid var(--border);
-  }
-  .comp-table thead th:last-child { color: var(--primary); }
-  .comp-table tbody td {
-    font-size: .88rem; border-bottom: 1px solid var(--border);
-    vertical-align: top;
-  }
-  .comp-table tbody tr:last-child td { border-bottom: none; }
-  .comp-table .feat-name { font-weight: 600; color: var(--text); }
-  .comp-table .yes { color: var(--emerald); font-weight: 600; }
-  .comp-table .no { color: var(--text3); }
-  .comp-table .partial { color: var(--amber); }
-  .comp-table .ours {
-    background: rgba(99,102,241,.04);
-    border-left: 2px solid var(--primary);
-  }
-
-  /* ── Workflow ───────────────────────────────────────────────────── */
-  .workflow-steps {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 24px; position: relative;
-  }
-  .workflow-steps::before {
-    content: ''; position: absolute; top: 40px; left: 10%; right: 10%;
-    height: 2px; background: linear-gradient(90deg, transparent, var(--primary), var(--cyan), var(--emerald), transparent);
-    z-index: 0;
-  }
-  .wf-step {
-    text-align: center; position: relative; z-index: 1;
-    padding: 32px 20px; border-radius: 16px;
-    background: var(--surface); border: 1px solid var(--border);
-    transition: transform .2s, border-color .2s;
-  }
-  .wf-step:hover { transform: translateY(-4px); border-color: var(--primary); }
-  .wf-step .wf-num {
-    width: 48px; height: 48px; border-radius: 50%; margin: 0 auto 16px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 1.1rem; font-weight: 800;
-    background: linear-gradient(135deg, var(--primary), var(--cyan));
-    color: #fff;
-  }
-  .wf-step h4 { font-size: 1rem; font-weight: 700; margin-bottom: 8px; }
-  .wf-step p { font-size: .82rem; color: var(--text2); }
-
-  /* ── Pricing / CTA ─────────────────────────────────────────────── */
-  .final-cta {
-    text-align: center; padding: 120px 24px;
-    position: relative;
-  }
-  .final-cta::before {
-    content: ''; position: absolute; inset: 0;
-    background: radial-gradient(ellipse 60% 50% at 50% 100%, rgba(99,102,241,.1), transparent);
-    pointer-events: none;
-  }
-  .final-cta h2 {
-    font-size: clamp(2rem, 4.5vw, 3.2rem); font-weight: 800; letter-spacing: -.02em;
-    margin-bottom: 20px;
-  }
-  .final-cta p { color: var(--text2); max-width: 560px; margin: 0 auto 40px; font-size: 1.1rem; }
-  .final-cta .btn-primary { font-size: 1.1rem; padding: 18px 48px; }
-  .final-cta .subtext { color: var(--text3); font-size: .82rem; margin-top: 16px; }
-
-  /* ── Stats strip ───────────────────────────────────────────────── */
-  .stats-strip {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-    gap: 24px; padding: 64px 0; text-align: center;
-  }
-  .ss-item .ss-num { font-size: 2.4rem; font-weight: 800; letter-spacing: -.02em; }
-  .ss-item .ss-label { font-size: .82rem; color: var(--text3); margin-top: 4px; }
-
-  /* ── Footer ────────────────────────────────────────────────────── */
-  footer {
-    padding: 48px 0; text-align: center; border-top: 1px solid var(--border);
-  }
-  footer p { color: var(--text3); font-size: .82rem; }
-  footer .foot-links { margin-top: 12px; display: flex; gap: 24px; justify-content: center; }
-  footer .foot-links a { color: var(--text3); font-size: .8rem; }
-  footer .foot-links a:hover { color: var(--text); }
-
-  /* ── Pricing cards ────────────────────────────────────────────── */
-  #pricing .pain-card::before {
-    background: linear-gradient(90deg, var(--primary), var(--cyan));
-  }
-  #pricing .pain-card:hover { border-color: var(--primary); }
-
-  /* ── Scroll reveal ─────────────────────────────────────────────── */
-  .reveal-on-scroll {
-    opacity: 0; transform: translateY(30px);
-    transition: opacity .7s ease, transform .7s ease;
-  }
-  .reveal-on-scroll.revealed { opacity: 1; transform: translateY(0); }
-
-  /* ── Responsive ────────────────────────────────────────────────── */
-  @media (max-width: 768px) {
-    .hero-stats { gap: 24px; flex-wrap: wrap; justify-content: center; }
-    .highlight { grid-template-columns: 1fr; gap: 32px; }
-    .highlight:nth-child(even) .hl-visual { order: 0; }
-    nav .links { display: none; }
-    .stats-strip { grid-template-columns: repeat(2, 1fr); }
-    .comp-table { font-size: .82rem; }
-    .comp-table th, .comp-table td { padding: 10px 12px; }
-    .workflow-steps::before { display: none; }
-    .mobile-nav { display: flex; }
-    body { padding-bottom: 60px; } /* clear bottom nav */
-  }
-
-  /* ── Sticky mobile bottom nav ─────────────────────────────────── */
-  .mobile-nav {
-    display: none;
-    position: fixed; left: 0; right: 0; bottom: 0; z-index: 90;
-    background: rgba(11,15,26,.92); backdrop-filter: blur(18px) saturate(180%);
-    border-top: 1px solid rgba(255,255,255,.06);
-    padding: 8px 4px calc(8px + env(safe-area-inset-bottom));
-    justify-content: space-around; align-items: stretch;
-  }
-  .mobile-nav a {
-    flex: 1; text-align: center;
-    color: var(--text2); font-size: .72rem; font-weight: 600;
-    padding: 6px 4px; border-radius: 8px;
-    text-decoration: none; transition: color .15s, background .15s;
-  }
-  .mobile-nav a:hover, .mobile-nav a:active { color: var(--text); background: rgba(99,102,241,.12); text-decoration: none; }
-  .mobile-nav a.primary { color: var(--primary); }
-
-  /* ── Accordion FAQ ─────────────────────────────────────────────── */
-  .faq-list { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 8px; }
-  .faq-item {
-    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
-    overflow: hidden; transition: border-color .2s;
-  }
-  .faq-item:hover { border-color: var(--text3); }
-  .faq-q {
-    width: 100%; background: none; border: none; color: var(--text);
-    padding: 18px 20px; font-size: .95rem; font-weight: 600;
-    text-align: left; cursor: pointer;
-    display: flex; justify-content: space-between; align-items: center;
-    font-family: inherit;
-  }
-  .faq-q .arrow { transition: transform .2s; color: var(--text3); }
-  .faq-q[aria-expanded="true"] .arrow { transform: rotate(180deg); }
-  .faq-a {
-    max-height: 0; overflow: hidden; transition: max-height .3s ease, padding .3s ease;
-    padding: 0 20px; color: var(--text2); font-size: .88rem; line-height: 1.65;
-  }
-  .faq-a.open { max-height: 300px; padding: 0 20px 18px; }
-
-  /* ── Glow card effect ──────────────────────────────────────────── */
-  .glow-card {
-    position: relative; border-radius: 16px; overflow: hidden;
-  }
-  .glow-card::before {
-    content: ''; position: absolute; inset: -1px;
-    background: conic-gradient(from 180deg, var(--primary), var(--cyan), var(--pink), var(--primary));
-    opacity: 0; transition: opacity .4s;
-    z-index: -1; border-radius: 17px;
-  }
-  .glow-card:hover::before { opacity: .6; }
-
-  /* ── Ticker ────────────────────────────────────────────────────── */
-  .ticker-wrap {
-    overflow: hidden; padding: 24px 0;
-    border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
-    background: var(--surface);
-  }
-  .ticker {
-    display: flex; gap: 48px; animation: ticker 40s linear infinite;
-    width: max-content;
-  }
-  .ticker .tick-item {
-    white-space: nowrap; font-size: .82rem; font-weight: 600;
-    color: var(--text3); display: flex; align-items: center; gap: 8px;
-  }
-  .ticker .tick-item .dot {
-    width: 6px; height: 6px; border-radius: 50%; background: var(--primary);
-  }
-  @keyframes ticker {
-    0% { transform: translateX(0); }
-    100% { transform: translateX(-50%); }
-  }
-</style>
+<link rel="stylesheet" href="/css/landing.css">
+<link rel="stylesheet" href="/css/inline.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -700,7 +150,7 @@
   <div class="inner">
     <div class="logo">
       <div class="logo-icon">&Psi;</div>
-      <span>PsyStat <span class="text-gradient">Lab</span></span><span style="display:inline-block;background:#7C3AED;color:#fff;font-size:.6rem;font-weight:700;letter-spacing:.06em;padding:2px 7px;border-radius:999px;margin-left:8px;vertical-align:middle;text-transform:uppercase">BETA</span>
+      <span>PsyStat <span class="text-gradient">Lab</span></span><span class="s-ab60951">BETA</span>
     </div>
     <div class="links">
       <a href="#features">Features</a>
@@ -836,7 +286,7 @@
   <div class="container">
     <div class="highlight reveal-on-scroll">
       <div class="hl-text">
-        <div class="overline" style="color: var(--violet);">AI-Powered</div>
+        <div class="overline s-528b049">AI-Powered</div>
         <h3>An AI advisor that <em>actually</em> understands statistics</h3>
         <p>Not a chatbot with a statistics textbook. PsyStat's AI knows your data, your modules, your last analysis, and the specific nuances of behavioral science methodology.</p>
         <ul class="hl-bullets">
@@ -854,7 +304,7 @@
           <div class="mock-msg ai">
             <div class="ai-label">PsyStat AI</div>
             For a 2&times;2 mixed design (pre/post &times; group), use a <strong>Mixed ANOVA</strong> &mdash; it tests the interaction between time and group. First, I'd check normality (Shapiro-Wilk) and sphericity. If violated, consider a non-parametric alternative or robust mixed model.<br><br>
-            <a href="/dashboard" style="color: var(--cyan); text-decoration:none;">&#9654; Go to Stats Studio &rarr; Mixed ANOVA</a>
+            <a class="s-f3bc4dd" href="/dashboard">&#9654; Go to Stats Studio &rarr; Mixed ANOVA</a>
           </div>
           <div class="mock-msg user">What effect size should I report?</div>
           <div class="mock-msg ai">
@@ -868,7 +318,7 @@
     <!-- Feature Highlight 2: Assumption Checking -->
     <div class="highlight reveal-on-scroll">
       <div class="hl-text">
-        <div class="overline" style="color: var(--emerald);">Assumption Intelligence</div>
+        <div class="overline s-a48029f">Assumption Intelligence</div>
         <h3>Never run a test on violated assumptions again</h3>
         <p>PsyStat automatically checks every relevant assumption before each analysis &mdash; normality, homogeneity, sphericity, linearity, independence &mdash; and suggests alternatives when things go wrong.</p>
         <ul class="hl-bullets">
@@ -885,18 +335,18 @@
           <div class="mr-title">&#9989; Normality (Shapiro-Wilk)</div>
           <div class="mr-row"><span>W-statistic</span><span class="mr-val">0.971</span></div>
           <div class="mr-row"><span>p-value</span><span class="mr-val">0.342</span></div>
-          <div class="mr-row"><span>Verdict</span><span class="mr-val" style="color: var(--emerald);">Passed</span></div>
+          <div class="mr-row"><span>Verdict</span><span class="mr-val s-a48029f">Passed</span></div>
         </div>
         <div class="mock-result warning">
           <div class="mr-title">&#9888;&#65039; Homogeneity of Variance (Levene's)</div>
           <div class="mr-row"><span>F-statistic</span><span class="mr-val">4.82</span></div>
-          <div class="mr-row"><span>p-value</span><span class="mr-val" style="color: var(--amber);">0.031</span></div>
-          <div class="mr-row"><span>Verdict</span><span class="mr-val" style="color: var(--amber);">Violated &mdash; use Welch's t</span></div>
+          <div class="mr-row"><span>p-value</span><span class="mr-val s-b94de2e">0.031</span></div>
+          <div class="mr-row"><span>Verdict</span><span class="mr-val s-b94de2e">Violated &mdash; use Welch's t</span></div>
         </div>
         <div class="mock-result">
           <div class="mr-title">&#9989; Independence</div>
           <div class="mr-row"><span>Durbin-Watson</span><span class="mr-val">1.94</span></div>
-          <div class="mr-row"><span>Verdict</span><span class="mr-val" style="color: var(--emerald);">Passed</span></div>
+          <div class="mr-row"><span>Verdict</span><span class="mr-val s-a48029f">Passed</span></div>
         </div>
       </div>
     </div>
@@ -904,11 +354,11 @@
     <!-- Feature Highlight 3: APA & Export -->
     <div class="highlight reveal-on-scroll">
       <div class="hl-text">
-        <div class="overline" style="color: var(--cyan);">Publication-Ready Output</div>
+        <div class="overline s-2e484f7">Publication-Ready Output</div>
         <h3>From analysis to manuscript in one tap</h3>
         <p>Every result comes with APA 7th edition formatting, confidence intervals on effect sizes, and plain-language interpretation. Copy, export, cite.</p>
         <ul class="hl-bullets">
-          <li><span class="check">&#10003;</span> One-tap APA copy: <code style="font-size:.8rem; color:var(--cyan);">t(48) = 2.34, p = .023, d = 0.67, 95% CI [0.09, 1.25]</code></li>
+          <li><span class="check">&#10003;</span> One-tap APA copy: <code class="s-7f98b9a">t(48) = 2.34, p = .023, d = 0.67, 95% CI [0.09, 1.25]</code></li>
           <li><span class="check">&#10003;</span> PDF reports with tables, interpretation, and references</li>
           <li><span class="check">&#10003;</span> CSV export for any result set</li>
           <li><span class="check">&#10003;</span> Dual framework reporting (frequentist + Bayesian side-by-side)</li>
@@ -934,7 +384,7 @@
     <!-- Feature Highlight 4: Multiverse & Robustness -->
     <div class="highlight reveal-on-scroll">
       <div class="hl-text">
-        <div class="overline" style="color: var(--rose);">Robustness</div>
+        <div class="overline s-33f7bc2">Robustness</div>
         <h3>Prove your finding isn't a fluke of analytic choices</h3>
         <p>Multiverse analysis runs every reasonable combination of your decisions &mdash; outlier methods, transformations, test variants &mdash; and shows whether your conclusion survives them all. Reviewers love this.</p>
         <ul class="hl-bullets">
@@ -947,36 +397,36 @@
       </div>
       <div class="hl-visual">
         <div class="mock-label">Specification Curve &mdash; illustrative</div>
-        <div style="display:flex;flex-direction:column;gap:6px;">
-          <div style="display:flex;align-items:flex-end;gap:3px;height:120px;padding-bottom:2px;border-bottom:1px solid var(--border);">
-            <div style="width:4px;height:15%;background:var(--emerald);border-radius:2px;" title="spec 1"></div>
-            <div style="width:4px;height:25%;background:var(--emerald);border-radius:2px;"></div>
-            <div style="width:4px;height:30%;background:var(--emerald);border-radius:2px;"></div>
-            <div style="width:4px;height:35%;background:var(--emerald);border-radius:2px;"></div>
-            <div style="width:4px;height:38%;background:var(--emerald);border-radius:2px;"></div>
-            <div style="width:4px;height:42%;background:var(--emerald);border-radius:2px;"></div>
-            <div style="width:4px;height:45%;background:var(--emerald);border-radius:2px;"></div>
-            <div style="width:4px;height:48%;background:var(--emerald);border-radius:2px;"></div>
-            <div style="width:4px;height:50%;background:var(--emerald);border-radius:2px;"></div>
-            <div style="width:4px;height:52%;background:var(--emerald);border-radius:2px;"></div>
-            <div style="width:4px;height:55%;background:var(--primary);border-radius:2px;"></div>
-            <div style="width:4px;height:58%;background:var(--primary);border-radius:2px;"></div>
-            <div style="width:4px;height:60%;background:var(--primary);border-radius:2px;"></div>
-            <div style="width:4px;height:63%;background:var(--primary);border-radius:2px;"></div>
-            <div style="width:4px;height:65%;background:var(--primary);border-radius:2px;"></div>
-            <div style="width:4px;height:68%;background:var(--primary);border-radius:2px;"></div>
-            <div style="width:4px;height:72%;background:var(--primary);border-radius:2px;"></div>
-            <div style="width:4px;height:75%;background:var(--primary);border-radius:2px;"></div>
-            <div style="width:4px;height:80%;background:var(--primary);border-radius:2px;"></div>
-            <div style="width:4px;height:85%;background:var(--primary);border-radius:2px;"></div>
+        <div class="s-dfdcc18">
+          <div class="s-4dfc558">
+            <div class="s-2452eed" title="spec 1"></div>
+            <div class="s-b561223"></div>
+            <div class="s-b55c3ef"></div>
+            <div class="s-1c6e956"></div>
+            <div class="s-f161cec"></div>
+            <div class="s-f74b795"></div>
+            <div class="s-ecbf65d"></div>
+            <div class="s-0523c3c"></div>
+            <div class="s-6f31368"></div>
+            <div class="s-07976d8"></div>
+            <div class="s-450440c"></div>
+            <div class="s-064fd25"></div>
+            <div class="s-b3dd357"></div>
+            <div class="s-00c9942"></div>
+            <div class="s-c2a1bda"></div>
+            <div class="s-ec50fee"></div>
+            <div class="s-e0340cb"></div>
+            <div class="s-30eac37"></div>
+            <div class="s-8a52e2e"></div>
+            <div class="s-cd3d43b"></div>
           </div>
-          <div style="font-size:.7rem;color:var(--text3);text-align:center;">20 specification variants &mdash; sorted by effect size</div>
+          <div class="s-1d900c1">20 specification variants &mdash; sorted by effect size</div>
         </div>
-        <div style="margin-top:16px;padding:12px 14px;border-radius:8px;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.25);display:flex;align-items:center;gap:8px;">
-          <span style="font-size:1.2rem;">&#9989;</span>
+        <div class="s-4041393">
+          <span class="s-b44b008">&#9989;</span>
           <div>
-            <div style="font-size:.8rem;font-weight:700;color:var(--emerald);">Highly Robust</div>
-            <div style="font-size:.72rem;color:var(--text2);">20/20 specifications significant (100%). Median d = 0.64</div>
+            <div class="s-fbf46b1">Highly Robust</div>
+            <div class="s-cd28a9c">20/20 specifications significant (100%). Median d = 0.64</div>
           </div>
         </div>
       </div>
@@ -1054,7 +504,7 @@
       <h2>Honestly, <span class="text-gradient">compare us</span></h2>
       <p>We didn't build a clone. We built what should have existed all along.</p>
     </div>
-    <div class="reveal-on-scroll" style="overflow-x:auto;">
+    <div class="reveal-on-scroll s-5ad570b">
       <table class="comp-table">
         <thead>
           <tr>
@@ -1152,13 +602,13 @@
           </tr>
         </tbody>
       </table>
-      <p style="margin-top:12px; font-size:.72rem; color:var(--text3); text-align:center;">
-        Comparison reflects <a href="https://www.ibm.com/products/spss-statistics" target="_blank" rel="noopener" style="color:var(--text3);text-decoration:underline;">SPSS v31</a> (June 2025),
-        <a href="https://jasp-stats.org/" target="_blank" rel="noopener" style="color:var(--text3);text-decoration:underline;">JASP 0.19.3</a> (Jan 2025),
-        <a href="https://www.jamovi.org/" target="_blank" rel="noopener" style="color:var(--text3);text-decoration:underline;">jamovi 2.x</a>,
+      <p class="s-8bc6285">
+        Comparison reflects <a class="s-dc326d3" href="https://www.ibm.com/products/spss-statistics" target="_blank" rel="noopener">SPSS v31</a> (June 2025),
+        <a class="s-dc326d3" href="https://jasp-stats.org/" target="_blank" rel="noopener">JASP 0.19.3</a> (Jan 2025),
+        <a class="s-dc326d3" href="https://www.jamovi.org/" target="_blank" rel="noopener">jamovi 2.x</a>,
         and R 4.x ecosystem as of March 2026.
         <span id="compare-last-reviewed"></span>
-        We aim to be fair &mdash; <a href="mailto:[email removed]?subject=Comparison%20table%20correction" style="color:var(--text3);text-decoration:underline;">corrections welcome</a>.
+        We aim to be fair &mdash; <a class="s-dc326d3" href="mailto:[email removed]?subject=Comparison%20table%20correction">corrections welcome</a>.
       </p>
     </div>
   </div>
@@ -1169,7 +619,7 @@
   <div class="container">
     <div class="highlight reveal-on-scroll">
       <div class="hl-text">
-        <div class="overline" style="color: var(--orange);">Reproducibility</div>
+        <div class="overline s-85f877e">Reproducibility</div>
         <h3>Build analysis pipelines, not one-off analyses</h3>
         <p>Chain steps together into reproducible workflows. Clean &rarr; check assumptions &rarr; analyze &rarr; effect sizes &rarr; export. Save the pipeline, share it, run it on new data.</p>
         <ul class="hl-bullets">
@@ -1183,34 +633,34 @@
       <div class="hl-visual">
         <div class="mock-label">Pipeline Builder &mdash; example workflow</div>
         <div class="mock-pipeline">
-          <div class="mock-step" style="background:rgba(14,165,233,.12);color:#0EA5E9;">
-            <div class="step-num" style="background:#0EA5E9;color:#fff;">1</div> Import CSV
+          <div class="mock-step s-17ab229">
+            <div class="step-num s-4f339bc">1</div> Import CSV
           </div>
           <span class="mock-arrow">&rarr;</span>
-          <div class="mock-step" style="background:rgba(16,185,129,.12);color:#10B981;">
-            <div class="step-num" style="background:#10B981;color:#fff;">2</div> Outliers (IQR)
+          <div class="mock-step s-2b9cb54">
+            <div class="step-num s-6056381">2</div> Outliers (IQR)
           </div>
           <span class="mock-arrow">&rarr;</span>
-          <div class="mock-step" style="background:rgba(245,158,11,.12);color:#F59E0B;">
-            <div class="step-num" style="background:#F59E0B;color:#fff;">3</div> Normality
+          <div class="mock-step s-7752294">
+            <div class="step-num s-30fbf4c">3</div> Normality
           </div>
           <span class="mock-arrow">&rarr;</span>
-          <div class="mock-step" style="background:rgba(99,102,241,.12);color:#6366F1;">
-            <div class="step-num" style="background:#6366F1;color:#fff;">4</div> ANOVA
+          <div class="mock-step s-1ed4610">
+            <div class="step-num s-6fda668">4</div> ANOVA
           </div>
           <span class="mock-arrow">&rarr;</span>
-          <div class="mock-step" style="background:rgba(139,92,246,.12);color:#8B5CF6;">
-            <div class="step-num" style="background:#8B5CF6;color:#fff;">5</div> Effect Size
+          <div class="mock-step s-032b630">
+            <div class="step-num s-aa1ea21">5</div> Effect Size
           </div>
           <span class="mock-arrow">&rarr;</span>
-          <div class="mock-step" style="background:rgba(236,72,153,.12);color:#EC4899;">
-            <div class="step-num" style="background:#EC4899;color:#fff;">6</div> APA Report
+          <div class="mock-step s-1edbf69">
+            <div class="step-num s-0685832">6</div> APA Report
           </div>
         </div>
-        <div style="margin-top:20px;padding:12px;border-radius:8px;background:var(--elevated);font-size:.78rem;color:var(--text2);">
-          <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
-            <span style="font-weight:600;color:var(--text);">Pipeline: Pre/Post ANOVA</span>
-            <span style="color:var(--emerald);">&#9679; Ready</span>
+        <div class="s-72b8959">
+          <div class="s-d474d42">
+            <span class="s-f039a05">Pipeline: Pre/Post ANOVA</span>
+            <span class="s-5eb3f94">&#9679; Ready</span>
           </div>
           6 steps &middot; Estimated runtime: &lt;3 seconds &middot; Fully reproducible
         </div>
@@ -1228,7 +678,7 @@
       <p>Built-in rigor checks, convergence testing, and sensitivity analysis &mdash; so you publish with confidence.</p>
     </div>
     <div class="pain-grid">
-      <div class="pain-card reveal-on-scroll" style="--card-accent: var(--rose);">
+      <div class="pain-card reveal-on-scroll s-234f023">
         <span class="emoji">&#127919;</span>
         <h3>Adversarial Reviewer</h3>
         <p>A rule-based checklist that flags what a reviewer is likely to question &mdash; sensitivity, multiple testing, effect size, precision, p-values just under .05 &mdash; with a recommendation for each.</p>
@@ -1273,7 +723,7 @@
 </section>
 
 <!-- Research Lifecycle -->
-<section style="background: linear-gradient(180deg, transparent, rgba(19,25,38,.74) 18%, rgba(19,25,38,.74) 82%, transparent);">
+<section class="s-c288c10">
   <div class="container">
     <div class="section-head reveal-on-scroll">
       <div class="overline">Research Lifecycle</div>
@@ -1294,7 +744,7 @@
       <div class="pain-card reveal-on-scroll">
         <span class="emoji">&#128220;</span>
         <h3>IRB/Ethics Generator</h3>
-        <p>AI-powered ethics application drafting. Answer prompts about your study and get a draft IRB protocol, consent form, and risk assessment. <em style="color:var(--text3);font-size:.85em;">Starting template only &mdash; requires review by your IRB and PI before submission.</em></p>
+        <p>AI-powered ethics application drafting. Answer prompts about your study and get a draft IRB protocol, consent form, and risk assessment. <em class="s-e110d50">Starting template only &mdash; requires review by your IRB and PI before submission.</em></p>
       </div>
       <div class="pain-card reveal-on-scroll">
         <span class="emoji">&#128230;</span>
@@ -1309,7 +759,7 @@
       <div class="pain-card reveal-on-scroll">
         <span class="emoji">&#128172;</span>
         <h3>Reviewer Response Generator</h3>
-        <p>Paste reviewer comments, get AI-drafted point-by-point responses with re-analysis suggestions and manuscript edit locations. <em style="color:var(--text3);font-size:.85em;">Drafts only &mdash; every response requires the author's judgment before sending.</em></p>
+        <p>Paste reviewer comments, get AI-drafted point-by-point responses with re-analysis suggestions and manuscript edit locations. <em class="s-e110d50">Drafts only &mdash; every response requires the author's judgment before sending.</em></p>
       </div>
       <div class="pain-card reveal-on-scroll">
         <span class="emoji">&#128187;</span>
@@ -1379,7 +829,7 @@
 </section>
 
 <!-- Data & UX -->
-<section style="background: linear-gradient(180deg, transparent, rgba(19,25,38,.74) 18%, rgba(19,25,38,.74) 82%, transparent);">
+<section class="s-c288c10">
   <div class="container">
     <div class="section-head reveal-on-scroll">
       <div class="overline">Data &amp; UX</div>
@@ -1474,27 +924,6 @@
 <!-- Pricing -->
 <!-- Beta: the real plans are shown but can't be bought yet (the server refuses checkout too).
      When plans go on sale, remove .is-coming-soon from a card and update the banner. -->
-<style>
-  .pricing-banner { display:flex; gap:10px; align-items:center; justify-content:center; text-align:center; margin:0 auto 28px; max-width:720px; padding:14px 18px; border-radius:12px; border:1px solid rgba(91,33,182,.45); background:rgba(76,29,149,.12); font-weight:600; }
-  .pain-card.is-coming-soon { opacity:.55; filter:grayscale(.35); position:relative; }
-  .soon-pill { display:inline-block; background:var(--text3); color:#fff; font-size:.65rem; font-weight:700; letter-spacing:.06em; padding:2px 8px; border-radius:99px; margin-left:6px; vertical-align:middle; text-transform:uppercase; }
-  .soon-btn { display:block; width:100%; margin-top:20px; padding:10px 14px; border-radius:10px; border:1px solid var(--border); background:transparent; color:var(--text3); font-weight:600; cursor:not-allowed; }
-  .beta-form-wrap { max-width:640px; margin:40px auto 0; padding:28px; border-radius:16px; border:1px solid rgba(91,33,182,.45); background:linear-gradient(135deg, rgba(76,29,149,.10), rgba(99,102,241,.05)); }
-  .beta-form-wrap h3 { margin:0 0 6px; font-size:1.35rem; }
-  .beta-form-wrap p { color:var(--text2); margin:0 0 18px; font-size:.92rem; }
-  .beta-form { display:grid; gap:10px; }
-  .beta-form input, .beta-form textarea { width:100%; padding:11px 13px; border-radius:10px; border:1px solid var(--border); background:var(--bg2, rgba(255,255,255,.03)); color:var(--text); font:inherit; font-size:.92rem; box-sizing:border-box; }
-  .beta-form textarea { min-height:72px; resize:vertical; }
-  .beta-form button { padding:12px 16px; border-radius:10px; border:0; background:#5B21B6; color:#fff; font-weight:700; font-size:.95rem; cursor:pointer; }
-  .beta-form button[disabled] { opacity:.6; cursor:wait; }
-  .beta-form .hp { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
-  .beta-form-msg { font-size:.88rem; margin-top:4px; }
-  .kofi-line { text-align:center; margin-top:18px; font-size:.9rem; color:var(--text2); }
-  .kofi-line a { color:#FF5E5B; font-weight:600; }
-  #pricing .hl-bullets { list-style:none; padding-left:0; margin:0; display:flex; flex-direction:column; }
-  #pricing .hl-bullets li { display:flex; gap:8px; align-items:flex-start; font-size:.9rem; color:var(--text2); }
-  #pricing .hl-bullets li .check { color:var(--emerald, #10B981); font-weight:700; flex-shrink:0; }
-</style>
 <section id="pricing">
   <div class="container">
     <div class="section-head reveal-on-scroll">
@@ -1506,50 +935,50 @@
       <span aria-hidden="true">&#9878;&#65039;</span>
       <span>Coming soon. Now in closed beta. Sign up for open beta access below.</span>
     </div>
-    <div class="pain-grid reveal-on-scroll" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));">
-      <div class="pain-card" style="border-color: var(--border);">
-        <div style="font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin-bottom:12px;">Free</div>
-        <div style="font-size:2.4rem;font-weight:800;margin-bottom:4px;">$0</div>
-        <div style="font-size:.85rem;color:var(--text2);margin-bottom:24px;">Forever free</div>
-        <ul class="hl-bullets" style="gap:8px;">
+    <div class="pain-grid reveal-on-scroll s-b20c5d5">
+      <div class="pain-card s-722b7fe">
+        <div class="s-fe1dd84">Free</div>
+        <div class="s-a989b21">$0</div>
+        <div class="s-ebbdd83">Forever free</div>
+        <ul class="hl-bullets s-5657a10">
           <li><span class="check">&#10003;</span> Every statistical module and method</li>
           <li><span class="check">&#10003;</span> 5 saved analyses</li>
           <li><span class="check">&#10003;</span> Join shared analyses and comment</li>
           <li><span class="check">&#10003;</span> No ads, ever</li>
-          <li><span class="check" style="opacity:.4;">&ndash;</span> AI features: beta testers and subscribers</li>
+          <li><span class="check s-e323432">&ndash;</span> AI features: beta testers and subscribers</li>
         </ul>
       </div>
-      <div class="pain-card is-coming-soon" style="border-color: var(--primary);" aria-label="Researcher plan, coming soon">
-        <div style="font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--primary);margin-bottom:12px;">Researcher <span class="soon-pill">Coming soon</span></div>
-        <div style="font-size:2.4rem;font-weight:800;margin-bottom:4px;">$9.99<span style="font-size:1rem;font-weight:500;color:var(--text2);">/mo</span></div>
-        <div style="font-size:.85rem;color:var(--text2);margin-bottom:4px;">For active researchers</div>
-        <div style="font-size:.8rem;color:var(--text2);margin-bottom:24px;">or $99.99/yr <span style="display:inline-block;background:#10B981;color:#fff;font-size:.65rem;font-weight:700;padding:1px 6px;border-radius:99px;margin-left:4px;">Save 17%</span></div>
-        <ul class="hl-bullets" style="gap:8px;">
+      <div class="pain-card is-coming-soon s-be5a66f" aria-label="Researcher plan, coming soon">
+        <div class="s-935dd27">Researcher <span class="soon-pill">Coming soon</span></div>
+        <div class="s-a989b21">$9.99<span class="s-e08582c">/mo</span></div>
+        <div class="s-9277827">For active researchers</div>
+        <div class="s-a9eb148">or $99.99/yr <span class="s-4b057e9">Save 17%</span></div>
+        <ul class="hl-bullets s-5657a10">
           <li><span class="check">&#10003;</span> Everything in Free</li>
-          <li><span class="check">&#10003;</span> AI assistant: 400 credits / month (about 130 typical messages)<sup style="font-size:.7em;">&dagger;</sup></li>
+          <li><span class="check">&#10003;</span> AI assistant: 400 credits / month (about 130 typical messages)<sup class="s-9297942">&dagger;</sup></li>
           <li><span class="check">&#10003;</span> Unlimited saved analyses</li>
           <li><span class="check">&#10003;</span> Share analyses by link</li>
         </ul>
         <button class="soon-btn" disabled aria-disabled="true">Coming soon</button>
       </div>
-      <div class="pain-card is-coming-soon" style="border-color: var(--amber);" aria-label="Scholar plan, coming soon">
-        <div style="font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--amber);margin-bottom:12px;">Scholar <span class="soon-pill">Coming soon</span></div>
-        <div style="font-size:2.4rem;font-weight:800;margin-bottom:4px;">$24.99<span style="font-size:1rem;font-weight:500;color:var(--text2);">/mo</span></div>
-        <div style="font-size:.85rem;color:var(--text2);margin-bottom:4px;">For power users &amp; labs</div>
-        <div style="font-size:.8rem;color:var(--text2);margin-bottom:24px;">or $249.99/yr <span style="display:inline-block;background:#10B981;color:#fff;font-size:.65rem;font-weight:700;padding:1px 6px;border-radius:99px;margin-left:4px;">Save 17%</span></div>
-        <ul class="hl-bullets" style="gap:8px;">
+      <div class="pain-card is-coming-soon s-d7b0070" aria-label="Scholar plan, coming soon">
+        <div class="s-7f580ef">Scholar <span class="soon-pill">Coming soon</span></div>
+        <div class="s-a989b21">$24.99<span class="s-e08582c">/mo</span></div>
+        <div class="s-9277827">For power users &amp; labs</div>
+        <div class="s-a9eb148">or $249.99/yr <span class="s-4b057e9">Save 17%</span></div>
+        <ul class="hl-bullets s-5657a10">
           <li><span class="check">&#10003;</span> Everything in Researcher</li>
-          <li><span class="check">&#10003;</span> AI assistant: 1,000 credits / month, advanced model included<sup style="font-size:.7em;">&dagger;</sup></li>
+          <li><span class="check">&#10003;</span> AI assistant: 1,000 credits / month, advanced model included<sup class="s-9297942">&dagger;</sup></li>
           <li><span class="check">&#10003;</span> Priority support</li>
         </ul>
         <button class="soon-btn" disabled aria-disabled="true">Coming soon</button>
       </div>
-      <div class="pain-card" style="border-color: rgba(16,185,129,.5); background: linear-gradient(135deg, rgba(16,185,129,.04), rgba(6,182,212,.03));">
-        <div style="font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#10B981;margin-bottom:12px;">Classroom &amp; Lab</div>
-        <div style="font-size:1.4rem;font-weight:800;margin-bottom:4px;line-height:1.15;">Institutional pricing</div>
-        <div style="font-size:.85rem;color:var(--text2);margin-bottom:4px;">Instructor + N student seats</div>
-        <div style="font-size:.8rem;color:var(--text2);margin-bottom:24px;">Priced to displace SPSS site licenses. <a href="educators.html" style="color:#10B981;">See educators page &rarr;</a></div>
-        <ul class="hl-bullets" style="gap:8px;">
+      <div class="pain-card s-ff436cc">
+        <div class="s-972e13a">Classroom &amp; Lab</div>
+        <div class="s-f8ecd89">Institutional pricing</div>
+        <div class="s-9277827">Instructor + N student seats</div>
+        <div class="s-a9eb148">Priced to displace SPSS site licenses. <a class="s-1cc7475" href="educators.html">See educators page &rarr;</a></div>
+        <ul class="hl-bullets s-5657a10">
           <li><span class="check">&#10003;</span> Everything in Researcher for every student</li>
           <li><span class="check">&#10003;</span> Instructor dashboard + shared datasets</li>
           <li><span class="check">&#10003;</span> Assignment templates + grading view</li>
@@ -1557,8 +986,8 @@
         </ul>
       </div>
     </div>
-    <p style="font-size:.75rem;color:var(--text3);margin-top:16px;text-align:center;">
-      &dagger; 1 credit = $0.01 of AI usage, metered per request; a typical message with the standard model uses about 3 credits. Unused allowance resets monthly; prepaid credit packs top it up. Standard model: currently Anthropic Claude Sonnet 5.5. Advanced model: currently Claude Opus 5.5. Current model versions are listed on the <a href="about.html#models" style="color:var(--text2);">About page</a>.
+    <p class="s-4e53826">
+      &dagger; 1 credit = $0.01 of AI usage, metered per request; a typical message with the standard model uses about 3 credits. Unused allowance resets monthly; prepaid credit packs top it up. Standard model: currently Anthropic Claude Sonnet 5.5. Advanced model: currently Claude Opus 5.5. Current model versions are listed on the <a class="s-9759ba6" href="about.html#models">About page</a>.
     </p>
 
     <div class="beta-form-wrap reveal-on-scroll" id="beta">
@@ -1667,7 +1096,7 @@
       <a href="about.html">About</a>
       <a href="blog/">Blog</a>
       <a href="https://github.com/Moonligh7er/psystat-lab-open">GitHub</a>
-      <a href="https://ko-fi.com/moonlitsociallabs" target="_blank" rel="noopener" style="background:#FF5E5B;color:#fff;padding:4px 14px;border-radius:6px;font-weight:600;text-decoration:none">☕ Support Us</a>
+      <a class="s-1d8e1b3" href="https://ko-fi.com/moonlitsociallabs" target="_blank" rel="noopener">☕ Support Us</a>
     </div>
   </div>
 </footer>

@@ -43,56 +43,24 @@
   ]
 }
 </script>
-<style>
-  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-  :root { --bg:#0B0F1A; --surface:#131926; --elevated:#1A2236; --border:#1E293B; --text:#F1F5F9; --text2:#94A3B8; --text3:#64748B; --primary:#6366F1; --cyan:#06B6D4; --accent:#D97706; }
-  html { scroll-behavior: smooth; font-size: 16px; }
-  body { font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.8; -webkit-font-smoothing: antialiased; }
-  a { color: var(--cyan); text-decoration: none; } a:hover { text-decoration: underline; }
-  ::selection { background: var(--primary); color: #fff; }
-  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 16px 0; background: rgba(11,15,26,.85); backdrop-filter: blur(20px) saturate(180%); border-bottom: 1px solid rgba(255,255,255,.04); }
-  nav .inner { max-width: 1200px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; }
-  nav .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.1rem; }
-  nav .logo-icon { width: 32px; height: 32px; border-radius: 8px; background: linear-gradient(135deg, #6366F1, #06B6D4); display: flex; align-items: center; justify-content: center; font-size: 1rem; color: #fff; font-weight: 800; }
-  nav .links { display: flex; align-items: center; gap: 24px; font-size: .9rem; }
-  nav .links a { color: var(--text2); } nav .links a:hover { color: var(--text); text-decoration: none; }
-  nav .cta-sm { background: var(--primary); color: #fff !important; padding: 6px 16px; border-radius: 8px; font-weight: 600; }
-  article { max-width: 740px; margin: 0 auto; padding: 120px 24px 60px; }
-  .tag { display: inline-block; font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 3px 10px; border-radius: 100px; background: rgba(217,119,6,.15); color: var(--accent); margin-bottom: 16px; }
-  h1 { font-size: 2rem; font-weight: 800; line-height: 1.25; margin-bottom: 16px; }
-  .meta { color: var(--text3); font-size: .85rem; margin-bottom: 32px; }
-  h2 { font-size: 1.4rem; font-weight: 700; margin: 36px 0 12px; color: var(--text); }
-  h3 { font-size: 1.15rem; font-weight: 600; margin: 28px 0 8px; color: #818CF8; }
-  p { color: var(--text2); margin-bottom: 16px; font-size: 1.02rem; }
-  ul, ol { color: var(--text2); margin: 0 0 16px 24px; font-size: 1.02rem; }
-  li { margin-bottom: 6px; }
-  blockquote { border-left: 3px solid var(--accent); padding: 12px 20px; margin: 20px 0; background: var(--surface); border-radius: 0 8px 8px 0; }
-  blockquote p { margin: 0; color: var(--text); font-style: italic; }
-  code { font-family: 'JetBrains Mono', monospace; font-size: .88rem; background: var(--elevated); padding: 2px 6px; border-radius: 4px; color: #818CF8; }
-  .callout { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin: 24px 0; }
-  .callout-title { font-weight: 700; font-size: .9rem; color: var(--accent); margin-bottom: 8px; }
-  .back { display: inline-flex; align-items: center; gap: 6px; color: var(--text3); font-size: .9rem; margin-bottom: 24px; }
-  .back:hover { color: var(--text); text-decoration: none; }
-  footer { border-top: 1px solid var(--border); padding: 32px 24px; text-align: center; color: var(--text3); font-size: .85rem; }
-  footer a { color: var(--text3); margin: 0 12px; } footer a:hover { color: var(--text); }
-  @media (max-width: 640px) { article { padding: 100px 16px 40px; } h1 { font-size: 1.5rem; } nav .links { display: none; } }
-</style>
+<link rel="stylesheet" href="/css/blog-bayesian-methods.css">
+<link rel="stylesheet" href="/css/inline.css">
 </head>
 <body>
 <canvas data-stat-bg="regression" data-dim="0.68"></canvas>
 
 <nav><div class="inner">
-  <a href="../landing.html" class="logo" style="text-decoration:none;color:var(--text)"><div class="logo-icon">&Psi;</div><span>PsyStat <span style="background:linear-gradient(135deg,#818CF8,#06B6D4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Lab</span></span><span style="display:inline-block;background:#7C3AED;color:#fff;font-size:.6rem;font-weight:700;letter-spacing:.06em;padding:2px 7px;border-radius:999px;margin-left:8px;vertical-align:middle;text-transform:uppercase">BETA</span></a>
+  <a href="../landing.html" class="logo s-90946e1"><div class="logo-icon">&Psi;</div><span>PsyStat <span class="s-4731380">Lab</span></span><span class="s-ab60951">BETA</span></a>
   <div class="links"><a href="../landing.html">Home</a><a href="../features.html">Features</a><a href="./">Blog</a><a href="../about.html">About</a><a href="../landing.html#start" class="cta-sm">Get Started</a></div>
 </div></nav>
 
 <article>
-  <nav aria-label="Breadcrumb" style="font-size:.85rem;color:var(--text3);margin-bottom:16px">
-    <a href="../landing.html" style="color:var(--text3)">Home</a>
-    <span style="margin:0 8px">&rsaquo;</span>
-    <a href="./" style="color:var(--text3)">Blog</a>
-    <span style="margin:0 8px">&rsaquo;</span>
-    <span style="color:var(--text2)">Causal Inference</span>
+  <nav class="s-0d6e2a0" aria-label="Breadcrumb">
+    <a class="s-72ede4f" href="../landing.html">Home</a>
+    <span class="s-e13c1d3">&rsaquo;</span>
+    <a class="s-72ede4f" href="./">Blog</a>
+    <span class="s-e13c1d3">&rsaquo;</span>
+    <span class="s-9759ba6">Causal Inference</span>
   </nav>
   <a href="./" class="back">&larr; All posts</a>
   <div class="tag">Methodology</div>
@@ -241,28 +209,28 @@
     <li>VanderWeele, T. J., &amp; Ding, P. (2017). Sensitivity analysis in observational research: Introducing the E-value. <em>Annals of Internal Medicine</em>, 167(4), 268&ndash;274.</li>
   </ul>
 
-  <div style="margin-top:48px;padding-top:32px;border-top:1px solid #1E293B">
-    <h2 style="font-size:1.1rem;margin-bottom:16px;color:#94A3B8">Related Posts</h2>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px">
-      <a href="mixed-models-nested-data.html" style="display:block;padding:20px;background:#131926;border:1px solid #1E293B;border-radius:10px;text-decoration:none;transition:border-color .2s">
-        <div style="font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#06B6D4;margin-bottom:6px">Methodology</div>
-        <div style="font-size:1rem;font-weight:600;color:#F1F5F9;margin-bottom:6px">Mixed Models for Nested Data</div>
-        <div style="font-size:.85rem;color:#94A3B8;line-height:1.5">When observations are clustered within groups, standard regression understates uncertainty. A practical guide to multilevel modeling.</div>
+  <div class="s-9342505">
+    <h2 class="s-0ce5d01">Related Posts</h2>
+    <div class="s-6df9e99">
+      <a class="s-7756945" href="mixed-models-nested-data.html">
+        <div class="s-3fccd5b">Methodology</div>
+        <div class="s-8d2ae9b">Mixed Models for Nested Data</div>
+        <div class="s-49caac0">When observations are clustered within groups, standard regression understates uncertainty. A practical guide to multilevel modeling.</div>
       </a>
-      <a href="bayesian-methods.html" style="display:block;padding:20px;background:#131926;border:1px solid #1E293B;border-radius:10px;text-decoration:none;transition:border-color .2s">
-        <div style="font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#06B6D4;margin-bottom:6px">Methodology</div>
-        <div style="font-size:1rem;font-weight:600;color:#F1F5F9;margin-bottom:6px">When to Use Bayesian Methods (And When Not To)</div>
-        <div style="font-size:.85rem;color:#94A3B8;line-height:1.5">Bayesian inference is not a religion. A pragmatic look at where priors and posteriors actually earn their keep &mdash; and where they don't.</div>
+      <a class="s-7756945" href="bayesian-methods.html">
+        <div class="s-3fccd5b">Methodology</div>
+        <div class="s-8d2ae9b">When to Use Bayesian Methods (And When Not To)</div>
+        <div class="s-49caac0">Bayesian inference is not a religion. A pragmatic look at where priors and posteriors actually earn their keep &mdash; and where they don't.</div>
       </a>
     </div>
   </div>
 </article>
 
-<div class="ad-slot" data-position="bottom" style="text-align:center;padding:16px 0;background:#0F172A;border-top:1px solid #1E293B"></div>
+<div class="ad-slot s-4e2ee9b" data-position="bottom"></div>
 
 <footer>
   <p>&copy; 2026 Moonlit Social Labs.</p>
-  <div style="margin-top:12px"><a href="../landing.html">Home</a><a href="../features.html">Features</a><a href="./">Blog</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="https://ko-fi.com/moonlitsociallabs" target="_blank" rel="noopener" style="background:#FF5E5B;color:#fff;padding:4px 14px;border-radius:6px;font-weight:600;text-decoration:none">&#9749; Support Us</a></div>
+  <div class="s-c73d4a7"><a href="../landing.html">Home</a><a href="../features.html">Features</a><a href="./">Blog</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a class="s-1d8e1b3" href="https://ko-fi.com/moonlitsociallabs" target="_blank" rel="noopener">&#9749; Support Us</a></div>
 </footer>
 <script src="/js/stat-backgrounds.js"></script>
 </body>

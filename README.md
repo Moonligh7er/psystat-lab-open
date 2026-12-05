@@ -15,7 +15,7 @@ marketing site. It is exported from the product's private repository, so it is u
 | `backend/tests/` | Unit tests and the numerical validation suite (`pytest -m validation`), each check against NIST StRD, a textbook, or the R reference implementation |
 | `backend/tests/validation/` | Reference values (`references.py`), datasets (`datasets.py`) and how the suite works (`README.md`) |
 | `backend/validation-results.json` | The latest validation run; the [validation page](https://www.psystat-lab.dev/validation.html) renders it |
-| `*.html`, `blog/` | The marketing site |
+| `*.html`, `blog/`, `css/`, `js/` | The marketing site |
 
 Not included (proprietary): the hosted infrastructure, the AI orchestration layer, authentication,
 subscription and billing code, the database schema, and the mobile/web app.

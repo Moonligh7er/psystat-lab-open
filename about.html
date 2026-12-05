@@ -18,92 +18,8 @@
 <meta name="twitter:title" content="About PsyStat Lab">
 <meta name="twitter:description" content="Built by Moonlit Social Labs for the researchers the software industry forgot.">
 <meta name="twitter:image" content="https://psystat-lab.dev/og-image.png">
-<style>
-  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-  :root {
-    --bg: #0B0F1A;
-    --surface: #131926;
-    --elevated: #1A2236;
-    --border: #1E293B;
-    --text: #F1F5F9;
-    --text2: #94A3B8;
-    --text3: #64748B;
-    --primary: #6366F1;
-    --primary-glow: rgba(99,102,241,.25);
-    --cyan: #06B6D4;
-  }
-  html { scroll-behavior: smooth; font-size: 16px; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', system-ui, sans-serif;
-    background: var(--bg); color: var(--text); line-height: 1.75;
-    overflow-x: hidden; -webkit-font-smoothing: antialiased;
-  }
-  a { color: var(--cyan); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  ::selection { background: var(--primary); color: #fff; }
-
-  /* Nav */
-  nav {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 16px 0;
-    background: rgba(11,15,26,.85); backdrop-filter: blur(20px) saturate(180%);
-    border-bottom: 1px solid rgba(255,255,255,.04);
-  }
-  nav .inner {
-    max-width: 1200px; margin: 0 auto; padding: 0 24px;
-    display: flex; align-items: center; justify-content: space-between;
-  }
-  nav .logo {
-    display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.1rem;
-  }
-  nav .logo-icon {
-    width: 32px; height: 32px; border-radius: 8px;
-    background: linear-gradient(135deg, #6366F1, #06B6D4);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 1rem; color: #fff; font-weight: 800;
-  }
-  nav .links { display: flex; align-items: center; gap: 24px; font-size: .9rem; }
-  nav .links a { color: var(--text2); }
-  nav .links a:hover { color: var(--text); text-decoration: none; }
-  nav .cta-sm {
-    background: var(--primary); color: #fff !important; padding: 6px 16px;
-    border-radius: 8px; font-weight: 600;
-  }
-
-  .wrap { max-width: 800px; margin: 0 auto; padding: 120px 24px 60px; }
-  h1 { font-size: 2.2rem; font-weight: 800; line-height: 1.2; margin-bottom: 24px;
-    background: linear-gradient(135deg, #818CF8, #6366F1, #06B6D4);
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
-  }
-  h2 { font-size: 1.4rem; font-weight: 700; margin: 40px 0 16px; color: var(--text); }
-  p { color: var(--text2); margin-bottom: 16px; font-size: 1.05rem; }
-  .highlight { color: var(--text); font-weight: 600; }
-  .card {
-    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
-    padding: 28px; margin: 24px 0;
-  }
-  .card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; color: #818CF8; }
-  .values { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 24px 0; }
-  .value-card {
-    background: var(--elevated); border: 1px solid var(--border); border-radius: 10px;
-    padding: 20px; text-align: center;
-  }
-  .value-icon { font-size: 1.8rem; margin-bottom: 8px; }
-  .value-card h4 { font-size: .95rem; font-weight: 700; color: var(--text); margin-bottom: 4px; }
-  .value-card p { font-size: .85rem; margin: 0; }
-
-  footer {
-    border-top: 1px solid var(--border); padding: 32px 24px; text-align: center;
-    color: var(--text3); font-size: .85rem;
-  }
-  footer a { color: var(--text3); margin: 0 12px; }
-  footer a:hover { color: var(--text); }
-
-  @media (max-width: 640px) {
-    .wrap { padding: 100px 16px 40px; }
-    h1 { font-size: 1.6rem; }
-    nav .links { display: none; }
-  }
-</style>
+<link rel="stylesheet" href="/css/about.css">
+<link rel="stylesheet" href="/css/inline.css">
 </head>
 <body>
 <canvas data-stat-bg="neurons" data-dim="0.6"></canvas>
@@ -111,9 +27,9 @@
 <!-- Nav -->
 <nav>
   <div class="inner">
-    <a href="landing.html" class="logo" style="text-decoration:none;color:var(--text)">
+    <a href="landing.html" class="logo s-90946e1">
       <div class="logo-icon">&Psi;</div>
-      <span>PsyStat <span style="background:linear-gradient(135deg,#818CF8,#06B6D4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Lab</span></span><span style="display:inline-block;background:#7C3AED;color:#fff;font-size:.6rem;font-weight:700;letter-spacing:.06em;padding:2px 7px;border-radius:999px;margin-left:8px;vertical-align:middle;text-transform:uppercase">BETA</span>
+      <span>PsyStat <span class="s-4731380">Lab</span></span><span class="s-ab60951">BETA</span>
     </a>
     <div class="links">
       <a href="landing.html">Home</a>
@@ -169,7 +85,7 @@
     <li><strong>Standard model</strong> &mdash; Anthropic Claude Sonnet 5.5. Used on the Researcher tier and for the Scholar tier's day-to-day 300 monthly messages. Fast, accurate for most guidance and interpretation work.</li>
     <li><strong>Advanced model</strong> &mdash; Anthropic Claude Opus 5.5. Included on the Scholar tier for its 30 monthly deep-analysis messages. Slower, higher-cost, better at long-chain reasoning about complex model choices, causal identification questions, and multi-study synthesis.</li>
   </ul>
-  <p style="font-size:.9rem;color:var(--text2);">Your data is not used to train Anthropic's models. See the <a href="privacy.html#irb-statement">IRB-ready data-handling statement</a> for the exact context bundle transmitted with each AI request.</p>
+  <p class="s-d42b365">Your data is not used to train Anthropic's models. See the <a href="privacy.html#irb-statement">IRB-ready data-handling statement</a> for the exact context bundle transmitted with each AI request.</p>
 
   <h2 id="open-source">What&rsquo;s open, what&rsquo;s proprietary</h2>
   <p>PsyStat Lab is open-core. We publish source code where doing so serves reproducibility and researcher trust, and we hold back the parts that constitute the hosted product itself.</p>
@@ -178,14 +94,14 @@
     <li><strong>Proprietary:</strong> the hosted compute infrastructure (Railway), the AI orchestration layer, subscription and billing plumbing, the mobile app binaries, and any product analytics.</li>
     <li><strong>License:</strong> the published parts are under a permissive open-source license (see <code>LICENSE</code> in the repository). Proprietary components are all-rights-reserved.</li>
   </ul>
-  <p style="font-size:.9rem;color:var(--text2);">This posture is deliberate. Open-source statistical implementations mean anyone can inspect the math &mdash; the failure mode we most want to avoid is &ldquo;a black box gave me a number.&rdquo; A researcher who wants to independently verify a PsyStat result can do so end-to-end. The hosted business side is what pays for that work to keep happening.</p>
+  <p class="s-d42b365">This posture is deliberate. Open-source statistical implementations mean anyone can inspect the math &mdash; the failure mode we most want to avoid is &ldquo;a black box gave me a number.&rdquo; A researcher who wants to independently verify a PsyStat result can do so end-to-end. The hosted business side is what pays for that work to keep happening.</p>
 
   <h2>Who We Are</h2>
   <p>Moonlit Social Labs is an independent software studio focused on tools for the social and behavioral sciences. We believe the best statistical software should be built <em>with</em> researchers, not <em>at</em> them.</p>
 
   <div class="card">
     <h3>Contact</h3>
-    <p style="margin:0">Email: <a href="mailto:[email removed]">[email removed]</a><br>
+    <p class="s-c5c2baf">Email: <a href="mailto:[email removed]">[email removed]</a><br>
     Support the project: <a href="https://ko-fi.com/moonlitsociallabs" target="_blank" rel="noopener">Ko-fi</a><br>
     Source: <a href="https://github.com/Moonligh7er/psystat-lab-open" target="_blank" rel="noopener">GitHub</a></p>
   </div>
@@ -193,7 +109,7 @@
 
 <footer>
   <p>&copy; 2026 Moonlit Social Labs. All rights reserved.</p>
-  <div style="margin-top:12px">
+  <div class="s-c73d4a7">
     <a href="landing.html">Home</a>
     <a href="features.html">Features</a>
     <a href="encyclopedia.html">Encyclopedia</a>
