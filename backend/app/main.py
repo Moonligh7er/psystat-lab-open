@@ -157,7 +157,8 @@ MAX_REQUEST_BODY = 10 * 1024 * 1024  # 10 MB
 MAX_ARRAY_ITEMS = 100_000   # Max items in any single array in request body
 MAX_NESTING_DEPTH = 10      # Max JSON nesting depth
 BODY_METHODS = {"POST", "PUT", "PATCH", "DELETE"}
-RATE_EXEMPT_PATHS = {"/api/payments/webhook"}
+# Signed calls from Stripe and Supabase Auth (every sign-up arrives from Supabase's address).
+RATE_EXEMPT_PATHS = {"/api/payments/webhook", "/api/auth-hooks/before-user-created"}
 
 # Behind Railway's proxy every request arrives from the proxy's address; the client's address
 # is the LAST entry of X-Forwarded-For (the one the proxy appended; earlier entries are
