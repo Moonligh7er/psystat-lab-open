@@ -13,7 +13,7 @@
   nav .links a { color: var(--text2); } nav .links a:hover { color: var(--text); text-decoration: none; }
   nav .cta-sm { background: var(--primary); color: #fff !important; padding: 6px 16px; border-radius: 8px; font-weight: 600; }
   article { max-width: 740px; margin: 0 auto; padding: 120px 24px 60px; }
-  .tag { display: inline-block; font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 3px 10px; border-radius: 100px; background: rgba(13,148,136,.15); color: var(--accent); margin-bottom: 16px; }
+  .tag { display: inline-block; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 3px 10px; border-radius: 100px; background: rgba(13,148,136,.15); color: var(--accent); margin-bottom: 16px; }
   h1 { font-size: 2rem; font-weight: 800; line-height: 1.25; margin-bottom: 16px; }
   .meta { color: var(--text3); font-size: .85rem; margin-bottom: 32px; }
   h2 { font-size: 1.4rem; font-weight: 700; margin: 36px 0 12px; color: var(--text); }

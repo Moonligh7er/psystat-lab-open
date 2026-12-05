@@ -45,6 +45,7 @@
 </script>
 <link rel="stylesheet" href="/css/blog-bayesian-methods.css">
 <link rel="stylesheet" href="/css/inline.css">
+<link rel="stylesheet" href="/css/reflow.css">
 </head>
 <body>
 <canvas data-stat-bg="regression" data-dim="0.68"></canvas>
@@ -86,7 +87,7 @@
     <li><strong>Posterior.</strong> The updated belief about the parameter after seeing the data. The posterior is what you report &mdash; typically as a point estimate (the posterior mean or median) and a <em>credible interval</em> (e.g., the 95% highest-density interval).</li>
   </ul>
 
-  <p>The interpretive payoff is large. A 95% credible interval means exactly what most students mistakenly think a 95% confidence interval means: <em>given the data and the prior, there is a 95% probability the parameter lies in this range.</em> A frequentist confidence interval is a statement about the long-run behavior of the procedure, not the parameter itself &mdash; a distinction that matters mathematically but is almost never honored in practice.</p>
+  <p>The payoff is large. A 95% credible interval means just what most students wrongly think a 95% confidence interval means: <em>given the data and the prior, there is a 95% probability the parameter lies in this range.</em> A frequentist confidence interval describes how the procedure behaves over many repeated samples. It is not a statement about the parameter itself. That distinction matters mathematically, but it is almost never honored in practice.</p>
 
   <h2>Bayes Factors vs. <em>p</em>-values</h2>
 
@@ -96,7 +97,7 @@
 
   <blockquote><p>The data are three times more likely under H1 than under H0. If you started with equal odds for the two hypotheses, you should now favor H1 by 3:1.</p></blockquote>
 
-  <p>By Jeffreys' (1961) widely cited heuristic scale, BF<sub>10</sub> between 1 and 3 is "anecdotal" evidence, 3 to 10 is "moderate," 10 to 30 is "strong," and above 30 is "very strong." A BF<sub>10</sub> of 3 is therefore real but unimpressive evidence &mdash; nothing like the rhetorical force of "<em>p</em> &lt; .05."</p>
+  <p>Jeffreys (1961) proposed a widely cited rule-of-thumb scale. On it, BF<sub>10</sub> between 1 and 3 is "anecdotal" evidence, 3 to 10 is "moderate," 10 to 30 is "strong," and above 30 is "very strong." A BF<sub>10</sub> of 3 is therefore genuine but unimpressive evidence. It has nothing like the rhetorical force of "<em>p</em> &lt; .05."</p>
 
   <p>Crucially, BF<sub>01</sub> = 1/BF<sub>10</sub> quantifies evidence for the null. A BF<sub>01</sub> of 8 means the data are 8 times more likely under H0 than under H1 &mdash; a result frequentist methods structurally cannot deliver. A non-significant <em>p</em>-value is famously not evidence for the null; it is merely failure to reject it. Bayes factors fix this asymmetry.</p>
 
@@ -112,7 +113,7 @@
 
   <p>Frequentist <em>p</em>-values are <em>not</em> robust to checking your data as you collect it. Each peek inflates the Type I error rate; researchers either pre-commit to a sample size or pay for sequential designs with corrections like alpha spending.</p>
 
-  <p>Bayes factors are different. Because they are likelihood ratios rather than tail probabilities, they can in principle be monitored continuously, and you can stop when evidence reaches a pre-specified threshold (e.g., BF<sub>10</sub> &gt; 10 or BF<sub>01</sub> &gt; 10). This is sometimes overstated &mdash; optional stopping based on Bayes factors does still bias the <em>distribution</em> of obtained Bayes factors and requires honest priors &mdash; but the practical flexibility is real and substantial.</p>
+  <p>Bayes factors are different. They are likelihood ratios, not tail probabilities. So in principle you can monitor them continuously and stop when the evidence reaches a pre-specified threshold (e.g., BF<sub>10</sub> &gt; 10 or BF<sub>01</sub> &gt; 10). This point is sometimes overstated. Optional stopping based on Bayes factors does still bias the <em>distribution</em> of the Bayes factors you obtain, and it requires honest priors. Even so, the practical flexibility is genuine and substantial.</p>
 
   <h3>3. Accumulating prior evidence across studies</h3>
 
@@ -125,13 +126,13 @@
 
   <h3>1. Prior specification is genuinely hard</h3>
 
-  <p>The most honest Bayesian critique of Bayesianism is that priors are subjective and consequential. Default priors (Cauchy, Jeffreys-Zellner-Siow, etc.) are conventions designed to be reasonable across many situations, but they are not neutral. A wider prior makes BF<sub>01</sub> larger by spreading the alternative's probability mass over implausible effects, mechanically punishing H1. Narrower priors do the opposite.</p>
+  <p>The most honest Bayesian critique of Bayesianism is that priors are subjective and consequential. Default priors (Cauchy, Jeffreys-Zellner-Siow, etc.) are conventions meant to be reasonable across many situations, but they are not neutral. A wider prior spreads the alternative's probability mass over implausible effects. That makes BF<sub>01</sub> larger and mechanically punishes H1. Narrower priors do the opposite.</p>
 
   <p>This is not a fatal problem. It does, however, mean that <strong>prior sensitivity analysis is mandatory</strong>, not optional. Reporting a Bayes factor without showing how it varies across reasonable priors is the Bayesian equivalent of <em>p</em>-hacking.</p>
 
   <h3>2. Computational cost</h3>
 
-  <p>Closed-form Bayesian solutions exist for simple cases (<em>t</em>-tests, ANOVAs, linear regression with conjugate priors). For anything complicated &mdash; multilevel models, structural equation models, custom likelihoods &mdash; you need <strong>Markov chain Monte Carlo (MCMC)</strong>. MCMC samples from the posterior by random walk; modern variants like Hamiltonian Monte Carlo (the engine behind Stan) are vastly better than the Metropolis-Hastings of the 1990s, but they still require:</p>
+  <p>Closed-form Bayesian solutions exist for simple cases (<em>t</em>-tests, ANOVAs, linear regression with conjugate priors). For anything complicated, you need <strong>Markov chain Monte Carlo (MCMC)</strong>. Examples include multilevel models, structural equation models, and custom likelihoods. MCMC draws samples from the posterior through a random walk. Modern variants like Hamiltonian Monte Carlo (the engine behind Stan) are vastly better than the Metropolis-Hastings methods of the 1990s. But they still require:</p>
   <ul>
     <li>Convergence diagnostics (R-hat &lt; 1.01, effective sample size &gt; 400, trace plot inspection).</li>
     <li>Hours to days of compute for large hierarchical models.</li>
@@ -150,18 +151,18 @@
 
   <p>Lindley (1957) pointed out a striking phenomenon: it is possible for a result to yield <em>p</em> &lt; .05 (rejecting the null) while simultaneously yielding a Bayes factor that <em>strongly favors the null</em>. The two paradigms can give opposite answers from the same data.</p>
 
-  <p>The resolution is that they are answering different questions. A <em>p</em>-value asks: "How surprising are these data if the null is exactly true?" A Bayes factor asks: "How well does the null predict these data, compared to the alternative averaged over its prior?" When the sample is very large and the effect is very small, the data can be unsurprising under H0 (giving a small <em>p</em>) and yet still better predicted by a tightly null-favoring H0 than by a diffuse H1 that wasted prior probability on large effects that didn't materialize.</p>
+  <p>The resolution is that they answer different questions. A <em>p</em>-value asks how surprising these data are if the null is exactly true. A Bayes factor asks how well the null predicts these data, compared to the alternative averaged over its prior. Consider a very large sample and a very small effect. The data can be surprising under H0 (giving a small <em>p</em>). Yet they can still be better predicted by a tightly null-favoring H0 than by a diffuse H1. That diffuse H1 wasted prior probability on large effects that didn't materialize.</p>
 
   <p>The Lindley paradox is not a bug; it is a feature that exposes a hidden assumption. Frequentist tests implicitly weight all alternatives equally; Bayes factors do not. Which weighting is correct depends on what you actually believe before the study &mdash; which is exactly what makes the prior non-trivial.</p>
 
   <h2>When to Prefer Bayesian Methods</h2>
 
   <ul>
-    <li><strong>Small samples.</strong> Frequentist asymptotic justifications are weakest where Bayesian methods (with informative priors) are strongest.</li>
+    <li><strong>Small samples.</strong> Frequentist methods lean on large-sample (asymptotic) theory. That justification is weakest exactly where Bayesian methods with informative priors are strongest.</li>
     <li><strong>Optional stopping.</strong> If you genuinely don't know your final <em>n</em>, Bayes factors handle this more gracefully than corrected sequential frequentist designs.</li>
     <li><strong>Evidence for the null.</strong> Equivalence claims, replication failures, "the manipulation didn't work" findings &mdash; all of these benefit enormously from BF<sub>01</sub>.</li>
     <li><strong>Model comparison.</strong> Bayes factors and information criteria (WAIC, LOO) handle non-nested models more cleanly than likelihood ratio tests.</li>
-    <li><strong>Strong prior information.</strong> When previous studies, theory, or physical constraints meaningfully inform the parameter, ignoring that information is wasteful.</li>
+    <li><strong>Strong prior information.</strong> Sometimes previous studies, theory, or physical limits tell you a lot about the parameter. Ignoring that information is wasteful.</li>
     <li><strong>Hierarchical models with sparse cells.</strong> Partial pooling via Bayesian shrinkage handles small cell sizes more gracefully than maximum-likelihood mixed models.</li>
   </ul>
 
@@ -169,7 +170,7 @@
 
   <ul>
     <li><strong>Large pre-registered studies.</strong> If you have plenty of data and a clean design, the frequentist analysis will give nearly the same answer with less methodological overhead.</li>
-    <li><strong>Regulatory contexts.</strong> Clinical trial submissions, official statistics, and many funding-body reports require specific frequentist procedures.</li>
+    <li><strong>Regulatory contexts.</strong> Clinical trial submissions require specific frequentist procedures. So do official statistics and many reports to funding bodies.</li>
     <li><strong>Journal expectations.</strong> Some subfields are still firmly frequentist. Battling reviewers over your prior choice when the result would be the same under either framework is a poor use of time.</li>
     <li><strong>Routine descriptive comparisons.</strong> If you just want to know whether two means differ, a <em>t</em>-test communicates faster than a posterior plot.</li>
     <li><strong>Truly diffuse priors.</strong> If you have no prior information and no defensible reason to choose any particular default, frequentist procedures are at least transparent about what they assume.</li>
@@ -200,7 +201,7 @@
 
   <h2>Try It in PsyStat Lab</h2>
 
-  <p>The <strong>Bayesian Lab</strong> module computes default Bayes factors for <em>t</em>-tests, correlations, and ANOVAs, and produces credible intervals with adjustable priors so you can run sensitivity analyses without leaving the browser. The <strong>Dual Report</strong> module runs the same data through both frequentist and Bayesian pipelines side by side &mdash; ideal when you want to honor reviewer expectations on both fronts, or when you suspect a Lindley-paradox situation in your data.</p>
+  <p>The <strong>Bayesian Lab</strong> module computes default Bayes factors for <em>t</em>-tests, correlations, and ANOVAs. It also produces credible intervals with adjustable priors, so you can run sensitivity analyses without leaving the browser. The <strong>Dual Report</strong> module runs the same data through frequentist and Bayesian pipelines side by side. It is ideal when you want to honor reviewer expectations on both fronts, or when you suspect a Lindley-paradox situation in your data.</p>
 
   <p><a href="../landing.html#start">Get started free &rarr;</a></p>
 
@@ -225,7 +226,7 @@
 
 <footer>
   <p>&copy; 2026 Moonlit Social Labs.</p>
-  <div class="s-c73d4a7"><a href="../landing.html">Home</a><a href="../features.html">Features</a><a href="./">Blog</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a class="s-1d8e1b3" href="https://ko-fi.com/moonlitsociallabs" target="_blank" rel="noopener">&#9749; Support Us</a></div>
+  <div class="s-c73d4a7"><a href="../landing.html">Home</a><a href="../features.html">Features</a><a href="./">Blog</a><a href="../privacy.html">Privacy</a> &middot; <a href="accessibility.html">Accessibility</a><a href="../terms.html">Terms</a><a class="s-1d8e1b3" href="https://ko-fi.com/moonlitsociallabs" target="_blank" rel="noopener">&#9749; Support Us</a></div>
 </footer>
 <script src="/js/stat-backgrounds.js"></script>
 </body>

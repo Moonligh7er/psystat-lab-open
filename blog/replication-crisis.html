@@ -45,6 +45,7 @@
 </script>
 <link rel="stylesheet" href="/css/blog-bayesian-methods.css">
 <link rel="stylesheet" href="/css/inline.css">
+<link rel="stylesheet" href="/css/reflow.css">
 </head>
 <body>
 <canvas data-stat-bg="regression" data-dim="0.68"></canvas>
@@ -77,7 +78,7 @@
 
   <h3>Bem (2011): "Feeling the Future"</h3>
 
-  <p>Daryl Bem, a respected social psychologist at Cornell, published nine experiments in the <em>Journal of Personality and Social Psychology</em> claiming evidence for precognition &mdash; the ability to be influenced by future events. Across studies on memory, attraction, and reaction time, Bem reported small but significant effects suggesting participants were detecting stimuli before they were presented (Bem, 2011).</p>
+  <p>Daryl Bem, a respected social psychologist at Cornell, published nine experiments in the <em>Journal of Personality and Social Psychology</em> claiming evidence for precognition. Precognition is the ability to be influenced by future events. Bem ran studies on memory, attraction, and reaction time. Across them he reported small but significant effects. They suggested participants were detecting stimuli before the stimuli were shown (Bem, 2011).</p>
 
   <p>The paper passed peer review at psychology's flagship journal using methods that were entirely standard for the field: <em>t</em>-tests, ANOVAs, modest sample sizes, and selective reporting of positive results across many measures. The implication was uncomfortable. Either precognition is real, or the standard methods of social psychology can produce convincing evidence for something that is almost certainly false. Most readers chose the second interpretation. As Eric-Jan Wagenmakers and colleagues argued in a Bayesian re-analysis, the methods themselves were the problem.</p>
 
@@ -85,38 +86,38 @@
 
   <h3>The Stapel Fraud</h3>
 
-  <p>In late 2011, Tilburg University announced that the Dutch social psychologist Diederik Stapel had fabricated data across dozens of papers, some published in <em>Science</em> and <em>Psychological Science</em>. Stapel had reported eye-catching effects of environmental cues on attitudes and behavior &mdash; trash on the floor making people more likely to stereotype, for instance &mdash; and many had been celebrated.</p>
+  <p>In late 2011, Tilburg University announced that the Dutch social psychologist Diederik Stapel had fabricated data. The fraud spanned dozens of papers, some published in <em>Science</em> and <em>Psychological Science</em>. Stapel had reported eye-catching effects of surroundings on attitudes and behavior. In one, trash on the floor made people more likely to stereotype. Many of these findings had been celebrated.</p>
 
   <p>What made the Stapel case more than a tabloid scandal was the diagnosis of his enabling conditions. The Levelt, Noort, and Drenth committees concluded that Stapel's results were too clean, too consistent, and too convenient, but that nobody &mdash; co-authors, reviewers, editors &mdash; had asked to see the data. A culture that treated raw data as the private property of the lead author had no immune system against fabrication.</p>
 
   <h3>Simmons, Nelson &amp; Simonsohn (2011): "False-Positive Psychology"</h3>
 
-  <p>The most consequential 2011 paper was a methods piece. Simmons, Nelson, and Simonsohn showed via simulation that ordinary, undeclared researcher flexibility &mdash; collecting more data after peeking at <em>p</em>-values, dropping conditions, choosing among covariates, switching dependent variables &mdash; could push the false-positive rate from a nominal 5% to over 60% (Simmons, Nelson, &amp; Simonsohn, 2011). They demonstrated this by "proving" that listening to "When I'm Sixty-Four" made participants younger, an obviously absurd conclusion produced through entirely defensible analytic choices.</p>
+  <p>The most consequential 2011 paper was a methods piece. Simmons, Nelson, and Simonsohn used simulation to study ordinary researcher flexibility that goes unreported. Examples include collecting more data after peeking at <em>p</em>-values, dropping conditions, choosing among covariates, and switching dependent variables. They showed this flexibility could push the false-positive rate from a nominal 5% to over 60% (Simmons, Nelson, &amp; Simonsohn, 2011). To make the point, they "found" that listening to "When I'm Sixty-Four" made participants younger. The conclusion was plainly absurd, yet every analytic choice behind it was defensible.</p>
 
   <p>The argument was hard to dismiss because it didn't require anyone to be dishonest. It only required the everyday practices of the discipline.</p>
 
   <h2>2. The Open Science Collaboration (2015)</h2>
 
-  <p>In 2011, Brian Nosek and colleagues launched what became the Open Science Collaboration (OSC): a coordinated, large-scale effort to attempt direct replications of 100 studies drawn from three top psychology journals (<em>Psychological Science</em>, <em>JPSP</em>, and <em>JEP: Learning, Memory, and Cognition</em>). Each replication used the original materials where possible, recruited adequate samples, and was vetted by the original authors.</p>
+  <p>In 2011, Brian Nosek and colleagues launched what became the Open Science Collaboration (OSC). It was a large, coordinated effort. It set out to directly replicate 100 studies from three top psychology journals (<em>Psychological Science</em>, <em>JPSP</em>, and <em>JEP: Learning, Memory, and Cognition</em>). Each replication used the original materials where possible. Each recruited adequate samples and was vetted by the original authors.</p>
 
   <p>The 2015 results, published in <em>Science</em>, were the public turning point of the crisis (Open Science Collaboration, 2015). Of the 100 attempted replications:</p>
 
   <ul>
-    <li>Only <strong>36%</strong> produced statistically significant results in the same direction as the original.</li>
+    <li>Only <strong>36%</strong> gave statistically significant results pointing the same way as the original.</li>
     <li>The mean effect size in replications was roughly <strong>half</strong> the size of the originals (<em>r</em> = .197 vs. .403).</li>
     <li>Effects from <strong>cognitive psychology</strong> replicated at higher rates (~50%) than effects from <strong>social psychology</strong> (~25%).</li>
     <li>Studies with <em>p</em>-values just below .05 in the original almost never replicated.</li>
   </ul>
 
-  <p>The 39% figure that circulated in news coverage referred to a slightly different criterion (subjective replication judgment); under the strict significance criterion the number was 36%. Either way, it was far below what most researchers expected, and far below the rate implied by the published literature's near-universal positive results.</p>
+  <p>The 39% figure that circulated in news coverage used a slightly different test: a subjective judgment of whether the study replicated. Under the strict significance test, the number was 36%. Either way, it was far below what most researchers expected. It was also far below the rate implied by the published literature, where nearly every result was positive.</p>
 
   <h2>3. Many Labs and the Coordinated Replication Era</h2>
 
-  <p>The OSC project showed that replication failure was widespread. The Many Labs projects, led by Richard Klein and collaborators, asked a complementary question: when an effect <em>does</em> replicate, how stable is it across samples, contexts, and labs?</p>
+  <p>The OSC project showed that replication failure was widespread. The Many Labs projects, led by Richard Klein and collaborators, asked a second question. When an effect <em>does</em> replicate, how stable is it across samples, contexts, and labs?</p>
 
   <ul>
     <li><strong>Many Labs 1</strong> (Klein et al., 2014) attempted 13 classic findings across 36 sites. Some classics &mdash; like anchoring &mdash; replicated robustly almost everywhere. Others, including several social-priming effects, failed almost everywhere.</li>
-    <li><strong>Many Labs 2</strong> (Klein et al., 2018) attempted 28 findings across 125 samples in 36 countries. Replication rates were similar to the original OSC estimate (about half), and crucially, effect heterogeneity across samples was small &mdash; suggesting that "hidden moderators" were not, in general, the explanation for failed replications.</li>
+    <li><strong>Many Labs 2</strong> (Klein et al., 2018) attempted 28 findings across 125 samples in 36 countries. Replication rates were similar to the original OSC estimate (about half). Crucially, effects varied little across samples. This suggested that "hidden moderators" (unmeasured differences between samples) were not, in general, the explanation for failed replications.</li>
     <li><strong>Many Labs 3</strong> tested whether time-of-semester moderated effects. It mostly didn't.</li>
   </ul>
 
@@ -126,9 +127,9 @@
 
   <p>Psychology was the visible face of the crisis, but the same problems were already known in biomedicine. Begley and Ellis (2012) had reported that of 53 "landmark" preclinical cancer studies, only 6 (11%) replicated at Amgen. Prinz and colleagues at Bayer reported similarly low rates.</p>
 
-  <p>The Reproducibility Project: Cancer Biology, organized by the Center for Open Science and Science Exchange, was the systematic version of those reports. Between 2013 and 2021, the project attempted to replicate experiments from 53 high-impact cancer papers. The final reports, summarized in <em>eLife</em> in 2021, were sobering: only about a quarter of effects replicated with the predicted direction and statistical significance, effect sizes were on average 85% smaller than originals, and many experiments could not be attempted at all because the original protocols and reagents were inadequately documented.</p>
+  <p>The Reproducibility Project: Cancer Biology, organized by the Center for Open Science and Science Exchange, was the systematic version of those reports. Between 2013 and 2021, the project attempted to replicate experiments from 53 high-impact cancer papers. The final reports, summarized in <em>eLife</em> in 2021, were sobering. Only about a quarter of effects replicated with the predicted direction and statistical significance. Effect sizes were on average 85% smaller than the originals. Many experiments could not be attempted at all, because the original protocols and reagents were poorly documented.</p>
 
-  <p>Economics had its own moment with Camerer and colleagues' systematic replications of experimental economics papers in <em>Science</em> (2016) and social-science papers in <em>Nature Human Behaviour</em> (2018), with replication rates of about 60% and 62% respectively &mdash; better than psychology, worse than the field had assumed.</p>
+  <p>Economics had its own moment. Camerer and colleagues ran large replication projects. One covered experimental economics papers and appeared in <em>Science</em> (2016). Another covered social-science papers and appeared in <em>Nature Human Behaviour</em> (2018). Replication rates were about 60% and 62%, respectively. That is better than psychology, but worse than the field had assumed.</p>
   <h2>5. The Causes: A Convergent Diagnosis</h2>
 
   <p>By 2018 a consensus diagnosis had emerged. The crisis was not caused primarily by fraud, nor by stupidity, nor by any single methodological mistake. It was the predictable outcome of a system whose incentives, statistics, and publication norms quietly multiplied false positives.</p>
@@ -143,7 +144,7 @@
 
   <h3>The garden of forking paths</h3>
 
-  <p>Gelman and Loken (2013) introduced a subtler concept. Even researchers who never explicitly try multiple analyses are still in trouble, because the analysis they <em>would have run</em> if the data had looked different counts as a multiple comparison. The "garden of forking paths" is the implicit multiverse of analyses contingent on the data &mdash; a problem that can arise without any conscious <em>p</em>-hacking. (We explore this in depth in our companion post on multiple comparisons.)</p>
+  <p>Gelman and Loken (2013) introduced a subtler concept. Even researchers who never actually run several analyses are still at risk. The analysis they <em>would have run</em> if the data had looked different still counts as a multiple comparison. The "garden of forking paths" is the hidden set of analyses that depend on how the data turn out. This problem can arise without any conscious <em>p</em>-hacking. (We explore this in depth in our companion post on multiple comparisons.)</p>
 
   <h3>HARKing</h3>
 
@@ -169,7 +170,7 @@
 
   <h3>Power posing</h3>
 
-  <p>Carney, Cuddy, and Yap's 2010 finding that two minutes of expansive postures raised testosterone, lowered cortisol, and increased risk-taking became a TED-talk phenomenon. By 2016, after multiple failed replications, Dana Carney publicly disavowed the original effect. A subsequent <em>p</em>-curve analysis by Simmons and Simonsohn found the literature inconsistent with a real effect on hormones or behavior, though some downstream feelings-of-power effects survive in attenuated form.</p>
+  <p>In 2010, Carney, Cuddy, and Yap reported that two minutes of expansive postures raised testosterone, lowered cortisol, and increased risk-taking. The finding became a TED-talk phenomenon. By 2016, after several failed replications, Dana Carney publicly disavowed the original effect. A later <em>p</em>-curve analysis by Simmons and Simonsohn found the literature did not fit a true effect on hormones or behavior. Some downstream effects on feelings of power do survive, in weaker form.</p>
 
   <h3>What survived</h3>
 
@@ -181,7 +182,7 @@
 
   <h3>Pre-registration and registered reports</h3>
 
-  <p>Pre-registration &mdash; depositing one's hypothesis, design, and analysis plan before seeing the data &mdash; transforms exploratory analyses into something more honest by clearly separating confirmatory from exploratory work. Nosek and colleagues (2018) summarized the rationale and practical machinery in "The preregistration revolution," documenting rapid uptake across fields. Registered Reports go further: peer review of the design happens <em>before</em> data collection, and acceptance is independent of the results. Chris Chambers and colleagues showed that Registered Reports yield null results far more often than conventional papers &mdash; about 60% versus under 10% &mdash; suggesting they are doing what they were designed to do.</p>
+  <p>Pre-registration means filing your hypothesis, design, and analysis plan before you see the data. It makes analysis more honest by clearly separating confirmatory work from exploratory work. Nosek and colleagues (2018) summarized the rationale and the practical steps in "The preregistration revolution." They documented rapid uptake across fields. Registered Reports go further. Peer review of the design happens <em>before</em> data collection, and acceptance does not depend on the results. Chris Chambers and colleagues showed that Registered Reports yield null results far more often than conventional papers: about 60% versus under 10%. This suggests they are doing what they were designed to do.</p>
 
   <h3>Multiverse and specification-curve analysis</h3>
 
@@ -189,21 +190,21 @@
 
   <h3>Larger samples and effect-size reporting</h3>
 
-  <p>The field has shifted toward larger samples driven by formal power analysis, and toward reporting effect sizes with confidence intervals rather than bare <em>p</em>-values. The American Statistical Association's 2016 statement on <em>p</em>-values was an early formal nudge; the 2019 follow-up, with its call to stop using "statistical significance" as a binary verdict, went further.</p>
+  <p>The field has moved toward larger samples, guided by formal power analysis. It has also moved toward reporting effect sizes with confidence intervals rather than bare <em>p</em>-values. The American Statistical Association's 2016 statement on <em>p</em>-values was an early formal nudge. Its 2019 follow-up went further, calling for an end to using "statistical significance" as a yes-or-no verdict.</p>
 
   <h3>Open data, open materials, open code</h3>
 
-  <p>The Center for Open Science's badge program and the rise of platforms like the Open Science Framework, OSF Preprints, and GitHub-hosted analysis code have made it dramatically easier to share data, materials, and analytic pipelines. The TOP Guidelines (Nosek et al., 2015) gave journals concrete tiers of openness to adopt, and many leading journals now require at least Tier 1 data-availability statements.</p>
+  <p>The Center for Open Science's badge program has made it far easier to share data, materials, and analysis pipelines. So has the rise of platforms like the Open Science Framework, OSF Preprints, and GitHub-hosted analysis code. The TOP Guidelines (Nosek et al., 2015) gave journals concrete tiers of openness to adopt. Many leading journals now require at least Tier 1 data-availability statements.</p>
 
   <h3>Coordinated infrastructure</h3>
 
-  <p>Many Labs, the Psychological Science Accelerator, the Reproducibility Project: Cancer Biology, and the Collaborative Replications and Education Project gave the field large-scale, distributed machinery for doing replications well. These networks turned replication from a hobby into infrastructure.</p>
+  <p>Several large networks gave the field shared machinery for doing replications well. They include Many Labs and the Psychological Science Accelerator. They also include the Reproducibility Project: Cancer Biology and the Collaborative Replications and Education Project. These networks turned replication from a hobby into infrastructure.</p>
 
   <h2>8. Was It a "Crisis" or Healthy Self-Correction?</h2>
 
   <p>The honest answer is: both, and the framing matters.</p>
 
-  <p>On one hand, "crisis" can be overstated. Daniel Gilbert and colleagues (2016) published a methodological critique of the OSC project arguing that the replication studies often diverged from the originals in ways that could plausibly explain non-replication, and that the headline 36% figure should be interpreted cautiously. Subsequent analysis suggested Gilbert et al. overstated their case &mdash; the OSC effect-size attenuation was too systematic to be explained by protocol drift &mdash; but the underlying point is fair: judging "successful replication" is harder than the binary statistic suggests, and not every failed replication is a refutation.</p>
+  <p>On one hand, "crisis" can be overstated. Daniel Gilbert and colleagues (2016) published a methods critique of the OSC project. They argued that the replication studies often differed from the originals in ways that could plausibly explain non-replication. They also said the headline 36% figure should be read with caution. Later analysis suggested Gilbert et al. overstated their case. The OSC effects shrank too consistently to be explained by drift in protocols. But the underlying point is fair. Judging "successful replication" is harder than a yes-or-no statistic suggests, and not every failed replication is a refutation.</p>
 
   <p>It is also true that many disciplines have always known that some fraction of their published results would not hold up. Science is supposed to self-correct, and noticing that it must self-correct is itself a sign of health. As Vazire (2018) and others have argued, the visible turbulence of the 2010s was a sign that psychology had finally become rigorous enough to embarrass itself in public.</p>
 
@@ -221,7 +222,7 @@
     <li><strong>Replication studies are publishable.</strong> Journals like <em>Royal Society Open Science</em>, <em>Collabra: Psychology</em>, and <em>Meta-Psychology</em> have made direct replications a normal output rather than a career risk.</li>
     <li><strong>Effect sizes are smaller and uncertainty is larger.</strong> Newer literatures look less spectacular &mdash; precisely because they are more honestly reported.</li>
     <li><strong>Novel pathologies have emerged.</strong> "Pre-registration theatre," in which authors file vague pre-registrations that fail to constrain analysis, is now a known concern. Bakker and colleagues have documented that adherence to pre-registered analyses is far from universal.</li>
-    <li><strong>Generative-AI-era worries</strong> &mdash; including AI-fabricated data, AI-generated literature reviews that miss replication failures, and automated <em>p</em>-hacking through analysis-search agents &mdash; are the next frontier of methodological concern.</li>
+    <li><strong>Generative-AI-era worries</strong> are the next frontier of methods concern. They include AI-fabricated data and AI-written literature reviews that miss replication failures. They also include automated <em>p</em>-hacking by agents that search through analyses.</li>
   </ul>
 
   <p>Recent large-scale efforts continue to find that significant fractions of even high-profile literatures do not hold up under direct replication. Each new such report is now greeted with less shock and more institutional response &mdash; a sign of cultural change. Whether the underlying incentive structure of academic publishing has been reformed deeply enough to prevent the next crisis is less clear.</p>
@@ -233,9 +234,9 @@
 
   <h2>Try It in PsyStat Lab</h2>
 
-  <p>PsyStat Lab was built around the lessons of the replication crisis. The <strong>Pre-Registration</strong> module helps you lock in hypotheses, primary outcomes, exclusion rules, and analytic plans before you collect data &mdash; producing a timestamped, OSF-compatible document you can deposit immediately.</p>
+  <p>PsyStat Lab was built around the lessons of the replication crisis. The <strong>Pre-Registration</strong> module helps you lock in hypotheses, primary outcomes, exclusion rules, and analysis plans before you collect data. It produces a timestamped, OSF-compatible document you can deposit right away.</p>
 
-  <p>The <strong>Multiverse Analysis</strong> tool runs your model across the full grid of defensible specifications and shows you the distribution of results, not just one cherry-picked path. The <strong>Specification Summary</strong> tool in the Robustness Checks module then describes that distribution: how many specifications share a sign, how spread out they are, and which choices reverse the result. It is a description of one dataset, not independent confirmation; for a formal test, use the specification-curve permutation test.</p>
+  <p>The <strong>Multiverse Analysis</strong> tool runs your model across the full grid of defensible specifications. It shows you the distribution of results, not just one cherry-picked path. The <strong>Specification Summary</strong> tool in the Robustness Checks module then describes that distribution: how many specifications share a sign, how spread out they are, and which choices reverse the result. It describes one dataset; it is not independent confirmation. For a formal test, use the specification-curve permutation test.</p>
 
   <p><a href="../landing.html#start">Get started free &rarr;</a></p>
 
@@ -275,7 +276,7 @@
 
 <footer>
   <p>&copy; 2026 Moonlit Social Labs.</p>
-  <div class="s-c73d4a7"><a href="../landing.html">Home</a><a href="../features.html">Features</a><a href="./">Blog</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a class="s-1d8e1b3" href="https://ko-fi.com/moonlitsociallabs" target="_blank" rel="noopener">&#9749; Support Us</a></div>
+  <div class="s-c73d4a7"><a href="../landing.html">Home</a><a href="../features.html">Features</a><a href="./">Blog</a><a href="../privacy.html">Privacy</a> &middot; <a href="accessibility.html">Accessibility</a><a href="../terms.html">Terms</a><a class="s-1d8e1b3" href="https://ko-fi.com/moonlitsociallabs" target="_blank" rel="noopener">&#9749; Support Us</a></div>
 </footer>
 <script src="/js/stat-backgrounds.js"></script>
 </body>

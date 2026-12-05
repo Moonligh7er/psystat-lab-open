@@ -32,7 +32,7 @@
   }
   .post-card:hover { border-color: var(--primary); transform: translateY(-2px); }
   .post-card a { text-decoration: none; }
-  .post-tag { display: inline-block; font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 3px 10px; border-radius: 100px; margin-bottom: 12px; }
+  .post-tag { display: inline-block; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 3px 10px; border-radius: 100px; margin-bottom: 12px; }
   .post-card h2 { font-size: 1.3rem; font-weight: 700; color: var(--text); margin-bottom: 8px; line-height: 1.3; }
   .post-card p { color: var(--text2); font-size: .95rem; margin-bottom: 12px; }
   .post-meta { color: var(--text3); font-size: .8rem; }

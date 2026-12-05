@@ -143,7 +143,7 @@
   /* ── Feature Cards ─────────────────────────────────────────────── */
   .features-grid {
     max-width: 1200px; margin: 0 auto; padding: 0 24px 80px;
-    display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(min(360px, 100%), 1fr));
     gap: 24px;
   }
   .feature-card {
@@ -175,11 +175,11 @@
   }
   .card-title { font-size: 1.15rem; font-weight: 700; }
   .card-cat {
-    font-size: .7rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+    font-size: .75rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
     color: var(--text3); margin-top: 2px;
   }
   .card-method-count {
-    display: inline-block; font-size: .7rem; font-weight: 700;
+    display: inline-block; font-size: .75rem; font-weight: 700;
     letter-spacing: .08em; text-transform: uppercase;
     padding: 3px 10px; border-radius: 100px;
     background: rgba(99,102,241,.12); color: #818CF8;
@@ -223,7 +223,8 @@
 
   /* ── Responsive ────────────────────────────────────────────────── */
   @media (max-width: 860px) {
-    .features-grid { grid-template-columns: 1fr; }
+    .features-grid { grid-template-columns: minmax(0, 1fr); }
+    .feature-card { min-width: 0; overflow-wrap: anywhere; }
     nav .links { display: none; }
     .hero-stats { gap: 28px; }
   }

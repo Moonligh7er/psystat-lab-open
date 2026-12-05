@@ -45,6 +45,7 @@
 </script>
 <link rel="stylesheet" href="/css/blog-effect-sizes-beyond-cohen.css">
 <link rel="stylesheet" href="/css/inline.css">
+<link rel="stylesheet" href="/css/reflow.css">
 </head>
 <body>
 <canvas data-stat-bg="regression" data-dim="0.68"></canvas>
@@ -69,13 +70,13 @@
 
   <p>Ask a working researcher to name an effect size and you will, with near certainty, hear "Cohen's <em>d</em>." Ask them to name a second one and the room often gets quiet. That silence is a problem. Cohen's <em>d</em> is a useful summary, but it is one of perhaps a dozen widely used effect-size metrics, each suited to a different design, distribution, or question. Choosing well &mdash; and reporting transparently &mdash; matters more than most introductory courses suggest.</p>
 
-  <p>This guide is intended as a working reference for behavioral and biomedical researchers. We start with why effect sizes matter at all, walk through the most common metrics, and finish with the field-specific benchmarks debate that has reshaped how the discipline interprets "small," "medium," and "large."</p>
+  <p>This guide is a working reference for behavioral and biomedical researchers. We start with why effect sizes matter at all. Then we walk through the most common metrics. We finish with the debate over field-specific benchmarks, which has changed how the field reads "small," "medium," and "large."</p>
 
   <h2>Why Effect Sizes Matter (More Than p-Values)</h2>
 
   <p>A p-value answers a single, narrow question: assuming the null is true, how surprising is this data? It does not tell you how big the effect is, how clinically meaningful it is, or whether anyone should care. With a large enough sample, trivially small differences become "highly significant." With a small sample, real and important effects are routinely missed.</p>
 
-  <p>An effect size answers a different and ultimately more useful question: <em>how large is the thing we found?</em> Reporting effect sizes alongside test statistics has been required by APA-style journals for two decades and is now standard in CONSORT, STROBE, and most major reporting guidelines. The American Statistical Association's 2016 statement on p-values made the same point bluntly: a p-value, divorced from effect size and uncertainty, is barely an analysis at all.</p>
+  <p>An effect size answers a different and, in the end, more useful question: <em>how large is the thing we found?</em> APA-style journals have required effect sizes next to test statistics for two decades. They are now standard in CONSORT, STROBE, and most major reporting guidelines. The American Statistical Association's 2016 statement on p-values made the same point bluntly. A p-value cut off from effect size and uncertainty is barely an analysis at all.</p>
 
   <blockquote><p>"Statistical significance is not equivalent to scientific, human, or economic significance. The effect size is what determines practical importance." &mdash; Wasserstein &amp; Lazar, 2016 (ASA statement)</p></blockquote>
 
@@ -111,7 +112,7 @@
 
   <h2>Correlation r and Its Cousins</h2>
 
-  <p>For continuous bivariate relationships, the Pearson correlation <em>r</em> is itself an effect size &mdash; bounded between &minus;1 and 1, scale-free, and easily understood. It converts cleanly to and from <em>d</em>:</p>
+  <p>When two continuous variables are related, the Pearson correlation <em>r</em> is itself an effect size. It runs from &minus;1 to 1, does not depend on the units of measurement, and is easy to understand. It converts cleanly to and from <em>d</em>:</p>
 
   <p><code>r = d / &radic;(d&sup2; + 4)</code> &nbsp; and &nbsp; <code>d = 2r / &radic;(1 &minus; r&sup2;)</code></p>
 
@@ -123,11 +124,11 @@
 
   <p><code>&eta;&sup2; = SS<sub>effect</sub> / SS<sub>total</sub></code></p>
 
-  <p>It is intuitive but problematic in factorial designs: as you add factors to your model, the denominator grows, mechanically shrinking the &eta;&sup2; for any single effect even if the underlying relationship is unchanged. Partial eta-squared (&eta;&sup2;<sub>p</sub>) was introduced to fix this:</p>
+  <p>It is intuitive, but it causes problems in factorial designs (designs with more than one factor). As you add factors to your model, the denominator grows. That automatically shrinks the &eta;&sup2; for any single effect, even if the underlying relationship has not changed. Partial eta-squared (&eta;&sup2;<sub>p</sub>) was introduced to fix this:</p>
 
   <p><code>&eta;&sup2;<sub>p</sub> = SS<sub>effect</sub> / (SS<sub>effect</sub> + SS<sub>error</sub>)</code></p>
 
-  <p>By removing variance attributable to other factors from the denominator, partial &eta;&sup2; gives a cleaner answer to "how much of the variance left over after controlling for everything else does this factor explain?"</p>
+  <p>Partial &eta;&sup2; takes the variance due to other factors out of the denominator. That gives a cleaner answer to this question: once everything else is controlled for, how much of the leftover variance does this factor explain?</p>
 
   <div class="callout">
     <div class="callout-title">Why partial eta-squared can mislead</div>
@@ -135,7 +136,7 @@
   </div>
   <h2>Omega-Squared: The Less Biased Alternative</h2>
 
-  <p>Both eta-squared and partial eta-squared are biased upward in small samples, sometimes substantially. Omega-squared (&omega;&sup2;) corrects for this by adjusting both numerator and denominator with degrees-of-freedom terms:</p>
+  <p>Both eta-squared and partial eta-squared are biased upward in small samples, sometimes by a lot. Omega-squared (&omega;&sup2;) corrects for this. It adjusts both the numerator and the denominator using degrees-of-freedom terms:</p>
 
   <p><code>&omega;&sup2; = (SS<sub>effect</sub> &minus; df<sub>effect</sub> &times; MS<sub>error</sub>) / (SS<sub>total</sub> + MS<sub>error</sub>)</code></p>
 
@@ -143,7 +144,7 @@
 
   <h2>Cohen's f: For Power Analysis on ANOVA</h2>
 
-  <p>Cohen's <em>f</em> is a convenience reparameterization for use in power analysis software like G*Power. It is functionally <em>r</em>-like for ANOVA:</p>
+  <p>Cohen's <em>f</em> re-expresses the effect in a form that suits power analysis software such as G*Power. For ANOVA, it plays a role much like <em>r</em>:</p>
 
   <p><code>f = &radic;(&eta;&sup2; / (1 &minus; &eta;&sup2;))</code></p>
 
@@ -185,13 +186,13 @@
 
   <h2>Common Language Effect Size (CLES)</h2>
 
-  <p>McGraw and Wong's (1992) common language effect size translates a standardized difference into a probability statement: <em>what is the probability that a randomly chosen score from group 1 exceeds a randomly chosen score from group 2?</em> For a Cohen's <em>d</em> of 0.5, CLES is approximately 0.64 &mdash; meaning if you randomly pair members of the two groups, the higher-mean group will win about 64% of the time.</p>
+  <p>McGraw and Wong's (1992) common language effect size turns a standardized difference into a probability. It asks: <em>what is the chance that a randomly chosen score from group 1 is higher than a randomly chosen score from group 2?</em> For a Cohen's <em>d</em> of 0.5, CLES is about 0.64. So if you randomly pair members of the two groups, the higher-mean group will win about 64% of the time.</p>
 
-  <p>CLES is exceptional for communicating effects to non-technical audiences. "There is a 64% chance our drug recipient outperforms the placebo recipient" lands harder than "<em>d</em> = 0.5." It is also closely related to the area under the ROC curve and to the probability of superiority in non-parametric contexts.</p>
+  <p>CLES works very well for explaining effects to a general audience. "There is a 64% chance our drug recipient outperforms the placebo recipient" lands harder than "<em>d</em> = 0.5." It is also closely tied to the area under the ROC curve and to the probability of superiority in non-parametric work.</p>
 
   <h2>A Worked Comparison</h2>
 
-  <p>Suppose a randomized trial compares a new cognitive-behavioral intervention against a wait-list control on the Beck Depression Inventory. The treatment group (<em>n</em> = 40) has M = 14.2, SD = 6.1; the control group (<em>n</em> = 40) has M = 18.7, SD = 7.4. The base rate of "clinical remission" (BDI &lt; 10) is 35% in treatment, 15% in control.</p>
+  <p>Suppose a randomized trial tests a new cognitive-behavioral intervention against a wait-list control. The outcome is the Beck Depression Inventory (BDI). The treatment group (<em>n</em> = 40) has M = 14.2, SD = 6.1; the control group (<em>n</em> = 40) has M = 18.7, SD = 7.4. The base rate of "clinical remission" (BDI &lt; 10) is 35% in treatment, 15% in control.</p>
 
   <table>
     <tr><th>Metric</th><th>Value</th><th>Interpretation</th></tr>
@@ -217,9 +218,9 @@
 
   <p>Cohen's 1988 textbook offered tentative benchmarks (<em>d</em> = 0.2 / 0.5 / 0.8) for fields that had no empirical guidance of their own. He framed them as last-resort defaults and explicitly warned against universal application. Three decades later, those defaults have hardened into something between conventional wisdom and law &mdash; a reviewer dismisses <em>d</em> = 0.15 as "small" without asking what is normal in that subfield.</p>
 
-  <p>Two recent empirical re-examinations have shifted the conversation. Funder and Ozer (2019) reviewed effect sizes across personality and social psychology and concluded that Cohen's anchors are too generous: in those fields, <em>r</em> = 0.10 represents a meaningful effect, <em>r</em> = 0.20 is moderate, and <em>r</em> = 0.30 is large. A correlation of 0.40 &mdash; "medium" by Cohen's translation &mdash; is in fact very large for individual-difference research.</p>
+  <p>Two recent reviews of the published evidence have shifted the conversation. Funder and Ozer (2019) reviewed effect sizes across personality and social psychology. They concluded that Cohen's anchors are too generous. In those fields, <em>r</em> = 0.10 is an effect worth taking seriously, <em>r</em> = 0.20 is moderate, and <em>r</em> = 0.30 is large. A correlation of 0.40 is "medium" by Cohen's translation. For individual-difference research, it is in fact very large.</p>
 
-  <p>Lovakov and Agadullina (2021) ran a parallel exercise on social psychology and proposed similar thresholds: <em>d</em> = 0.15 / 0.36 / 0.65 as small, medium, and large benchmarks empirically derived from the field's own literature. Both papers make the same broader point: <strong>benchmarks should be calibrated to the actual distribution of effect sizes in your field, not imported wholesale from a textbook published when behaviorism was still respectable</strong>.</p>
+  <p>Lovakov and Agadullina (2021) did the same for social psychology and proposed similar thresholds. Their small, medium, and large benchmarks are <em>d</em> = 0.15 / 0.36 / 0.65, derived from the field's own published studies. Both papers make the same broader point: <strong>benchmarks should fit the range of effect sizes actually found in your field. They should not be copied whole from a textbook published when behaviorism was still respectable</strong>.</p>
 
   <table>
     <tr><th>Source</th><th>Field</th><th>Small</th><th>Medium</th><th>Large</th></tr>
@@ -244,7 +245,7 @@
 
   <h2>Try It in PsyStat Lab</h2>
 
-  <p>The <strong>Effect Sizes</strong> module in PsyStat Lab computes every metric discussed in this article from raw data, summary statistics, or test output. It returns Cohen's <em>d</em>, Hedges' <em>g</em>, Glass's &Delta;, Pearson and rank-biserial correlations, eta-squared, partial eta-squared, omega-squared, Cohen's <em>f</em>, Cliff's <em>d</em>, odds ratios, risk ratios, NNT, and CLES &mdash; each with appropriate non-central confidence intervals and field-specific benchmark comparisons drawn from Funder &amp; Ozer (2019) and Lovakov &amp; Agadullina (2021).</p>
+  <p>The <strong>Effect Sizes</strong> module in PsyStat Lab computes every metric discussed in this article. It works from raw data, summary statistics, or test output. It returns Cohen's <em>d</em>, Hedges' <em>g</em>, Glass's &Delta;, Pearson and rank-biserial correlations, eta-squared, partial eta-squared, omega-squared, Cohen's <em>f</em>, Cliff's <em>d</em>, odds ratios, risk ratios, NNT, and CLES. Each comes with suitable non-central confidence intervals. Each is also compared with field-specific benchmarks from Funder &amp; Ozer (2019) and Lovakov &amp; Agadullina (2021).</p>
 
   <p><a href="../landing.html#start">Get started free &rarr;</a></p>
 
@@ -284,7 +285,7 @@
 
 <footer>
   <p>&copy; 2026 Moonlit Social Labs.</p>
-  <div class="s-c73d4a7"><a href="../landing.html">Home</a><a href="../features.html">Features</a><a href="./">Blog</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a class="s-1d8e1b3" href="https://ko-fi.com/moonlitsociallabs" target="_blank" rel="noopener">&#9749; Support Us</a></div>
+  <div class="s-c73d4a7"><a href="../landing.html">Home</a><a href="../features.html">Features</a><a href="./">Blog</a><a href="../privacy.html">Privacy</a> &middot; <a href="accessibility.html">Accessibility</a><a href="../terms.html">Terms</a><a class="s-1d8e1b3" href="https://ko-fi.com/moonlitsociallabs" target="_blank" rel="noopener">&#9749; Support Us</a></div>
 </footer>
 <script src="/js/stat-backgrounds.js"></script>
 </body>

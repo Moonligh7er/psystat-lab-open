@@ -81,7 +81,7 @@
   /* Syllabus table */
   .syllabus-table { width: 100%; border-collapse: collapse; margin-top: 20px; font-size: .92rem; }
   .syllabus-table th, .syllabus-table td { padding: 14px 14px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
-  .syllabus-table th { background: var(--elevated); font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; color: var(--text3); font-weight: 700; }
+  .syllabus-table th { background: var(--elevated); font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; color: var(--text3); font-weight: 700; }
   .syllabus-table td { color: var(--text2); }
   .syllabus-table td strong { color: var(--text); display: block; margin-bottom: 4px; }
   .syllabus-table td.week { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--text); width: 68px; white-space: nowrap; }

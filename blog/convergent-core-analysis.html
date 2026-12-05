@@ -45,6 +45,7 @@
 </script>
 <link rel="stylesheet" href="/css/blog-bayesian-methods.css">
 <link rel="stylesheet" href="/css/inline.css">
+<link rel="stylesheet" href="/css/reflow.css">
 </head>
 <body>
 <canvas data-stat-bg="regression" data-dim="0.68"></canvas>
@@ -73,7 +74,7 @@
 
   <h2>The Problem: One Dataset, 200 Results</h2>
 
-  <p>Steegen and colleagues (2016) proposed <em>multiverse analysis</em>: run every reasonable specification and show the full distribution of results. Simonsohn, Simmons and Nelson (2020) proposed the <em>specification curve</em>, which plots every estimate in order and adds a formal permutation test. Young and Holsteen (2017) proposed summaries of the same idea: how often the sign holds, how often the result is significant, and which modelling choices matter most.</p>
+  <p>Steegen and colleagues (2016) proposed <em>multiverse analysis</em>: run every reasonable specification. Then show the full distribution of results. Simonsohn, Simmons and Nelson (2020) proposed the <em>specification curve</em>, which plots every estimate in order and adds a formal permutation test. Young and Holsteen (2017) proposed summaries of the same idea: how often the sign holds, how often the result is significant, and which modeling choices matter most.</p>
 
   <p>Once you have run 200 specifications, you still need to describe them in a few sentences. Specification Summary does that bookkeeping for you. It is not a new method. It packages the summaries above in one place.</p>
 
@@ -84,7 +85,7 @@
   <ol>
     <li><strong>Sign agreement.</strong> What share of specifications are positive, and what share negative? Does the more common sign reach your threshold (default 95%)?</li>
     <li><strong>Spread.</strong> The median estimate, the interquartile range, the full range, and a trimmed mean that drops the top and bottom 5%.</li>
-    <li><strong>Significance.</strong> The share of specifications that are significant overall, after trimming, and significant in the dominant direction.</li>
+    <li><strong>Significance.</strong> The share of specifications that are significant: overall, after trimming, and in the dominant direction.</li>
     <li><strong>Which choices matter.</strong> If you label each specification's decisions (for example <code>outliers=IQR</code>), it shows the median estimate at each level of each decision, how far apart those medians are, and which levels reverse the dominant sign.</li>
     <li><strong>Different thresholds.</strong> The same checks at 90%, 95% and 99%.</li>
   </ol>
@@ -114,7 +115,7 @@
 
   <h2>Example</h2>
 
-  <p>Suppose you're studying whether a mindfulness intervention reduces anxiety. Your multiverse has 180 specifications varying by outlier handling, missing-data strategy, anxiety measure, covariate set, and parametric vs non-parametric test. The estimates are Cohen's <em>d</em>.</p>
+  <p>Say you're testing whether a mindfulness intervention lowers anxiety. Your multiverse has 180 specifications. They differ in how they handle outliers and missing data, which anxiety measure they use, which covariates they include, and whether the test is parametric or not. The estimates are Cohen's <em>d</em>.</p>
 
   <p>Specification Summary might report:</p>
   <ul>
@@ -160,7 +161,7 @@
 
 <footer>
   <p>&copy; 2026 Moonlit Social Labs.</p>
-  <div class="s-c73d4a7"><a href="../landing.html">Home</a><a href="../features.html">Features</a><a href="./">Blog</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a class="s-1d8e1b3" href="https://ko-fi.com/moonlitsociallabs" target="_blank" rel="noopener">&#9749; Support Us</a></div>
+  <div class="s-c73d4a7"><a href="../landing.html">Home</a><a href="../features.html">Features</a><a href="./">Blog</a><a href="../privacy.html">Privacy</a> &middot; <a href="accessibility.html">Accessibility</a><a href="../terms.html">Terms</a><a class="s-1d8e1b3" href="https://ko-fi.com/moonlitsociallabs" target="_blank" rel="noopener">&#9749; Support Us</a></div>
 </footer>
 <script src="/js/stat-backgrounds.js"></script>
 </body>

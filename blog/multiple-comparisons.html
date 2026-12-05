@@ -45,6 +45,7 @@
 </script>
 <link rel="stylesheet" href="/css/blog-bayesian-methods.css">
 <link rel="stylesheet" href="/css/inline.css">
+<link rel="stylesheet" href="/css/reflow.css">
 </head>
 <body>
 <canvas data-stat-bg="regression" data-dim="0.68"></canvas>
@@ -67,7 +68,7 @@
   <h1>Multiple Comparisons and the Garden of Forking Paths</h1>
   <div class="meta">By Moonlit Social Labs &middot; April 16, 2026 &middot; 14 min read</div>
 
-  <p>A single <em>p</em>-value of .03 looks like evidence. Twenty <em>p</em>-values of which one is .03 looks like noise. The difference is not in the statistic itself but in the inferential context that produced it &mdash; and that context is one of the most consistently mishandled aspects of empirical research. This essay walks through the multiple comparisons problem from its arithmetic foundations to its more subtle modern incarnation: the <em>garden of forking paths</em> articulated by Gelman and Loken (2013), in which multiplicity emerges not from a researcher's bad faith but from the ordinary, defensible decisions made during analysis.</p>
+  <p>A single <em>p</em>-value of .03 looks like evidence. Twenty <em>p</em>-values of which one is .03 looks like noise. The difference is not in the statistic itself. It lies in the context that produced it, and that context is one of the most often mishandled parts of empirical research. This essay walks through the multiple comparisons problem, from its basic arithmetic to its subtler modern form: the <em>garden of forking paths</em> described by Gelman and Loken (2013). In that garden, multiplicity comes not from a researcher's bad faith but from the ordinary, defensible decisions made during analysis.</p>
 
   <h2>The Arithmetic of Multiplicity</h2>
 
@@ -77,7 +78,7 @@
 
   <p>For &alpha; = .05 and <em>k</em> = 20 tests, this gives 1 &minus; .95<sup>20</sup> &asymp; <strong>0.642</strong>. A researcher who runs twenty independent tests on null data has roughly a 64% chance of finding at least one "significant" effect. At <em>k</em> = 100 the probability climbs above 99%. The nominal &alpha; protects an individual test, not a study; the gap between those two guarantees is the multiple comparisons problem in its purest form.</p>
 
-  <p>This much has been understood since at least Bonferroni's inequality work in the 1930s (Bonferroni, 1936). What has shifted over the last fifteen years is the recognition that the relevant <em>k</em> is rarely the number of tests a researcher reports. It is the number of tests that <em>could have been reported</em> given the choices the data invited.</p>
+  <p>This much has been known since at least the 1930s, when Bonferroni worked on his inequality (Bonferroni, 1936). What has changed over the last fifteen years is the recognition that the relevant <em>k</em> is rarely the number of tests a researcher reports. It is the number of tests that <em>could have been reported</em> given the choices the data invited.</p>
 
   <h2>Family-Wise Error Rate Control</h2>
 
@@ -93,15 +94,15 @@
 
   <h2>From FWER to FDR</h2>
 
-  <p>Benjamini and Hochberg (1995) reframed the problem. Instead of asking "what is the probability of any false positive?" they asked "among my discoveries, what fraction are false?" The <strong>false discovery rate</strong> &mdash; the expected proportion of rejected nulls that are actually true &mdash; is a more natural target whenever a researcher expects multiple real effects and is willing to tolerate some spurious ones in exchange for greater sensitivity.</p>
+  <p>Benjamini and Hochberg (1995) reframed the problem. The old question was: what is the probability of any false positive? They asked a new one: among my discoveries, what fraction are false? That fraction is the <strong>false discovery rate</strong> (FDR), the expected share of rejected nulls that are in fact true. It is a more natural target when a researcher expects several true effects. It also suits a researcher who will accept some false hits in exchange for greater sensitivity.</p>
 
   <p>Their procedure is elegant. Order the <em>p</em>-values as before. Find the largest <em>i</em> such that <em>p</em><sub>(<em>i</em>)</sub> &le; (<em>i</em>/<em>k</em>) &middot; <em>q</em>, where <em>q</em> is the desired FDR. Reject all hypotheses with rank &le; <em>i</em>. Under independence (and certain forms of positive dependence), this controls FDR &le; <em>q</em>.</p>
 
-  <p>The Benjamini-Hochberg procedure is now the de facto standard in genomics, neuroimaging, and any setting where dozens to millions of tests are conducted simultaneously. Its philosophical appeal is that it scales: doubling the number of tests does not halve the effective threshold, as Bonferroni does, because the procedure is sensitive to the <em>distribution</em> of <em>p</em>-values rather than treating each in isolation.</p>
+  <p>The Benjamini-Hochberg (BH) procedure is now the standard in practice in genomics and neuroimaging. The same goes for any setting where dozens to millions of tests are run at once. Its appeal is that it scales. With Bonferroni, doubling the number of tests halves the threshold. With BH, the effective threshold does not halve. That is because BH looks at the whole <em>distribution</em> of <em>p</em>-values instead of judging each one alone.</p>
 
   <div class="callout">
     <div class="callout-title">When to Use Which</div>
-    <p><strong>FWER (Holm-Bonferroni)</strong> is appropriate when even one false positive is consequential &mdash; clinical trial primary endpoints, regulatory decisions, confirmatory tests of a single pre-specified hypothesis. <strong>FDR (Benjamini-Hochberg)</strong> is appropriate for exploratory or screening contexts &mdash; finding candidate biomarkers, flagging brain regions for follow-up, ranking gene-trait associations. The choice is not statistical; it is about what kind of error your downstream decisions can absorb.</p>
+    <p><strong>FWER (Holm-Bonferroni)</strong> fits when even one false positive has serious consequences. Examples are the primary endpoints of a clinical trial, regulatory decisions, and a confirmatory test of one pre-specified hypothesis. <strong>FDR (Benjamini-Hochberg)</strong> fits exploratory or screening work. Examples are finding candidate biomarkers, flagging brain regions for follow-up, and ranking gene-trait associations. The choice is not statistical. It is about what kind of error your later decisions can absorb.</p>
   </div>
 
   <h2>The Garden of Forking Paths</h2>
@@ -125,50 +126,50 @@
 
   <div class="callout">
     <div class="callout-title">A Crucial Distinction</div>
-    <p><strong>P-hacking</strong> is the intentional manipulation of analytic choices &mdash; collecting a few more participants until <em>p</em> dips below .05, dropping conditions that don't work, switching outcome measures &mdash; in pursuit of a publishable result. It is conscious and motivated. <strong>Forking paths</strong> is the unintentional, often unconscious version: a researcher who would have made different defensible choices had the data looked different. The <em>statistical</em> consequence is identical &mdash; the reported <em>p</em>-value reflects a selection process &mdash; but the <em>moral</em> framing differs profoundly. Most practitioners are not p-hackers. Almost all are forkers.</p>
+    <p><strong>P-hacking</strong> is bending analysis choices on purpose to get a publishable result. Examples are collecting a few more participants until <em>p</em> dips below .05, dropping conditions that don't work, or switching outcome measures. It is conscious and motivated. <strong>Forking paths</strong> is the unintended, often unconscious version. Here the researcher would have made different, defensible choices if the data had looked different. The <em>statistical</em> result is the same: the reported <em>p</em>-value reflects a selection process. But the <em>moral</em> framing is very different. Most practitioners are not p-hackers. Almost all are forkers.</p>
   </div>
 
   <p>This distinction matters because the remedies differ. P-hacking is curbed by norms, training, and professional sanctions. Forking paths is curbed only by procedural commitments made <em>before</em> seeing the data. No amount of integrity protects you from a path you never knew you might have taken.</p>
   <h2>Researcher Degrees of Freedom</h2>
 
-  <p>Simmons, Nelson, and Simonsohn (2011), in the article that catalyzed psychology's credibility reckoning, demonstrated through Monte Carlo simulation that four common &mdash; and individually defensible &mdash; researcher degrees of freedom inflate the false-positive rate from the nominal 5% to over 60%. The four were:</p>
+  <p>Simmons, Nelson, and Simonsohn (2011) wrote the article that set off psychology's reckoning with its own credibility. They used Monte Carlo simulation, meaning many runs on computer-generated data. They studied four common researcher degrees of freedom: choices the analyst is free to make. Each one is defensible on its own. Together, they raised the false-positive rate from the nominal 5% to over 60%. The four were:</p>
 
   <ol>
     <li><strong>Optional stopping.</strong> Collecting data, peeking, and continuing if results are not yet significant.</li>
     <li><strong>Flexible covariates.</strong> Reporting whichever covariate-adjusted analysis "works."</li>
     <li><strong>Outcome flexibility.</strong> Choosing among several measured dependent variables post hoc.</li>
-    <li><strong>Condition flexibility.</strong> Dropping experimental conditions that produce inconvenient patterns.</li>
+    <li><strong>Condition flexibility.</strong> Dropping experimental conditions that give unwanted results.</li>
   </ol>
 
   <p>Their famous demonstration showed that, with these four flexibilities combined, two truly null variables could "predict" listening to the Beatles' <em>When I'm Sixty-Four</em> made participants 1.5 years younger. The point was not that the finding was real but that the analytic pipeline could manufacture comparable absurdities at will.</p>
 
   <h2>When to Correct &mdash; and When Not To</h2>
 
-  <p>Multiple-comparisons correction is not a moral imperative; it is a tool fitted to a specific inferential goal. There are well-defined situations in which correction is inappropriate:</p>
+  <p>Correcting for multiple comparisons is not a moral duty. It is a tool built for a specific goal of inference. In some well-defined situations, correction is the wrong move:</p>
 
   <ul>
-    <li><strong>Pre-registered, theoretically distinct hypotheses.</strong> If you predicted three independent effects in advance and each is a separate confirmatory test of a separate theoretical claim, correcting across them confuses "family" with "study." Each effect stands or falls on its own merits.</li>
-    <li><strong>Bayesian analyses with proper priors.</strong> Posterior probabilities already incorporate prior plausibility; an additional frequentist correction is conceptually misplaced.</li>
-    <li><strong>Descriptive or exploratory work explicitly labelled as such.</strong> Correction implies confirmatory inference. If the goal is hypothesis generation, the correct move is honest labelling, not threshold adjustment.</li>
+    <li><strong>Pre-registered, theoretically distinct hypotheses.</strong> Say you predicted three independent effects in advance. Each is a separate confirmatory test of a separate theoretical claim. Correcting across them confuses "family" with "study." Each effect stands or falls on its own merits.</li>
+    <li><strong>Bayesian analyses with proper priors.</strong> Posterior probabilities already build in how plausible each hypothesis was to begin with. Adding a frequentist correction on top is a conceptual mismatch.</li>
+    <li><strong>Descriptive or exploratory work, clearly labeled as such.</strong> Correction assumes a confirmatory test. If the goal is to generate hypotheses, the right move is honest labeling, not a stricter threshold.</li>
   </ul>
 
   <p>Correction <em>is</em> warranted when:</p>
 
   <ul>
-    <li>You are testing many comparisons within a single coherent inferential family (e.g., post-hoc pairwise comparisons after an omnibus ANOVA).</li>
+    <li>You are testing many comparisons within one coherent family. An example is post-hoc pairwise comparisons after an omnibus ANOVA (the overall test across all groups).</li>
     <li>You are screening &mdash; brain voxels, SNPs, candidate predictors &mdash; with the intention of treating survivors as discoveries.</li>
     <li>You explored the data before settling on a test, and the reported test was selected from among alternatives.</li>
   </ul>
 
   <h2>Pre-Registration: The Procedural Solution</h2>
 
-  <p>The forking-paths framing implies that no post-hoc correction can fully remedy unintentional multiplicity, because the relevant <em>k</em> &mdash; the set of analyses the researcher would have run under counterfactual data &mdash; is unobservable. The only structural fix is to commit, in writing, to the analytic plan before seeing the data. Pre-registration converts what would have been forking paths into a single specified path; deviations are visible as deviations rather than rebranded as "the analysis."</p>
+  <p>The forking-paths view implies that no post-hoc correction can fully fix unintended multiplicity. The reason is that the relevant <em>k</em> cannot be observed. It is the set of analyses the researcher would have run if the data had come out differently. The only structural fix is to commit to the analysis plan in writing before seeing the data. Pre-registration turns what would have been forking paths into a single specified path. Any deviation is then visible as a deviation, rather than rebranded as "the analysis."</p>
 
-  <p>Pre-registration does not prevent exploration. It separates exploration from confirmation. A pre-registered confirmatory test means what its <em>p</em>-value advertises; a post-hoc exploratory finding can still be reported, but as the hypothesis-generating observation it actually is, with no claim to the false-positive guarantees that confirmatory inference provides.</p>
+  <p>Pre-registration does not stop exploration. It keeps exploration apart from confirmation. A pre-registered confirmatory test means what its <em>p</em>-value says. A post-hoc exploratory finding can still be reported. But it should be reported as what it is: an observation that generates hypotheses. It carries no claim to the false-positive control that confirmatory inference provides.</p>
 
   <h2>Multiverse Analysis: When You Cannot Pre-Register</h2>
 
-  <p>For analyses of existing datasets, where pre-registration is impossible or only partial, Steegen and colleagues (2016) proposed the <strong>multiverse analysis</strong>. Rather than choosing one defensible specification, run all of them. Plot the distribution of effect sizes and <em>p</em>-values across the full grid. The resulting specification curve reveals how robust a finding is to the analytical choices the researcher could plausibly have made.</p>
+  <p>Pre-registration is impossible, or only partial, when you analyze data that already exist. For these, Steegen and colleagues (2016) proposed the <strong>multiverse analysis</strong>. Rather than choosing one defensible specification (one set of analysis choices), run all of them. Then plot the effect sizes and <em>p</em>-values across the full grid. The resulting specification curve shows how robust a finding is to the choices the researcher could plausibly have made.</p>
 
   <p>A multiverse does not eliminate forking paths; it makes them visible. If 95% of specifications yield the same conclusion, the finding is robust to analyst choice. If 30% do, the headline result is a fragile artifact of a particular path through the garden. Either way, the reader can judge.</p>
 
@@ -182,9 +183,9 @@
 
   <h2>Try It in PsyStat Lab</h2>
 
-  <p>PsyStat Lab operationalizes both halves of this problem. The <strong>Multiverse Analysis</strong> module lets you specify the analytical degrees of freedom in your study &mdash; outlier rules, covariate sets, transformation choices &mdash; and runs every combination, returning the full specification curve so you can see how sensitive your conclusions are to the path you would otherwise have chosen silently. The <strong>Specification Summary</strong> tool in the Robustness Checks module then describes that curve: the share of specifications with the same sign, the spread of estimates, and which choices reverse the result. It is descriptive; the specifications share one dataset, so agreement is not independent confirmation.</p>
+  <p>PsyStat Lab puts both halves of this problem into practice. In the <strong>Multiverse Analysis</strong> module, you list the analysis choices open to you, such as outlier rules, covariate sets, and transformations. It runs every combination and returns the full specification curve. You can then see how much your conclusions depend on the path you would otherwise have chosen silently. The <strong>Specification Summary</strong> tool in the Robustness Checks module then describes that curve. It reports the share of specifications with the same sign, the spread of estimates, and which choices reverse the result. It is descriptive. The specifications share one dataset, so agreement is not independent confirmation.</p>
 
-  <p>Together they offer a workflow for taking forking paths seriously without abandoning analysis altogether. <a href="../landing.html#start">Get started free &rarr;</a></p>
+  <p>Together they give you a way to take forking paths seriously without giving up on analysis altogether. <a href="../landing.html#start">Get started free &rarr;</a></p>
 
   <h2>References</h2>
 
@@ -219,7 +220,7 @@
 
 <footer>
   <p>&copy; 2026 Moonlit Social Labs.</p>
-  <div class="s-c73d4a7"><a href="../landing.html">Home</a><a href="../features.html">Features</a><a href="./">Blog</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a class="s-1d8e1b3" href="https://ko-fi.com/moonlitsociallabs" target="_blank" rel="noopener">&#9749; Support Us</a></div>
+  <div class="s-c73d4a7"><a href="../landing.html">Home</a><a href="../features.html">Features</a><a href="./">Blog</a><a href="../privacy.html">Privacy</a> &middot; <a href="accessibility.html">Accessibility</a><a href="../terms.html">Terms</a><a class="s-1d8e1b3" href="https://ko-fi.com/moonlitsociallabs" target="_blank" rel="noopener">&#9749; Support Us</a></div>
 </footer>
 <script src="/js/stat-backgrounds.js"></script>
 </body>

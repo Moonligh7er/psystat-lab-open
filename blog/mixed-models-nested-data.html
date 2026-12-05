@@ -45,6 +45,7 @@
 </script>
 <link rel="stylesheet" href="/css/blog-bayesian-methods.css">
 <link rel="stylesheet" href="/css/inline.css">
+<link rel="stylesheet" href="/css/reflow.css">
 </head>
 <body>
 <canvas data-stat-bg="regression" data-dim="0.68"></canvas>
@@ -79,17 +80,17 @@
 
   <h3>The intraclass correlation coefficient</h3>
 
-  <p>The basic diagnostic is the intraclass correlation coefficient (ICC), defined as the proportion of total residual variance that lies between clusters:</p>
+  <p>The basic check is the intraclass correlation coefficient (ICC). It is the share of total residual variance that lies between clusters:</p>
 
   <p><code>ICC = &sigma;&sup2;<sub>between</sub> / (&sigma;&sup2;<sub>between</sub> + &sigma;&sup2;<sub>within</sub>)</code></p>
 
   <p>An ICC of 0 means clusters are interchangeable; OLS would be fine. An ICC of 0.10 &mdash; a typical value in education research &mdash; means 10% of the variance is between clusters. That sounds modest, but combined with even a small cluster size it produces a substantial <em>design effect</em>: <code>1 + (n&macr; &minus; 1) &times; ICC</code>, where n&macr; is the average cluster size. With 25 students per classroom and ICC = 0.10, the design effect is 3.4, meaning your effective sample size is roughly one-third of your nominal <em>n</em>. Standard errors should be inflated by &radic;3.4 &asymp; 1.85.</p>
 
-  <p>Raudenbush and Bryk (2002) make the point that even ICCs as small as 0.05 can produce serious distortions when cluster sizes exceed 50, which is routine in patient-level outcomes within hospitals or employee surveys within firms.</p>
+  <p>Raudenbush and Bryk (2002) point out that even ICCs as small as 0.05 can cause serious distortions when clusters have more than 50 members. Clusters that large are routine, for example patients within hospitals or employees surveyed within firms.</p>
 
   <h2>2. Random Effects: The Conceptual Move</h2>
 
-  <p>The mixed-model fix is to add a random effect for the clustering variable. Conceptually, you allow each cluster to have its own deviation from the overall pattern, but rather than estimating a separate parameter for every cluster (as you would with a fixed-effect dummy), you assume those cluster-specific deviations are draws from a normal distribution with mean zero and variance &tau;. That single variance parameter replaces what would otherwise be hundreds or thousands of intercepts.</p>
+  <p>The mixed-model fix is to add a random effect for the clustering variable. In concept, you let each cluster differ from the overall pattern in its own way. But you do not estimate a separate parameter for every cluster, as you would with a fixed-effect dummy. Instead, you assume those cluster-specific deviations are draws from a normal distribution with mean zero and variance &tau;. That single variance parameter replaces what would otherwise be hundreds or thousands of intercepts.</p>
 
   <h3>Random intercepts</h3>
 
@@ -119,7 +120,7 @@
 
   <p>fits a three-level model with random intercepts at both the school and classroom-within-school levels. Variance is now partitioned three ways &mdash; between schools, between classrooms within schools, and between students within classrooms &mdash; and the corresponding ICCs tell you where most of the action is. In US elementary education, classroom-level variance often dwarfs school-level variance, which has substantive implications: interventions targeting teachers may matter more than school-level reforms.</p>
 
-  <p>Cross-classified models handle the case where a unit belongs to multiple non-nested groupings simultaneously. A child may live in neighborhood A and attend school B, and the children in school B come from many neighborhoods:</p>
+  <p>Cross-classified models handle a unit that belongs to two or more groupings at once, where neither grouping sits inside the other. A child may live in neighborhood A and attend school B. Meanwhile, the children in school B come from many neighborhoods:</p>
 
   <p><code>lmer(outcome ~ x + (1 | school) + (1 | neighborhood), data = d)</code></p>
 
@@ -127,7 +128,7 @@
 
   <h2>4. Growth Curves and Longitudinal Data</h2>
 
-  <p>Repeated measures within persons are nested data, and mixed models are the modern replacement for repeated-measures ANOVA. The key advantages are tolerance of unbalanced designs (subjects can have different numbers of waves), explicit handling of time as a continuous variable, and graceful accommodation of time-varying covariates.</p>
+  <p>Repeated measures within persons are nested data. Mixed models are the modern replacement for repeated-measures ANOVA. They have three key advantages. They tolerate unbalanced designs, where subjects can have different numbers of waves. They treat time explicitly as a continuous variable. And they handle time-varying covariates (predictors that change from wave to wave) with ease.</p>
 
   <p>Singer and Willett (2003) lay out the canonical two-stage logic. At Level 1, each person's outcome trajectory over time is modeled as an individual growth curve:</p>
 
@@ -138,7 +139,7 @@
   <p><code>&pi;<sub>0i</sub> = &gamma;<sub>00</sub> + &gamma;<sub>01</sub> &middot; treatment<sub>i</sub> + u<sub>0i</sub></code></p>
   <p><code>&pi;<sub>1i</sub> = &gamma;<sub>10</sub> + &gamma;<sub>11</sub> &middot; treatment<sub>i</sub> + u<sub>1i</sub></code></p>
 
-  <p>The cross-level interaction <code>&gamma;<sub>11</sub></code> is what most longitudinal studies actually care about: does treatment change the rate of change? Coding time matters: centering at baseline makes the intercept the predicted score at <em>t</em> = 0; centering at the midpoint makes the intercept the average score across waves. Nonlinear growth (quadratic, piecewise, latent basis) is handled by adding terms or restructuring the time variable, but every additional growth parameter is one more random effect that the data must support.</p>
+  <p>The cross-level interaction <code>&gamma;<sub>11</sub></code> is what most longitudinal studies actually care about: does treatment change the rate of change? How you code time matters. Centering at baseline makes the intercept the predicted score at <em>t</em> = 0. Centering at the midpoint makes the intercept the average score across waves. Nonlinear growth (quadratic, piecewise, latent basis) is handled by adding terms or restructuring the time variable. But every extra growth parameter is one more random effect that the data must support.</p>
 
   <h2>5. Centering: A Decision That Changes Your Question</h2>
 
@@ -147,7 +148,7 @@
   <ul>
     <li><strong>Grand-mean centering</strong> subtracts the overall mean. The resulting coefficient is a blend of within-person and between-person effects, weighted by the relative variance at each level.</li>
     <li><strong>Group-mean (or cluster-mean) centering</strong> subtracts each person's own mean. The coefficient is now purely the within-person effect: when this person is more stressed than usual, what happens to their mood?</li>
-    <li><strong>Adding the cluster mean as a Level-2 predictor</strong> &mdash; the "contextual" or "Mundlak" approach &mdash; lets you estimate within and between effects separately in a single model.</li>
+    <li><strong>Adding the cluster mean as a Level-2 predictor</strong> lets you estimate within and between effects separately in one model. This is called the "contextual" or "Mundlak" approach.</li>
   </ul>
 
   <p>These are not interchangeable. A within-person effect of stress on mood (&minus;0.4 per stress unit) and a between-person effect (&minus;0.1 per stress unit) tell different scientific stories: one is about state-level reactivity, the other about trait-level adaptation. Reporting only the grand-mean-centered coefficient hides the distinction. Enders and Tofighi (2007) treat this in detail; the short version is that group-mean centering with the cluster mean re-entered at Level 2 is the safest default when within and between effects might differ.</p>
@@ -157,7 +158,7 @@
 
   <ul>
     <li>Use <strong>REML</strong> when your interest is in the variance components or you are reporting final estimates.</li>
-    <li>Use <strong>ML</strong> when comparing models with different fixed-effects structures via likelihood ratio tests &mdash; REML log-likelihoods are not comparable across different fixed-effect specifications.</li>
+    <li>Use <strong>ML</strong> when you compare models with different fixed effects using likelihood ratio tests. REML log-likelihoods cannot be compared across models whose fixed effects differ.</li>
   </ul>
 
   <p>Convergence problems are common and informative. A "singular fit" warning from <code>lme4</code> usually means a variance component has been estimated as zero (or a correlation as &plusmn;1). The model is telling you the data do not support the random-effects structure you requested. The fix is rarely to ignore the warning; it is to simplify the random structure, recheck the data for design quirks, or, when the data simply cannot support the model, retreat to a cluster-robust standard error.</p>
@@ -198,7 +199,7 @@
 
   <ul>
     <li><strong>Mixed models</strong> partition variance and produce <em>conditional</em> (cluster-specific) effects. They give you everything &mdash; ICCs, random slopes, BLUPs for individual clusters &mdash; at the cost of distributional assumptions on the random effects.</li>
-    <li><strong>Generalized estimating equations (GEE)</strong> estimate <em>marginal</em> (population-averaged) effects with a working correlation structure and robust standard errors. They are the right choice when the question is "what is the average effect across the population," especially for binary outcomes where the conditional/marginal distinction matters.</li>
+    <li><strong>Generalized estimating equations (GEE)</strong> estimate <em>marginal</em> (population-averaged) effects. They use a working correlation structure (an assumed pattern of correlation within clusters) plus robust standard errors. They are the right choice when the question is "what is the average effect across the population?" This is especially true for binary outcomes, where the conditional/marginal distinction matters.</li>
     <li><strong>OLS with cluster-robust standard errors</strong> is a minimalist option: you keep the OLS point estimates and only correct the inference. It is appropriate when you have many clusters, do not care about variance partitioning, and want a model robust to misspecification of the random-effects distribution.</li>
   </ul>
 
@@ -212,7 +213,7 @@
     <li>If your ICC is essentially zero and your cluster sizes are small, OLS will give nearly identical inference with less complexity.</li>
     <li>If you have only a handful of clusters (say, 4&ndash;8) and the clusters themselves are of substantive interest, fixed-effect dummies are simpler and more interpretable.</li>
     <li>If your sole interest is in fixed-effect inference and you have many clusters, OLS with cluster-robust SEs may be more robust and equally valid.</li>
-    <li>If your design is purely cross-sectional with no obvious clustering and you have invented a "random effect" to handle a single nuisance variable, you are probably overcomplicating things.</li>
+    <li>Suppose your design is purely cross-sectional, with no obvious clustering. If you have invented a "random effect" to handle a single nuisance variable, you are probably overcomplicating things.</li>
   </ul>
 
   <p>The honest framing is this: mixed models are essential when (a) clustering is non-trivial, (b) you have enough clusters to estimate variance components, and (c) you care about either correct inference or the variance structure itself. Outside that envelope, simpler tools may serve you better.</p>
@@ -224,7 +225,7 @@
 
   <h2>Try It in PsyStat Lab</h2>
 
-  <p>The <strong>HLM module</strong> in PsyStat Lab fits two- and three-level random-intercept and random-slope models, reports ICCs and design effects, runs Kenward&ndash;Roger small-sample corrections, and flags singular fits with diagnostic guidance. Growth-curve templates and cross-classified specifications are built in, and GLMM extensions handle binary and count outcomes through Laplace and adaptive quadrature.</p>
+  <p>The <strong>HLM module</strong> in PsyStat Lab fits two- and three-level models with random intercepts and random slopes. It reports ICCs and design effects. It runs Kenward&ndash;Roger small-sample corrections. It flags singular fits and gives diagnostic guidance. Growth-curve templates and cross-classified specifications are built in. GLMM extensions handle binary and count outcomes through Laplace and adaptive quadrature.</p>
 
   <p><a href="../landing.html#start">Get started free &rarr;</a></p>
 
@@ -261,7 +262,7 @@
 
 <footer>
   <p>&copy; 2026 Moonlit Social Labs.</p>
-  <div class="s-c73d4a7"><a href="../landing.html">Home</a><a href="../features.html">Features</a><a href="./">Blog</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a class="s-1d8e1b3" href="https://ko-fi.com/moonlitsociallabs" target="_blank" rel="noopener">&#9749; Support Us</a></div>
+  <div class="s-c73d4a7"><a href="../landing.html">Home</a><a href="../features.html">Features</a><a href="./">Blog</a><a href="../privacy.html">Privacy</a> &middot; <a href="accessibility.html">Accessibility</a><a href="../terms.html">Terms</a><a class="s-1d8e1b3" href="https://ko-fi.com/moonlitsociallabs" target="_blank" rel="noopener">&#9749; Support Us</a></div>
 </footer>
 <script src="/js/stat-backgrounds.js"></script>
 </body>

@@ -223,6 +223,7 @@
 
 <link rel="stylesheet" href="/css/encyclopedia.css">
 <link rel="stylesheet" href="/css/inline.css">
+<link rel="stylesheet" href="/css/reflow.css">
 </head>
 <body>
 <canvas data-stat-bg="ridgeline" data-dim="0.6"></canvas>
@@ -741,7 +742,7 @@
 
     <article class="entry" data-title="Bayesian regression" data-content="Bayesian regression posterior on coefficients shrinkage regularization brms rstanarm horseshoe" id="bayesian-regression">
       <h3>Bayesian Regression <a href="#bayesian-regression" class="permalink" aria-label="Permalink to Bayesian Regression" title="Copy link to this entry">#</a></h3>
-      <div class="definition">A regression framework that returns full posterior distributions for every coefficient, naturally incorporating uncertainty and prior information.</div>
+      <div class="definition">Regression that gives a full range of likely values for each coefficient, not just one number. It shows the uncertainty and can use what you already knew (the prior).</div>
       <div class="body">
         <p>Bayesian regression uses the same likelihood as classical regression but updates a prior on each coefficient to produce a posterior. Benefits include: principled uncertainty quantification, natural shrinkage (regularization) toward prior means, the ability to incorporate previous research as informative priors, and graceful handling of hierarchical structures and missing data.</p>
         <p>Sparse-prior variants like the <strong>horseshoe prior</strong> (Carvalho, Polson, & Scott, 2010) provide a Bayesian analog to the Lasso, shrinking irrelevant predictors strongly toward zero while leaving important ones nearly unbiased. Hierarchical priors enable partial pooling across groups, an alternative to mixed-effects models in many use cases.</p>
@@ -1111,6 +1112,7 @@
     <a href="about.html">About</a>
     <a href="blog/">Blog</a>
     <a href="privacy.html">Privacy</a>
+    <a href="accessibility.html">Accessibility</a>
     <a href="terms.html">Terms</a>
   </div>
   <a href="https://ko-fi.com/moonlitsociallabs" target="_blank" rel="noopener" class="ko-fi">Support on Ko-fi</a>

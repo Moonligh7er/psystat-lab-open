@@ -12,7 +12,7 @@
     min-height: 100vh; display: flex; align-items: center; justify-content: center;
     padding: 24px;
   }
-  .wrap { max-width: 620px; text-align: center; }
+  .wrap { width: 100%; max-width: 620px; text-align: center; }
   .icon {
     width: 80px; height: 80px; border-radius: 20px;
     background: linear-gradient(135deg, #6366F1, #06B6D4);
@@ -42,7 +42,7 @@
   }
   .btn-secondary:hover { border-color: var(--primary); }
   .links {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
     gap: 12px; max-width: 540px; margin: 0 auto;
   }
   .link-card {

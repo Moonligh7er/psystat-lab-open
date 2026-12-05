@@ -45,7 +45,7 @@
     background-clip: text;
   }
   .badge {
-    display: inline-block; font-size: .7rem; font-weight: 700;
+    display: inline-block; font-size: .75rem; font-weight: 700;
     letter-spacing: .08em; text-transform: uppercase;
     padding: 4px 12px; border-radius: 100px;
     background: var(--primary-glow); color: #818CF8;
@@ -176,7 +176,7 @@
   /* ── Problem / Pain ────────────────────────────────────────────── */
   .pain { background: linear-gradient(180deg, transparent, rgba(19,25,38,.74) 18%, rgba(19,25,38,.74) 82%, transparent); }
   .pain-grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
     gap: 24px;
   }
   .pain-card {
@@ -209,7 +209,7 @@
   .module-categories { display: flex; flex-direction: column; gap: 48px; }
   .cat-row {}
   .cat-label {
-    font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+    font-size: .75rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
     color: var(--text3); margin-bottom: 16px; padding-left: 4px;
   }
   .cat-grid {
@@ -235,7 +235,7 @@
     font-size: 1rem; flex-shrink: 0;
   }
   .mod-card .mod-name { font-size: .88rem; font-weight: 600; }
-  .mod-card .mod-sub { font-size: .72rem; color: var(--text3); margin-top: 2px; }
+  .mod-card .mod-sub { font-size: .75rem; color: var(--text3); margin-top: 2px; }
 
   /* ── Feature Highlights (alternating) ──────────────────────────── */
   .highlight {
@@ -244,7 +244,7 @@
   }
   .highlight:nth-child(even) .hl-visual { order: -1; }
   .hl-text .overline {
-    font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+    font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
     margin-bottom: 12px;
   }
   .hl-text h3 { font-size: 1.8rem; font-weight: 800; margin-bottom: 16px; letter-spacing: -.01em; }
@@ -274,7 +274,7 @@
     display: flex; flex-direction: column; justify-content: center;
   }
   .hl-visual .mock-label {
-    font-size: .65rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+    font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
     color: var(--text3); margin-bottom: 16px;
   }
 
@@ -313,7 +313,7 @@
     align-self: flex-start; background: var(--elevated); color: var(--text);
     border-bottom-left-radius: 4px; border: 1px solid var(--border);
   }
-  .mock-msg .ai-label { font-size: .65rem; font-weight: 700; color: var(--violet); margin-bottom: 4px; }
+  .mock-msg .ai-label { font-size: .75rem; font-weight: 700; color: var(--violet); margin-bottom: 4px; }
 
   .mock-pipeline {
     display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
@@ -325,7 +325,7 @@
   .mock-step .step-num {
     width: 18px; height: 18px; border-radius: 50%;
     display: flex; align-items: center; justify-content: center;
-    font-size: .6rem; font-weight: 800;
+    font-size: .75rem; font-weight: 800;
   }
   .mock-arrow { color: var(--text3); font-size: .9rem; }
 
@@ -334,7 +334,7 @@
     background: linear-gradient(180deg, transparent, rgba(19,25,38,.74) 18%, rgba(19,25,38,.74) 82%, transparent);
   }
   .proof-grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
     gap: 24px;
   }
   .proof-card {
@@ -487,7 +487,7 @@
   }
   .mobile-nav a {
     flex: 1; text-align: center;
-    color: var(--text2); font-size: .72rem; font-weight: 600;
+    color: var(--text2); font-size: .75rem; font-weight: 600;
     padding: 6px 4px; border-radius: 8px;
     text-decoration: none; transition: color .15s, background .15s;
   }
@@ -551,7 +551,7 @@
   }
   .pricing-banner { display:flex; gap:10px; align-items:center; justify-content:center; text-align:center; margin:0 auto 28px; max-width:720px; padding:14px 18px; border-radius:12px; border:1px solid rgba(91,33,182,.45); background:rgba(76,29,149,.12); font-weight:600; }
   .pain-card.is-coming-soon { opacity:.55; filter:grayscale(.35); position:relative; }
-  .soon-pill { display:inline-block; background:var(--text3); color:#fff; font-size:.65rem; font-weight:700; letter-spacing:.06em; padding:2px 8px; border-radius:99px; margin-left:6px; vertical-align:middle; text-transform:uppercase; }
+  .soon-pill { display:inline-block; background:var(--text3); color:#fff; font-size:.75rem; font-weight:700; letter-spacing:.06em; padding:2px 8px; border-radius:99px; margin-left:6px; vertical-align:middle; text-transform:uppercase; }
   .soon-btn { display:block; width:100%; margin-top:20px; padding:10px 14px; border-radius:10px; border:1px solid var(--border); background:transparent; color:var(--text3); font-weight:600; cursor:not-allowed; }
   .beta-form-wrap { max-width:640px; margin:40px auto 0; padding:28px; border-radius:16px; border:1px solid rgba(91,33,182,.45); background:linear-gradient(135deg, rgba(76,29,149,.10), rgba(99,102,241,.05)); }
   .beta-form-wrap h3 { margin:0 0 6px; font-size:1.35rem; }

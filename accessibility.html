@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<title>Accessibility — PsyStat Lab</title>
+<meta name="description" content="How PsyStat Lab works for people with disabilities, the known issues, and how to tell us about a barrier.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://psystat-lab.dev/accessibility.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Accessibility — PsyStat Lab">
+<meta property="og:url" content="https://psystat-lab.dev/accessibility.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="/css/privacy.css">
+<link rel="stylesheet" href="/css/inline.css">
+<link rel="stylesheet" href="/css/reflow.css">
+</head>
+<body>
+<canvas data-stat-bg="ridgeline" data-dim="0.72"></canvas>
+
+<nav>
+  <div class="inner">
+    <a href="landing.html" class="logo">
+      <div class="logo-icon">P</div>
+      PsyStat Lab<span class="s-ab60951">BETA</span>
+    </a>
+    <div class="links">
+      <a href="landing.html">Home</a>
+      <a href="contact.html?topic=accessibility">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main class="page" id="main">
+  <h1 class="page-title">Accessibility</h1>
+  <p class="page-subtitle">Written December 5, 2026 &middot; Last reviewed December 5, 2026</p>
+
+  <div class="section">
+    <p>We want everyone to be able to use PsyStat Lab, including people who use a screen reader, a keyboard, voice control, magnification or captions. This page says where we are today, what we know is not good enough yet, and how to tell us about a barrier.</p>
+  </div>
+
+  <div class="section" id="status">
+    <h2>Conformance status</h2>
+    <p>PsyStat Lab <strong>partially conforms</strong> to the <a href="https://www.w3.org/TR/WCAG22/" target="_blank" rel="noopener">Web Content Accessibility Guidelines (WCAG) 2.2</a> at level AA. Partially conforms means that some parts of the content do not fully conform to the accessibility standard. The known issues are listed below.</p>
+  </div>
+
+  <div class="section" id="what-we-do">
+    <h2>What we do</h2>
+    <ul>
+      <li>Every button, link and form field has a name that screen readers announce, including icon-only buttons.</li>
+      <li>Keyboard focus is shown with a visible ring.</li>
+      <li>Our public pages and the app screens we have checked fit a 320-pixel-wide window, the same as 400% browser zoom, without scrolling sideways. Wide tables scroll inside their own box.</li>
+      <li>Most charts come with a short text description of the key values for screen readers.</li>
+      <li>No text is smaller than 12 pixels.</li>
+      <li>The app works in portrait and landscape.</li>
+      <li>Animations follow your device&rsquo;s &ldquo;reduce motion&rdquo; setting.</li>
+      <li>Results come with an &ldquo;In plain words&rdquo; explanation alongside the technical report.</li>
+      <li>Where it is offered, results can be read aloud (text-to-speech).</li>
+    </ul>
+  </div>
+
+  <div class="section" id="known-issues">
+    <h2>Known issues</h2>
+    <table class="data-table">
+      <caption>Known issues as of December 5, 2026</caption>
+      <thead>
+        <tr><th scope="col">Where</th><th scope="col">What&rsquo;s wrong</th><th scope="col">Workaround</th><th scope="col">Fix expected</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Whole app</td><td>We have checked what screen readers are told (names, roles and states) in the browser, but have not yet tested with NVDA, JAWS, TalkBack or VoiceOver themselves, so some screens may still read out poorly.</td><td>Tell us which screen; we will help directly.</td><td>Before the end of beta</td></tr>
+        <tr><td>Analysis results</td><td>We checked the main screens and the input screens of all 30 analysis modules at 200% and 400% zoom, but only some of the results views that appear after an analysis runs.</td><td>Your browser&rsquo;s zoom works on most screens. If a screen breaks, tell us which one.</td><td>Before the end of beta</td></tr>
+        <tr><td>Charts</td><td>Charts are visual. Most give screen readers a short description with the key values, but a few plots drawn inside single modules do not yet, and you cannot move through a chart point by point.</td><td>The key numbers are also in the results text and tables next to each chart.</td><td>Under review</td></tr>
+        <tr><td>Results and some blog posts</td><td>Statistical results use technical notation, and some explanations still use advanced statistical words. We simplified the blog and educator pages in December 2026.</td><td>Each analysis also has an &ldquo;In plain words&rdquo; box.</td><td>Ongoing</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section" id="compatibility">
+    <h2>Compatibility</h2>
+    <p>PsyStat Lab runs in current versions of Chrome, Edge, Firefox and Safari, on computers, tablets and phones. Native Android and iOS apps are not available yet.</p>
+  </div>
+
+  <div class="section" id="method">
+    <h2>How we checked</h2>
+    <p>We assess PsyStat Lab ourselves (self-evaluation). The latest check, on December 5, 2026, used an automated scan of the code; a review of the names, roles and states the browser gives screen readers on the main screens; and checks of the main screens, all 30 analysis modules and every public page at 320 and 640 pixels wide (400% and 200% zoom). It has not been audited by an outside firm.</p>
+  </div>
+
+  <div class="section" id="feedback">
+    <h2>Tell us about a barrier</h2>
+    <p>If something stops you from using PsyStat Lab, please <a href="/contact.html?topic=accessibility">tell us through our contact form</a> (topic: Accessibility). Include the page or screen and, if you&rsquo;re happy to, the device and any assistive technology you use. We aim to reply within 5 business days. If you need content in another format, ask there too.</p>
+  </div>
+</main>
+
+<footer>
+  <p>&copy; 2026 Moonlit Social Labs. All rights reserved. &middot; <a href="privacy.html">Privacy</a> &middot; <a href="terms.html">Terms</a> &middot; <a href="contact.html">Contact</a> &middot; <a href="landing.html">Home</a></p>
+</footer>
+
+<script src="/js/stat-backgrounds.js"></script>
+</body>
+</html>

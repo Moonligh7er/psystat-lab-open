@@ -45,6 +45,7 @@
 </script>
 <link rel="stylesheet" href="/css/blog-bayesian-methods.css">
 <link rel="stylesheet" href="/css/inline.css">
+<link rel="stylesheet" href="/css/reflow.css">
 </head>
 <body>
 <canvas data-stat-bg="regression" data-dim="0.68"></canvas>
@@ -67,27 +68,27 @@
   <h1>Power Analysis: How Much Data Do You Actually Need?</h1>
   <div class="meta">By Moonlit Social Labs &middot; April 16, 2026 &middot; 12 min read</div>
 
-  <p>Every empirical study begins with a deceptively simple question: <em>how many participants do I need?</em> Answer too low, and you risk running a study that cannot detect the very effect it was designed to test &mdash; wasting the time of your participants, your collaborators, and your funders. Answer too high, and you waste resources, delay publication, and in clinical contexts, expose more people than necessary to experimental procedures.</p>
+  <p>Every empirical study begins with a question that sounds simple: <em>how many participants do I need?</em> Answer too low, and your study may be unable to detect the very effect it was designed to test. That wastes the time of your participants, your collaborators, and your funders. Answer too high, and you waste resources and delay publication. In clinical settings, you also expose more people than necessary to experimental procedures.</p>
 
   <p>The formal tool for answering this question is <strong>statistical power analysis</strong>. Despite being a half-century-old technique, it remains one of the most misunderstood and frequently neglected steps in research design. This guide walks through what power is, where the conventions came from, how to compute sample sizes for the most common test families, and the deeper conceptual issues that even seasoned researchers often get wrong.</p>
 
   <h2>What Is Statistical Power?</h2>
 
-  <p>Statistical power is the probability that a study will correctly reject the null hypothesis when an effect of a specified size truly exists. Formally, power equals <code>1 &minus; &beta;</code>, where &beta; is the probability of a Type II error (a false negative). It is a conditional probability: <em>given</em> that the alternative hypothesis is true and the effect size equals some specified value, power tells you how often, in the long run, your study would detect that effect at your chosen alpha level.</p>
+  <p>Statistical power is the chance that a study will detect an effect of a given size, if that effect truly exists. Put another way, it is the chance of correctly rejecting the null hypothesis. Formally, power equals <code>1 &minus; &beta;</code>, where &beta; is the probability of a Type II error (a false negative). It is a conditional probability. Assume the alternative hypothesis is true and the effect equals a specified size. <em>Given</em> that, power tells you how often your study would detect the effect at your chosen alpha level, in the long run.</p>
 
   <p>Power depends on four interlocking quantities, often called the "power quartet":</p>
   <ol>
     <li><strong>Sample size (N).</strong> Larger samples produce tighter sampling distributions and more power.</li>
     <li><strong>Effect size.</strong> The true magnitude of the phenomenon you are trying to detect, in standardized units.</li>
     <li><strong>Alpha (&alpha;).</strong> The Type I error rate, conventionally set to .05.</li>
-    <li><strong>Power (1 &minus; &beta;).</strong> The desired detection probability, conventionally set to .80.</li>
+    <li><strong>Power (1 &minus; &beta;).</strong> The desired chance of detecting the effect, set to .80 by convention.</li>
   </ol>
 
   <p>Fix any three, and the fourth is mathematically determined. Power analysis is simply the algebra (and, increasingly, the simulation) that solves for whichever quantity you do not yet know.</p>
 
   <h2>Where Did 0.80 Come From?</h2>
 
-  <p>The convention that power should be at least 0.80 traces directly to Jacob Cohen. In his foundational textbook <em>Statistical Power Analysis for the Behavioral Sciences</em> (1988), Cohen proposed 0.80 as a reasonable balance between two competing concerns: studies should have a high probability of detecting real effects, but the effort required to push power closer to 1.00 grows quickly and produces diminishing returns.</p>
+  <p>The convention that power should be at least 0.80 traces directly to Jacob Cohen. In his foundational textbook <em>Statistical Power Analysis for the Behavioral Sciences</em> (1988), Cohen proposed 0.80 as a reasonable balance between two competing concerns. Studies should have a high chance of detecting true effects. But the effort needed to push power closer to 1.00 grows quickly, and each step gains less than the last.</p>
 
   <p>Cohen's reasoning was explicitly pragmatic, not principled. He suggested that researchers typically treat Type I errors as roughly four times more serious than Type II errors, hence the &beta;:&alpha; ratio of 4:1 (.20 to .05). He acknowledged this was a heuristic, writing that 0.80 "is offered as a convention" and warning that it should be revised upward in high-stakes contexts.</p>
 
@@ -101,7 +102,7 @@
 
   <h3>1. Inflated effect size estimates</h3>
 
-  <p>When a study has, say, 20% power, only the largest random fluctuations of the sample estimate will cross the significance threshold. This means that any "significant" finding from a low-powered study is almost certainly an overestimate of the true effect &mdash; sometimes by a factor of two or more. Gelman and Carlin (2014) formalized this as the <em>Type M (magnitude) error</em>, and showed that in low-power regimes, the expected exaggeration ratio can exceed 2.0 even for studies that produce statistically significant results.</p>
+  <p>When a study has, say, 20% power, only the largest random swings in the sample estimate will cross the significance threshold. So any "significant" finding from a low-powered study is almost certainly an overestimate of the true effect, sometimes by a factor of two or more. Gelman and Carlin (2014) formalized this as the <em>Type M (magnitude) error</em>. They showed that when power is low, the expected exaggeration ratio can exceed 2.0. This holds even for studies that produce statistically significant results.</p>
 
   <h3>2. Sign errors</h3>
 
@@ -109,7 +110,7 @@
 
   <h3>3. Failed replication and degraded literature</h3>
 
-  <p>Button and colleagues (2013), in their landmark review <em>"Power failure: why small sample size undermines the reliability of neuroscience,"</em> estimated the median statistical power across 49 meta-analyses in neuroscience at roughly <strong>21%</strong>. The implications cascade: published effects are inflated, the literature is dominated by unreplicable findings, and meta-analytic estimates inherit the bias of the underlying studies. Maxwell (2004) had documented essentially the same problem in psychology a decade earlier, finding that the typical study examining multiple predictors of a behavioral outcome had power well below 0.50 for many of the comparisons of interest.</p>
+  <p>Button and colleagues (2013) published a landmark review, <em>"Power failure: why small sample size undermines the reliability of neuroscience."</em> Across 49 meta-analyses in neuroscience, they put median statistical power at roughly <strong>21%</strong>. The effects ripple outward. Published effects are inflated, and the literature is dominated by findings that do not replicate. Meta-analytic estimates, which pool results across studies, inherit the bias of the underlying studies. Maxwell (2004) had documented essentially the same problem in psychology a decade earlier. He found that the typical study of multiple predictors of a behavioral outcome had power well below 0.50 for many of the comparisons of interest.</p>
 
   <div class="callout">
     <div class="callout-title">The bottom line</div>
@@ -136,7 +137,7 @@
 
   <h3>Paired-samples t-test</h3>
 
-  <p>Within-subjects designs are dramatically more efficient when responses are correlated across conditions. The effective effect size becomes <code>d / &radic;(2(1 &minus; &rho;))</code>, where &rho; is the within-subject correlation. For d = 0.4 and a typical &rho; = 0.5, you would need roughly <strong>52 participants</strong> rather than the 200 required for an independent-samples design &mdash; a fourfold reduction. This is why repeated-measures designs are the workhorses of cognitive psychology and psychophysics.</p>
+  <p>Within-subjects designs are far more efficient when a person's responses are correlated across conditions. The effective effect size then becomes <code>d / &radic;(2(1 &minus; &rho;))</code>, where &rho; is the within-subject correlation. For d = 0.4 and a typical &rho; = 0.5, you would need roughly <strong>52 participants</strong> rather than the 200 required for an independent-samples design &mdash; a fourfold reduction. This is why repeated-measures designs are the workhorses of cognitive psychology and psychophysics.</p>
 
   <h3>One-way ANOVA</h3>
 
@@ -156,7 +157,7 @@
     <li><strong>r = .10:</strong> N &asymp; 782</li>
   </ul>
 
-  <p>For comparing two independent correlations, sample sizes roughly double per group. For mediation analyses estimated via bootstrapped indirect effects, simulation studies (Fritz &amp; MacKinnon, 2007) suggest that detecting a medium-medium pathway often requires N &gt; 150, and small-small pathways can require N &gt; 500.</p>
+  <p>To compare two independent correlations, you need roughly double the sample size per group. Mediation analyses often test the indirect effect by bootstrapping, which means resampling the data many times. For these, simulation studies (Fritz &amp; MacKinnon, 2007) suggest that detecting a medium-medium pathway often requires N &gt; 150. Small-small pathways can require N &gt; 500.</p>
   <h2>Worked Example: A Two-Group Intervention Trial</h2>
 
   <p>Suppose you are designing a randomized trial of a brief cognitive-behavioral intervention for social anxiety. Pilot data and meta-analyses of similar interventions suggest a true effect somewhere between d = 0.30 and d = 0.50. You decide to power for the lower end of this range to ensure adequate sensitivity if the effect turns out to be modest.</p>
@@ -171,15 +172,15 @@
 
   <h3>1. Smallest effect size of interest (SESOI)</h3>
 
-  <p>Lakens (2017) and colleagues argue that researchers should specify the smallest effect that would be theoretically meaningful or practically consequential, and power their study to detect that. SESOI is defensible because it grounds power in <em>what matters</em> rather than <em>what we hope to find</em>. It also forms the basis of equivalence testing, where rejecting an effect <em>larger</em> than the SESOI is itself an informative result.</p>
+  <p>Lakens (2017) and colleagues argue that researchers should name the smallest effect that would matter for theory or have practical consequences. Then they should power their study to detect that effect. SESOI is defensible because it grounds power in <em>what matters</em> rather than <em>what we hope to find</em>. It is also the basis of equivalence testing, which tests whether an effect is too small to matter. There, rejecting an effect <em>larger</em> than the SESOI is itself an informative result.</p>
 
   <h3>2. Meta-analytic estimates</h3>
 
-  <p>If a literature exists on your phenomenon, the meta-analytic mean (corrected for publication bias when possible) is a good anchor. Be cautious: published effect sizes are systematically inflated, so apply a discount of 25-50% if the literature is dominated by underpowered studies.</p>
+  <p>If there is a published literature on your topic, the meta-analytic mean is a good anchor. That is the average effect across studies, corrected for publication bias when possible. Be cautious. Published effect sizes are systematically inflated. If the literature is dominated by underpowered studies, apply a discount of 25-50%.</p>
 
   <h3>3. Pilot studies</h3>
 
-  <p>Pilot data are useful for checking feasibility, refining procedures, and estimating nuisance parameters (variances, attrition rates). They are <em>not</em> reliable sources for effect-size estimates, because pilot samples are small and the resulting estimates have wide confidence intervals. Powering a confirmatory study off a pilot's point estimate is one of the most common and consequential mistakes in applied research.</p>
+  <p>Pilot data are useful for checking feasibility and refining procedures. They also help estimate nuisance parameters, the background quantities such as variances and attrition rates. They are <em>not</em> reliable sources for effect-size estimates. Pilot samples are small, so their estimates have wide confidence intervals. Powering a confirmatory study off a pilot's point estimate is one of the most common and costly mistakes in applied research.</p>
 
   <h3>4. Theoretical derivation</h3>
 
@@ -199,13 +200,13 @@
 
   <h3>Sequential analysis and group sequential designs</h3>
 
-  <p>Lakens (2014) and others have popularized <em>sequential analysis</em>, in which data are analyzed at predetermined interim points with adjusted alpha thresholds (e.g., Pocock or O'Brien-Fleming boundaries). Sequential designs preserve the overall Type I error rate while allowing studies to stop early for efficacy or futility, often with substantial savings in expected sample size. They require pre-registration of the stopping rules to remain valid.</p>
+  <p>Lakens (2014) and others have popularized <em>sequential analysis</em>. Here the data are analyzed at interim points chosen in advance. Each look uses an adjusted alpha threshold (e.g., Pocock or O'Brien-Fleming boundaries). Sequential designs hold the overall Type I error rate at its planned level. They also let studies stop early for efficacy (the effect is already clear) or futility (it is unlikely to emerge). This often brings substantial savings in expected sample size. To stay valid, the stopping rules must be pre-registered.</p>
 
   <h2>The Trap of Retrospective ("Observed") Power</h2>
 
   <p>After running a non-significant study, researchers sometimes report "observed power" &mdash; the power computed using the effect size estimated from their own data. This is not informative and can be actively misleading.</p>
 
-  <p>Hoenig and Heisey (2001) showed that observed power is a deterministic monotonic function of the p-value: a non-significant result <em>always</em> corresponds to low observed power, regardless of the true effect. It tells you nothing beyond what the p-value already told you. To assess whether your null result was meaningful, you need either an <em>a priori</em> sensitivity analysis (what effect size could you have detected?) or an equivalence test (can you bound the effect to within a region of practical equivalence?).</p>
+  <p>Hoenig and Heisey (2001) showed that observed power is a deterministic, monotonic function of the p-value. In other words, it is fixed by p alone. A non-significant result <em>always</em> comes with low observed power, whatever the true effect. It tells you nothing beyond what the p-value already told you. To judge whether your null result is informative, you need one of two tools. One is an <em>a priori</em> sensitivity analysis: what effect size could you have detected? The other is an equivalence test: can you show the effect lies within a region of practical equivalence?</p>
 
   <blockquote><p>Observed power calculations are a pseudo-solution to a real problem. They feel like they answer the question, but they do not.</p></blockquote>
 
@@ -222,13 +223,13 @@
 
   <h2>Power for the Methods You Actually Use</h2>
 
-  <p>Closed-form formulas exist for the classical tests above. For more contemporary methods &mdash; multilevel models, structural equation models, generalized estimating equations, Bayesian estimation with informative priors &mdash; the appropriate tool is <strong>Monte Carlo simulation</strong>. You specify a data-generating process, simulate thousands of datasets under that process, run your planned analysis on each, and count the proportion that produce the desired result. Simulation handles arbitrary complexity, multiple effects, dropout, and non-normal distributions in ways closed-form solutions cannot.</p>
+  <p>Closed-form formulas exist for the classical tests above. Newer methods need a different tool. These include multilevel models, structural equation models, generalized estimating equations, and Bayesian estimation with informative priors. For them, the right tool is <strong>Monte Carlo simulation</strong>. You specify a data-generating process, which is a model of how your data arise. You simulate thousands of datasets from it. Then you run your planned analysis on each one and count the share that produce the desired result. Simulation handles arbitrary complexity, multiple effects, dropout, and non-normal distributions in ways closed-form solutions cannot.</p>
 
   <p>Simulation is also the only honest route to power for novel analytic strategies. If you are running a multiverse analysis or applying a method without a published power table, you need to simulate.</p>
 
   <h2>Try It in PsyStat Lab</h2>
 
-  <p>Power analysis is built into PsyStat Lab's <strong>Study Planner</strong> module. Specify your test family, expected effect size, alpha, and power; the planner returns the required N, plots the power curve across a range of plausible effects, and produces a sensitivity analysis tied to your achievable sample. For more complex designs &mdash; multilevel models, mediation, sequential stopping rules &mdash; the planner runs Monte Carlo simulations with your specified data-generating process.</p>
+  <p>Power analysis is built into PsyStat Lab's <strong>Study Planner</strong> module. Specify your test family, expected effect size, alpha, and power. The planner returns the required N and plots the power curve across a range of plausible effects. It also produces a sensitivity analysis tied to your achievable sample. For more complex designs, such as multilevel models, mediation, and sequential stopping rules, the planner runs Monte Carlo simulations with your specified data-generating process.</p>
 
   <p><a href="../landing.html#start">Plan your next study &rarr;</a></p>
 
@@ -253,7 +254,7 @@
 
 <footer>
   <p>&copy; 2026 Moonlit Social Labs.</p>
-  <div class="s-c73d4a7"><a href="../landing.html">Home</a><a href="../features.html">Features</a><a href="./">Blog</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a class="s-1d8e1b3" href="https://ko-fi.com/moonlitsociallabs" target="_blank" rel="noopener">&#9749; Support Us</a></div>
+  <div class="s-c73d4a7"><a href="../landing.html">Home</a><a href="../features.html">Features</a><a href="./">Blog</a><a href="../privacy.html">Privacy</a> &middot; <a href="accessibility.html">Accessibility</a><a href="../terms.html">Terms</a><a class="s-1d8e1b3" href="https://ko-fi.com/moonlitsociallabs" target="_blank" rel="noopener">&#9749; Support Us</a></div>
 </footer>
 <script src="/js/stat-backgrounds.js"></script>
 </body>

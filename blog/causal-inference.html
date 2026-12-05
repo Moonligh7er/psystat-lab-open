@@ -45,6 +45,7 @@
 </script>
 <link rel="stylesheet" href="/css/blog-bayesian-methods.css">
 <link rel="stylesheet" href="/css/inline.css">
+<link rel="stylesheet" href="/css/reflow.css">
 </head>
 <body>
 <canvas data-stat-bg="regression" data-dim="0.68"></canvas>
@@ -81,7 +82,7 @@
 
   <p>The fundamental problem of causal inference, in Holland's (1986) phrasing, is that we never observe both potential outcomes for the same person. Whichever treatment <em>i</em> actually received, the other outcome is counterfactual &mdash; permanently missing data. Causal inference is, at heart, a missing data problem.</p>
 
-  <p>Randomization solves the problem by assignment design: when treatment is assigned independently of potential outcomes, the observed mean among the treated is an unbiased estimate of <code>E[Y(1)]</code>, and similarly for the control group. Without randomization, we have to <em>assume</em> something analogous &mdash; usually <strong>conditional exchangeability</strong>, also called <strong>ignorability</strong> or <strong>no unmeasured confounding</strong>: given a sufficient set of covariates <em>L</em>, treatment assignment is independent of the potential outcomes. This is the assumption that the rest of this article is, in one way or another, about.</p>
+  <p>Randomization solves the problem through how treatment is assigned. Treatment is then independent of the potential outcomes. So the observed mean among the treated is an unbiased estimate of <code>E[Y(1)]</code>. The same holds for the control group. Without randomization, we have to <em>assume</em> something similar. Usually that is <strong>conditional exchangeability</strong>, also called <strong>ignorability</strong> or <strong>no unmeasured confounding</strong>. It says that, given a sufficient set of covariates <em>L</em>, treatment assignment is independent of the potential outcomes. In one way or another, the rest of this article is about this assumption.</p>
 
   <h2>Directed Acyclic Graphs and the do-Calculus</h2>
 
@@ -89,11 +90,11 @@
 
   <p>From a DAG plus the rules of <em>d-separation</em>, you can read off conditional independencies that the data should obey if the DAG is correct. More usefully, you can mechanically determine which sets of covariates suffice to identify a causal effect from observational data. Pearl's <strong>back-door criterion</strong> says: to estimate the effect of <em>A</em> on <em>Y</em>, find a set <em>L</em> that (a) blocks all paths from <em>A</em> to <em>Y</em> that begin with an arrow into <em>A</em>, and (b) contains no descendants of <em>A</em>. Conditioning on such an <em>L</em> identifies the causal effect &mdash; in the potential-outcomes language, it makes ignorability hold.</p>
 
-  <p>The <strong>do-calculus</strong> generalizes this to a complete algebra for translating queries about hypothetical interventions, written <code>P(Y | do(A=a))</code>, into expressions involving only observational quantities, whenever such a translation is possible. When it is not possible, the do-calculus tells you that too &mdash; which is itself valuable, because it directs you toward the additional data or design features you would need.</p>
+  <p>The <strong>do-calculus</strong> extends this into a complete set of rules. It turns questions about hypothetical interventions, written <code>P(Y | do(A=a))</code>, into expressions that use only observational quantities, whenever such a translation is possible. When it is not possible, the do-calculus tells you that too. That is useful in itself, because it points you toward the extra data or design features you would need.</p>
 
   <h2>Confounders, Mediators, Colliders</h2>
 
-  <p>The classification of "third variables" is where DAGs earn their keep, because the textbook advice to "control for everything you can measure" is not merely imperfect &mdash; it can make your estimate <em>worse</em>.</p>
+  <p>Sorting "third variables" into types is where DAGs earn their keep. The textbook advice to "control for everything you can measure" is not merely imperfect. It can make your estimate <em>worse</em>.</p>
 
   <p>A <strong>confounder</strong> is a common cause of treatment and outcome. Conditioning on a confounder removes a spurious back-door association and brings you closer to the causal effect.</p>
 
@@ -105,9 +106,9 @@
 
   <h3>A concrete collider example</h3>
 
-  <p>Suppose academic ability <em>A</em> and athletic ability <em>S</em> are independent in the general population. Both increase the probability of being admitted to an elite university (<em>U</em> = 1). Now sample only admitted students. Within that sample, <em>A</em> and <em>S</em> are <em>negatively</em> correlated: a student who got in despite mediocre academics probably has impressive athletics, and vice versa. The negative correlation is entirely an artifact of conditioning on the collider <em>U</em>. A naive analyst, controlling for "university attended" in a regression, would conclude that academic and athletic ability trade off &mdash; a finding generated by the analytic decision, not by any causal mechanism in the world.</p>
+  <p>Suppose academic ability <em>A</em> and athletic ability <em>S</em> are independent in the general population. Both raise the chance of being admitted to an elite university (<em>U</em> = 1). Now sample only admitted students. Within that sample, <em>A</em> and <em>S</em> are <em>negatively</em> correlated. A student who got in despite mediocre academics probably has impressive athletics, and vice versa. The negative correlation is entirely an artifact of conditioning on the collider <em>U</em>. Suppose a naive analyst controls for "university attended" in a regression. They would conclude that academic and athletic ability trade off. That finding comes from the analytic decision, not from any causal mechanism in the world.</p>
 
-  <p>The same structure underlies many famous puzzles: low-birthweight babies of smoking mothers appear to have lower mortality than low-birthweight babies of non-smoking mothers; hospitalized patients with disease X show inverse correlations between two of its causes; obese cardiovascular patients sometimes appear to live longer than non-obese ones. In each case, conditioning on a downstream selection variable (low birthweight, hospitalization, having the disease at all) opens a collider path. Drawing the DAG before running the regression is the only reliable way to avoid this trap.</p>
+  <p>The same structure underlies many famous puzzles. Low-birthweight babies of smoking mothers appear to have lower mortality than low-birthweight babies of non-smoking mothers. Among hospitalized patients with disease X, two of its causes show inverse correlations. Obese cardiovascular patients sometimes appear to live longer than non-obese ones. In each case, the analysis conditions on a downstream selection variable (low birthweight, hospitalization, having the disease at all). That opens a collider path. Drawing the DAG before running the regression is the only reliable way to avoid this trap.</p>
   <h2>Methods for Adjustment Under Ignorability</h2>
 
   <h3>Propensity score methods</h3>
@@ -116,13 +117,13 @@
 
   <p><strong>Propensity score matching (PSM)</strong> pairs each treated unit with one or more control units that have similar estimated propensity scores, then compares outcomes within matched pairs. <strong>Inverse probability of treatment weighting (IPTW)</strong> instead reweights the sample so that the treated and control groups have the same covariate distribution &mdash; treated units are weighted by <code>1/e(L)</code> and controls by <code>1/(1&minus;e(L))</code>. The weighted means recover the ATE.</p>
 
-  <p>Both methods rely on two assumptions: ignorability (the propensity score captures all confounding) and <strong>positivity</strong>, which requires that <code>0 &lt; e(L) &lt; 1</code> for every covariate stratum of interest. Positivity fails &mdash; sometimes silently &mdash; when there are subgroups in which treatment never occurs, or never fails to occur. Estimated weights of 50, 200, or 5000 are diagnostic of positivity violations and lead to estimates dominated by a handful of influential observations. The correct response is usually to redefine the target population to one in which positivity actually holds, not to truncate the weights and hope for the best.</p>
+  <p>Both methods rely on two assumptions. The first is ignorability: the propensity score captures all confounding. The second is <strong>positivity</strong>, which requires that <code>0 &lt; e(L) &lt; 1</code> for every covariate stratum of interest. In plain terms, units of every kind must have some chance of getting each treatment. Positivity fails, sometimes silently, when there are subgroups in which treatment never occurs, or always occurs. Estimated weights of 50, 200, or 5000 are a sign of positivity violations. They lead to estimates dominated by a handful of influential observations. The correct response is usually to redefine the target population to one in which positivity does hold. Truncating the weights and hoping for the best is not the fix.</p>
 
   <p>PSM has been criticized in recent years (King &amp; Nielsen, 2019) for inducing imbalance when matches are imperfect and for being sensitive to specification of the propensity model. Modern practice favors weighting, full matching, or doubly robust extensions over greedy nearest-neighbor matching.</p>
 
   <h3>Instrumental variables</h3>
 
-  <p>When you suspect unmeasured confounding, propensity score methods are not enough &mdash; they only adjust for what you measured. <strong>Instrumental variable (IV)</strong> methods exploit a different identification strategy: find a variable <em>Z</em> that affects treatment but is unrelated to the outcome except through treatment. Then variation in <em>Y</em> driven by <em>Z</em>'s influence on <em>A</em> identifies the causal effect, even in the presence of unmeasured confounders of <em>A</em> and <em>Y</em> (Angrist &amp; Pischke, 2009).</p>
+  <p>When you suspect unmeasured confounding, propensity score methods are not enough. They only adjust for what you measured. <strong>Instrumental variable (IV)</strong> methods identify the effect another way. Find a variable <em>Z</em> that affects treatment but is unrelated to the outcome except through treatment. Then the variation in <em>Y</em> that comes from <em>Z</em>'s influence on <em>A</em> identifies the causal effect. This works even when there are unmeasured confounders of <em>A</em> and <em>Y</em> (Angrist &amp; Pischke, 2009).</p>
 
   <p>An instrument must satisfy three assumptions:</p>
   <ol>
@@ -131,15 +132,15 @@
     <li><strong>Independence (or unconfoundedness of the instrument).</strong> <em>Z</em> is independent of the unmeasured confounders that bias the <em>A</em>&rarr;<em>Y</em> relationship.</li>
   </ol>
 
-  <p>Two-stage least squares (2SLS) is the workhorse estimator. Famous applications include using <strong>distance to college</strong> as an instrument for educational attainment when estimating returns to schooling (Card, 1995), and the entire field of <strong>Mendelian randomization</strong>, which uses germline genetic variants as instruments for modifiable exposures &mdash; a sensible strategy because alleles are randomized at meiosis and fixed before exposure occurs, plausibly satisfying independence and exclusion (Davey Smith &amp; Ebrahim, 2003).</p>
+  <p>Two-stage least squares (2SLS) is the workhorse estimator. One famous application uses <strong>distance to college</strong> as an instrument for educational attainment, to estimate the returns to schooling (Card, 1995). Another is the entire field of <strong>Mendelian randomization</strong>. It uses germline genetic variants (inherited DNA differences) as instruments for exposures that can be changed. This is a sensible strategy. Alleles are randomized at meiosis and fixed before exposure occurs, so they plausibly satisfy independence and exclusion (Davey Smith &amp; Ebrahim, 2003).</p>
 
-  <p>Under heterogeneous treatment effects, IV identifies not the ATE but the <strong>local average treatment effect (LATE)</strong> &mdash; the effect among <em>compliers</em>, those whose treatment status is shifted by the instrument (Imbens &amp; Angrist, 1994). This is a real estimand, but it is not the same as the population average, and reporting should make the distinction explicit.</p>
+  <p>When treatment effects differ from unit to unit, IV does not identify the ATE. It identifies the <strong>local average treatment effect (LATE)</strong>. This is the effect among <em>compliers</em>: those whose treatment status is shifted by the instrument (Imbens &amp; Angrist, 1994). The LATE is a legitimate estimand, but it is not the same as the population average. Reports should make the distinction explicit.</p>
 
   <h3>Regression discontinuity</h3>
 
-  <p>When treatment is assigned by a sharp cutoff on a continuous <strong>running variable</strong> &mdash; a test score, an income threshold, a birthdate &mdash; <strong>regression discontinuity design (RDD)</strong> exploits the fact that units just above and just below the cutoff are plausibly comparable on everything except treatment status. The discontinuity in mean outcomes at the cutoff identifies the local causal effect.</p>
+  <p>Sometimes treatment is assigned by a sharp cutoff on a continuous <strong>running variable</strong>, such as a test score, an income threshold, or a birthdate. <strong>Regression discontinuity design (RDD)</strong> uses the fact that units just above and just below the cutoff are plausibly comparable on everything except treatment status. The jump in mean outcomes at the cutoff identifies the local causal effect.</p>
 
-  <p>In a <strong>sharp</strong> RDD, treatment is a deterministic function of the running variable: every applicant scoring above the threshold receives the scholarship, none below. In a <strong>fuzzy</strong> RDD, the cutoff changes the <em>probability</em> of treatment but does not fully determine it &mdash; the cutoff is then used as an instrument and the analysis becomes a local 2SLS.</p>
+  <p>In a <strong>sharp</strong> RDD, the running variable fully decides treatment. Every applicant scoring above the threshold receives the scholarship, and none below do. In a <strong>fuzzy</strong> RDD, the cutoff changes the <em>probability</em> of treatment but does not fully determine it. The cutoff is then used as an instrument, and the analysis becomes a local 2SLS.</p>
 
   <p>RDD is among the most credible quasi-experimental designs precisely because its assumption &mdash; smooth potential outcomes at the cutoff &mdash; is local and weak. The principal validity threat is <em>manipulation</em> of the running variable: if applicants can game their score to land just above the threshold, the comparability argument collapses. The McCrary (2008) density test checks for suspicious bunching at the cutoff.</p>
 
@@ -147,21 +148,21 @@
 
   <p>When some units adopt a treatment at a particular point in time and others do not, <strong>difference-in-differences (DiD)</strong> identifies the causal effect by comparing the change in outcomes for the treated group to the change for the control group. The identifying assumption is <strong>parallel trends</strong>: in the absence of treatment, the treated and control groups would have evolved in parallel.</p>
 
-  <p>Parallel trends is partially probed by inspecting pre-treatment outcome trajectories, but the assumption proper concerns the unobserved counterfactual post-treatment trajectory and so cannot be tested directly. The most defensible DiD applications combine visual evidence of pre-period parallelism with a substantive argument for why post-period divergence would be implausible absent the policy change.</p>
+  <p>You can partly probe parallel trends by looking at outcome trends before treatment. But the assumption itself concerns the unobserved counterfactual trend after treatment, so it cannot be tested directly. The most defensible DiD studies combine two things. One is visual evidence that the groups moved in parallel before treatment. The other is a substantive argument for why divergence after treatment would be implausible without the policy change.</p>
 
-  <p>The classical two-period, two-group DiD has been extended to settings where treatment is rolled out across many units at staggered times. It turned out that the standard two-way fixed-effects estimator, when applied to such staggered designs, can be badly biased &mdash; sometimes returning the wrong sign &mdash; because already-treated units serve as controls for later-treated units, contaminating the comparison (Goodman-Bacon, 2021). The recent literature has produced a new generation of estimators that handle staggered adoption properly: <strong>Callaway and Sant'Anna (2021)</strong> proposed a framework based on group-time average treatment effects with flexible aggregation; <strong>Sun and Abraham (2021)</strong> developed an interaction-weighted estimator for event studies. These methods are now standard in empirical economics and should be the default whenever treatment timing varies across units.</p>
+  <p>The classical DiD has two periods and two groups. It has been extended to settings where treatment rolls out across many units at staggered times. In such staggered designs, it turned out that the standard two-way fixed-effects estimator can be badly biased, sometimes even returning the wrong sign. The reason is that already-treated units serve as controls for later-treated units, which contaminates the comparison (Goodman-Bacon, 2021). Recent work has produced a new generation of estimators that handle staggered adoption properly. <strong>Callaway and Sant'Anna (2021)</strong> proposed a framework built on group-time average treatment effects, with flexible aggregation. <strong>Sun and Abraham (2021)</strong> developed an interaction-weighted estimator for event studies. These methods are now standard in empirical economics. They should be the default whenever treatment timing varies across units.</p>
 
   <h3>G-computation and standardization</h3>
 
   <p><strong>G-computation</strong>, due to Robins (1986) and a cornerstone of Hern&aacute;n and Robins's (2020) <em>What If</em>, is in some ways the most direct adjustment method. Fit an outcome model <code>E[Y | A, L]</code>. Then for each individual in the sample, predict their outcome under each treatment value, holding their covariates fixed. Average those predictions to obtain the <em>standardized</em> mean under each treatment, and contrast them.</p>
 
-  <p>G-computation generalizes far beyond a simple covariate-adjusted regression. It handles time-varying treatments, time-varying confounders that are themselves affected by prior treatment, and complex dynamic regimes &mdash; settings in which conventional regression and even standard IPTW fail. The cost is dependence on a correctly specified outcome model, which is why doubly robust extensions are appealing.</p>
+  <p>G-computation reaches far beyond a simple covariate-adjusted regression. It handles time-varying treatments. It handles time-varying confounders that are themselves affected by earlier treatment. It also handles complex dynamic regimes. In these settings, conventional regression and even standard IPTW fail. The cost is that it depends on a correctly specified outcome model. That is why doubly robust extensions are appealing.</p>
 
   <h3>Doubly robust estimation: AIPW</h3>
 
-  <p>The <strong>augmented inverse probability weighted (AIPW)</strong> estimator combines a propensity model and an outcome model in a way that is consistent if <em>either</em> model is correctly specified. This <strong>double robustness</strong> property is genuinely useful: you do not have to bet on a single specification, and the estimator achieves the semiparametric efficiency bound when both models are correct.</p>
+  <p>The <strong>augmented inverse probability weighted (AIPW)</strong> estimator combines a propensity model and an outcome model. It is consistent if <em>either</em> model is correctly specified. This <strong>double robustness</strong> is useful in practice: you do not have to bet on a single specification. When both models are correct, the estimator also reaches the semiparametric efficiency bound. That is the lowest large-sample variance any regular estimator can reach in this setting.</p>
 
-  <p>The modern incarnation of doubly robust estimation is <strong>targeted maximum likelihood estimation (TMLE)</strong> and the closely related <strong>double/debiased machine learning</strong> framework (Chernozhukov et al., 2018). These methods plug flexible machine learning estimators &mdash; random forests, gradient-boosted trees, super learners &mdash; into the propensity and outcome components, then perform a debiasing step that recovers valid confidence intervals despite the use of high-variance learners. The result is a principled marriage of modern predictive modeling with the asymptotic guarantees of classical statistics.</p>
+  <p>The modern form of doubly robust estimation is <strong>targeted maximum likelihood estimation (TMLE)</strong>. A close relative is the <strong>double/debiased machine learning</strong> framework (Chernozhukov et al., 2018). These methods plug flexible machine learning estimators into the propensity and outcome parts. Examples include random forests, gradient-boosted trees, and super learners. Then they perform a debiasing step. That step recovers valid confidence intervals even though the learners have high variance. The result is a principled marriage of modern predictive modeling with the large-sample theory of classical statistics.</p>
 
   <h2>Sensitivity Analysis: Quantifying What You Cannot Test</h2>
 
@@ -169,19 +170,19 @@
 
   <h3>The E-value</h3>
 
-  <p>VanderWeele and Ding (2017) introduced the <strong>E-value</strong>, which has become the most widely adopted sensitivity metric in epidemiology and is increasingly used in psychology. The E-value is the minimum strength of association, measured as a risk ratio, that an unmeasured confounder would need to have with both the treatment and the outcome &mdash; above and beyond the measured covariates &mdash; to fully explain away the observed effect.</p>
+  <p>VanderWeele and Ding (2017) introduced the <strong>E-value</strong>. It has become the most widely adopted sensitivity metric in epidemiology, and psychology uses it more and more. The E-value answers one question. How strongly would an unmeasured confounder need to be associated with both the treatment and the outcome to fully explain away the observed effect? The answer is a minimum strength of association, measured as a risk ratio, above and beyond the measured covariates.</p>
 
   <p>An E-value of 1.5 means an unmeasured confounder would need to roughly 1.5-fold the risk of treatment <em>and</em> 1.5-fold the risk of outcome to nullify the result. An E-value of 4.0 demands a much more impressive lurking variable. Reporting an E-value reframes the conversation from "could there be unmeasured confounding?" (yes, always) to "is there plausibly an unmeasured confounder this strong?", which is a question reviewers, domain experts, and readers can substantively engage with.</p>
 
   <h3>Rosenbaum bounds</h3>
 
-  <p>For matched designs, <strong>Rosenbaum bounds</strong> (Rosenbaum, 2002) parameterize the degree to which two matched units could differ in their odds of treatment due to unmeasured factors, summarized by a sensitivity parameter &Gamma;. The bounds report how large &Gamma; can grow before the inferential conclusion (e.g., a significant treatment effect) ceases to hold across all configurations of unmeasured confounding consistent with that &Gamma;. A study robust to &Gamma; = 2 tolerates a doubling of the odds of treatment due to hidden bias; one that breaks at &Gamma; = 1.1 is fragile.</p>
+  <p>For matched designs, <strong>Rosenbaum bounds</strong> (Rosenbaum, 2002) use a sensitivity parameter &Gamma;. It sets how much two matched units could differ in their odds of treatment because of unmeasured factors. The bounds report how large &Gamma; can grow before the inferential conclusion (e.g., a significant treatment effect) stops holding. This covers every pattern of unmeasured confounding consistent with that &Gamma;. A study robust to &Gamma; = 2 tolerates a doubling of the odds of treatment due to hidden bias. One that breaks at &Gamma; = 1.1 is fragile.</p>
 
-  <p>Other useful tools include negative-control outcomes and exposures (Lipsitch et al., 2010), tipping-point analyses for individual covariates, and the <em>bias formulas</em> of VanderWeele and Arah (2011) that decompose how a confounder's strength on each side translates into bias.</p>
+  <p>Other useful tools include negative-control outcomes and exposures (Lipsitch et al., 2010). These are outcomes the treatment cannot cause, or exposures that cannot cause the outcome. There are also tipping-point analyses for individual covariates. Finally, the <em>bias formulas</em> of VanderWeele and Arah (2011) show how a confounder's strength on each side translates into bias.</p>
 
   <h2>An Honest Assessment</h2>
 
-  <p>Causal inference from observational data is not a magic trick that turns associations into causes. It is a disciplined practice of stating assumptions explicitly, deriving estimators that would be valid if those assumptions held, probing the assumptions where possible, and quantifying the consequences of their failure where it is not. Done well, it produces estimates that are credible enough to act on. Done poorly &mdash; with a regression that "controls for confounders" chosen by stepwise selection, no DAG, no positivity diagnostics, no sensitivity analysis &mdash; it produces something worse than agnosticism, because it dresses up assumption-laden guesses in the borrowed authority of statistical machinery.</p>
+  <p>Causal inference from observational data is not a magic trick that turns associations into causes. It is a disciplined practice. You state assumptions explicitly. You derive estimators that would be valid if those assumptions held. You probe the assumptions where possible, and you quantify the consequences of their failure where it is not. Done well, it produces estimates that are credible enough to act on. Done poorly, it produces something worse than agnosticism. Picture a regression that "controls for confounders" chosen by stepwise selection, with no DAG, no positivity diagnostics, and no sensitivity analysis. It dresses up assumption-laden guesses in the borrowed authority of statistical machinery.</p>
 
   <div class="callout">
     <div class="callout-title">The Practical Bottom Line</div>
@@ -190,7 +191,7 @@
 
   <h2>Try It in PsyStat Lab</h2>
 
-  <p>The <strong>Causal Inference</strong> module in PsyStat Lab walks you through observational designs end-to-end: encoding a DAG, selecting a sufficient adjustment set, estimating with IPTW or AIPW, fitting an IV or RDD or DiD specification (with Callaway&ndash;Sant'Anna for staggered adoption), and reporting an E-value alongside the point estimate. The point is not to make causal inference easy &mdash; it is not &mdash; but to make the disciplined version of it as accessible as the undisciplined version.</p>
+  <p>The <strong>Causal Inference</strong> module in PsyStat Lab walks you through observational designs from start to finish. You can encode a DAG and select a sufficient adjustment set. You can estimate with IPTW or AIPW, or fit an IV, RDD, or DiD specification (with Callaway&ndash;Sant'Anna for staggered adoption). You can also report an E-value alongside the point estimate. The point is not to make causal inference easy. It is not easy. The point is to make the disciplined version as accessible as the undisciplined version.</p>
 
   <p><a href="../landing.html#start">Get started free &rarr;</a></p>
 
@@ -230,7 +231,7 @@
 
 <footer>
   <p>&copy; 2026 Moonlit Social Labs.</p>
-  <div class="s-c73d4a7"><a href="../landing.html">Home</a><a href="../features.html">Features</a><a href="./">Blog</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a class="s-1d8e1b3" href="https://ko-fi.com/moonlitsociallabs" target="_blank" rel="noopener">&#9749; Support Us</a></div>
+  <div class="s-c73d4a7"><a href="../landing.html">Home</a><a href="../features.html">Features</a><a href="./">Blog</a><a href="../privacy.html">Privacy</a> &middot; <a href="accessibility.html">Accessibility</a><a href="../terms.html">Terms</a><a class="s-1d8e1b3" href="https://ko-fi.com/moonlitsociallabs" target="_blank" rel="noopener">&#9749; Support Us</a></div>
 </footer>
 <script src="/js/stat-backgrounds.js"></script>
 </body>
