@@ -63,7 +63,7 @@
   <!-- 1 -->
   <div class="section" id="introduction">
     <h2>1. Introduction</h2>
-    <p>PsyStat Lab ("we," "us," or "our") is committed to protecting the privacy of our users. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our mobile application, web application, and related services (collectively, the "Service").</p>
+    <p>PsyStat Lab ("we," "us," or "our") is committed to protecting the privacy of our users. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our web application (in a browser or added to your home screen), our website, and related services (collectively, the "Service").</p>
     <p>By using the Service, you consent to the data practices described in this Privacy Policy. If you do not agree with the practices described herein, please do not use the Service. This Privacy Policy should be read in conjunction with our <a href="terms.html">Terms of Service</a>.</p>
   </div>
 
@@ -74,7 +74,7 @@
     <blockquote class="s-665f527">
       <p class="s-8aa1f11">Statistical analyses in this study were conducted using PsyStat Lab (version <em>[insert app version from the citation your analysis produced]</em>). Raw participant data files were parsed on the researcher&rsquo;s device and were not transmitted to the vendor. For each analysis, only the numeric columns being tested were transmitted over TLS 1.2+ to the vendor&rsquo;s compute backend (Railway), which returned computed results and retained no dataset content after the request completed. <em>[If you turned on &ldquo;Compute in this browser&rdquo; in the web app, add: Analyses of the supported types ran entirely in the researcher&rsquo;s web browser and their data were not transmitted to the vendor.]</em> Analyses the researcher explicitly saved were stored in the researcher&rsquo;s vendor account (Supabase, row-level security, encrypted at rest by the provider) as numeric inputs, computed results, and any user-authored notes &mdash; never as raw participant rows.</p>
       <p class="s-8aa1f11">Where the researcher used the in-app AI assistant, the vendor transmitted a bounded context bundle to Anthropic (Claude API) consisting of test type, variable names, and result summaries from prior saved analyses, capped at approximately 8&nbsp;KB per prompt; raw participant rows were never included in this channel. Text-to-speech features, when used, transmitted only the plain-text string requested to be spoken to Modal (Kokoro TTS).</p>
-      <p class="s-08e8c55">Subprocessors involved in delivering the Service: Supabase (authentication and encrypted storage of saved analyses), Railway (transient statistical computation), Anthropic (AI assistant), Modal (optional text-to-speech), Vercel (web hosting), jsDelivr (delivery of the open-source in-browser statistics engine, only when &ldquo;Compute in this browser&rdquo; is on; no analysis data), Stripe and RevenueCat (billing), Google Analytics (aggregate page-view metrics for the marketing site and web app only), and Sentry (crash reports without analysis data). The vendor does not sell participant data, does not use participant data to train machine-learning models, and does not display advertising on any tier.</p>
+      <p class="s-08e8c55">Subprocessors involved in delivering the Service: Supabase (authentication and encrypted storage of saved analyses), Railway (transient statistical computation), Anthropic (AI assistant), Modal (optional text-to-speech), Vercel (web hosting), jsDelivr (delivery of the open-source in-browser statistics engine, only when &ldquo;Compute in this browser&rdquo; is on; no analysis data), Stripe (billing), Resend (account emails such as sign-up confirmation and password reset), Google Analytics (aggregate page-view metrics for the marketing site and web app only), and Sentry (crash reports without analysis data). The vendor does not sell participant data, does not use participant data to train machine-learning models, and does not display advertising on any tier.</p>
     </blockquote>
     <p class="s-96e3d64">If your institution requires a Business Associate Agreement (BAA) for HIPAA-covered data, please note that PsyStat is <strong class="s-9759ba6">not currently HIPAA-BAA covered</strong>; do not upload identifiable protected health information.</p>
   </div>
@@ -257,12 +257,6 @@
           <td><a href="https://www.anthropic.com/privacy" target="_blank" rel="noopener">anthropic.com/privacy</a></td>
         </tr>
         <tr>
-          <td><strong>RevenueCat</strong></td>
-          <td>Subscription and payment management</td>
-          <td>Purchase history, subscription status, anonymous user ID</td>
-          <td><a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener">revenuecat.com/privacy</a></td>
-        </tr>
-        <tr>
           <td><strong>Vercel</strong></td>
           <td>Web application hosting</td>
           <td>IP address, request metadata (standard web server logs)</td>
@@ -291,6 +285,12 @@
           <td>Text-to-speech for accessibility features (optional)</td>
           <td>The plain-text string you request to be spoken. Never analysis data or participant rows.</td>
           <td><a href="https://modal.com/legal/privacy" target="_blank" rel="noopener">modal.com/legal/privacy</a></td>
+        </tr>
+        <tr>
+          <td><strong>Resend</strong></td>
+          <td>Sends account emails: sign-up confirmation, password reset and sign-in links</td>
+          <td>Your email address and the content of the email</td>
+          <td><a href="https://resend.com/legal/privacy-policy" target="_blank" rel="noopener">resend.com/legal/privacy-policy</a></td>
         </tr>
         <tr>
           <td><strong>Formspree</strong></td>
@@ -359,7 +359,7 @@
       <li><strong>Encryption at rest</strong> — data stored in Supabase is encrypted at rest using AES-256.</li>
       <li><strong>Authentication security</strong> — passwords are hashed using bcrypt. We support and encourage the use of strong passwords.</li>
       <li><strong>Row-level security</strong> — Supabase row-level security policies ensure that users can only access their own data.</li>
-      <li><strong>Secure token storage</strong> — authentication tokens are stored using Expo SecureStore (mobile) or the browser's local storage for this site (web), which other websites cannot read; sessions expire and are refreshed automatically, and signing out removes the token and the app data saved on the device.</li>
+      <li><strong>Secure token storage</strong> — authentication tokens are stored in the browser's local storage for this site, which other websites cannot read; sessions expire and are refreshed automatically, and signing out removes the token and the app data saved on the device.</li>
       <li><strong>Regular security reviews</strong> — we periodically review our security practices and update them as needed.</li>
     </ul>
     <p>While we strive to use commercially acceptable means to protect your data, no method of electronic transmission or storage is 100% secure, and we cannot guarantee absolute security.</p>
@@ -432,9 +432,9 @@
     <p>The PsyStat Lab web application may use the following tracking technologies:</p>
     <ul>
       <li><strong>Essential cookies</strong> — required for authentication and session management. These cannot be disabled.</li>
-      <li><strong>Analytics cookies</strong> — used by Google Analytics to understand aggregate usage of the marketing site and web app. These are anonymized and can be disabled in your browser settings.</li>
+      <li><strong>Analytics cookies</strong> — used by Google Analytics to understand aggregate usage of the marketing site and web app. They are set only if you choose Accept in our cookie banner; if you choose Reject, Google Analytics is not loaded. You can also block them in your browser settings.</li>
     </ul>
-    <p>We do not use advertising cookies. The mobile application uses AsyncStorage for local data persistence and does not use cookies.</p>
+    <p>We do not use advertising cookies. The app also saves your settings and unsaved work in your browser's local storage on your device.</p>
   </div>
 
   <!-- 13 -->

@@ -76,7 +76,7 @@
 
   <p class="s-87c96c2"><code>FWER = 1 &minus; (1 &minus; &alpha;)<sup><em>k</em></sup></code></p>
 
-  <p>For &alpha; = .05 and <em>k</em> = 20 tests, this gives 1 &minus; .95<sup>20</sup> &asymp; <strong>0.642</strong>. A researcher who runs twenty independent tests on null data has roughly a 64% chance of finding at least one "significant" effect. At <em>k</em> = 100 the probability climbs above 99%. The nominal &alpha; protects an individual test, not a study; the gap between those two guarantees is the multiple comparisons problem in its purest form.</p>
+  <p>For &alpha; = .05 and <em>k</em> = 20 tests, this gives 1 &minus; .95<sup>20</sup> &asymp; <strong>0.642</strong>. A researcher who runs twenty independent tests on null data has roughly a 64% chance of finding at least one "significant" effect. At <em>k</em> = 100 the probability climbs above 99%. The nominal &alpha; protects an individual test, not a study; the gap between those two kinds of protection is the multiple comparisons problem in its purest form.</p>
 
   <p>This much has been known since at least the 1930s, when Bonferroni worked on his inequality (Bonferroni, 1936). What has changed over the last fifteen years is the recognition that the relevant <em>k</em> is rarely the number of tests a researcher reports. It is the number of tests that <em>could have been reported</em> given the choices the data invited.</p>
 
@@ -84,9 +84,9 @@
 
   <h3>The Bonferroni correction</h3>
 
-  <p>The classical fix attributed to Bonferroni (and popularized by Dunn, 1961) is to test each of the <em>k</em> hypotheses at the more stringent threshold &alpha;/<em>k</em>. By Boole's inequality, this guarantees FWER &le; &alpha; regardless of dependence structure among the tests. It is the most conservative and most general correction available, and that is both its strength and its weakness.</p>
+  <p>The classical fix attributed to Bonferroni (and popularized by Dunn, 1961) is to test each of the <em>k</em> hypotheses at the more stringent threshold &alpha;/<em>k</em>. By Boole's inequality, this keeps FWER &le; &alpha; regardless of dependence structure among the tests. It is the most conservative and most general correction available, and that is both its strength and its weakness.</p>
 
-  <p>Why too conservative? Three reasons. First, Boole's inequality is loose when tests are positively correlated &mdash; common in psychology, where outcome measures often share method variance. Second, the correction treats every comparison as equally interesting, ignoring prior plausibility or theoretical structure. Third, and most importantly, it controls the wrong quantity for many research questions. A behavioral geneticist scanning 500,000 SNPs for association with depression does not want a 5% chance of <em>any</em> false positive across the entire genome; she wants to know what proportion of her flagged loci are spurious. Bonferroni answers the first question; in answering it strictly, it leaves nearly every real signal undetected.</p>
+  <p>Why too conservative? Three reasons. First, Boole's inequality is loose when tests are positively correlated &mdash; common in psychology, where outcome measures often share method variance. Second, the correction treats every comparison as equally interesting, ignoring prior plausibility or theoretical structure. Third, and most importantly, it controls the wrong quantity for many research questions. A behavioral geneticist scanning 500,000 SNPs for association with depression does not want a 5% chance of <em>any</em> false positive across the entire genome; she wants to know what proportion of her flagged loci are spurious. Bonferroni answers the first question; in answering it strictly, it misses nearly every true signal.</p>
 
   <h3>Holm's step-down procedure</h3>
 
@@ -141,7 +141,7 @@
     <li><strong>Condition flexibility.</strong> Dropping experimental conditions that give unwanted results.</li>
   </ol>
 
-  <p>Their famous demonstration showed that, with these four flexibilities combined, two truly null variables could "predict" listening to the Beatles' <em>When I'm Sixty-Four</em> made participants 1.5 years younger. The point was not that the finding was real but that the analytic pipeline could manufacture comparable absurdities at will.</p>
+  <p>In their best-known demonstration, they used these flexibilities to "show" that listening to the Beatles' <em>When I'm Sixty-Four</em> made participants about 1.5 years younger, which is impossible. The point was not the finding itself. It was that standard analysis choices could produce absurd results like this at will.</p>
 
   <h2>When to Correct &mdash; and When Not To</h2>
 

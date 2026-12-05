@@ -114,7 +114,7 @@
 
   <h2>3. Three-Level and Cross-Classified Designs</h2>
 
-  <p>Real data are rarely two-level. Students sit in classrooms within schools (three levels), and a student may move classrooms across grades (cross-classified across teachers). The framework extends naturally:</p>
+  <p>Data in practice are rarely two-level. Students sit in classrooms within schools (three levels), and a student may move classrooms across grades (cross-classified across teachers). The framework extends naturally:</p>
 
   <p><code>lmer(score ~ poverty + (1 | school/classroom), data = d)</code></p>
 
@@ -220,7 +220,7 @@
 
   <div class="callout">
     <div class="callout-title">Practical Workflow</div>
-    <p>Fit an empty (intercept-only) model first to estimate the ICC. If it is meaningful (say, &gt; 0.05) or your cluster sizes are large, proceed with a mixed model. Add fixed effects, then random slopes for any predictor whose effect could plausibly vary across clusters. Watch for singular fits and simplify the random structure principled when warned. Use REML for final reporting, ML for likelihood-ratio comparisons of fixed effects, and a small-sample correction (Kenward&ndash;Roger, Satterthwaite) when clusters are few.</p>
+    <p>Fit an empty (intercept-only) model first to estimate the ICC. If it is large enough to matter (say, &gt; 0.05) or your cluster sizes are large, proceed with a mixed model. Add fixed effects, then random slopes for any predictor whose effect could plausibly vary across clusters. Watch for singular fits and simplify the random structure one step at a time when warned. Use REML for final reporting, ML for likelihood-ratio comparisons of fixed effects, and a small-sample correction (Kenward&ndash;Roger, Satterthwaite) when clusters are few.</p>
   </div>
 
   <h2>Try It in PsyStat Lab</h2>
