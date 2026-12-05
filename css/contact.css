@@ -1,0 +1,27 @@
+/* Contact page form (contact.html). Layout and colours come from privacy.css. */
+.contact-form { display: flex; flex-direction: column; gap: 6px; max-width: 640px; }
+.contact-form label { font-weight: 600; font-size: .95rem; margin-top: 12px; color: var(--text); }
+.contact-form .optional { font-weight: 400; color: var(--text3); }
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+  width: 100%; padding: 12px 14px; border-radius: 10px;
+  border: 1px solid var(--border); background: var(--elevated); color: var(--text);
+  font: inherit; font-size: 1rem; line-height: 1.5;
+}
+.contact-form textarea { resize: vertical; min-height: 160px; }
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus { outline: 2px solid var(--primary); outline-offset: 1px; border-color: var(--primary); }
+.contact-form button {
+  margin-top: 18px; align-self: flex-start; padding: 12px 26px; border: 0; border-radius: 10px;
+  background: var(--primary); color: #fff; font: inherit; font-weight: 700; cursor: pointer;
+}
+.contact-form button:hover { filter: brightness(1.1); }
+.contact-form button:disabled { opacity: .6; cursor: default; }
+.contact-form .topic-hint { color: var(--text2); font-size: .9rem; margin-top: 4px; }
+.contact-form .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.contact-status { min-height: 1.5em; margin-top: 10px; font-weight: 600; }
+.contact-status.ok { color: #34D399; }
+.contact-status.err { color: #F87171; }
+.form-note { color: var(--text3); font-size: .9rem; margin-top: 18px; }

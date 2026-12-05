@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<title>Contact — PsyStat Lab</title>
+<meta name="description" content="Contact PsyStat Lab: support, feedback, privacy and data requests, account deletion, security reports, and educator pilots.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://psystat-lab.dev/contact.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Contact — PsyStat Lab">
+<meta property="og:description" content="Send PsyStat Lab a message: support, feedback, privacy requests and more.">
+<meta property="og:url" content="https://psystat-lab.dev/contact.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Contact — PsyStat Lab">
+<link rel="stylesheet" href="/css/privacy.css">
+<link rel="stylesheet" href="/css/inline.css">
+<link rel="stylesheet" href="/css/contact.css">
+</head>
+<body>
+<canvas data-stat-bg="ridgeline" data-dim="0.72"></canvas>
+
+<nav>
+  <div class="inner">
+    <a href="landing.html" class="logo">
+      <div class="logo-icon">P</div>
+      PsyStat Lab<span class="s-ab60951">BETA</span>
+    </a>
+    <div class="links">
+      <a href="landing.html">Home</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+    </div>
+  </div>
+</nav>
+
+<main class="page">
+  <h1 class="page-title">Contact us</h1>
+  <p class="page-subtitle">Questions, problems, ideas or requests: send them here and we&rsquo;ll reply by email.</p>
+
+  <div class="section">
+    <form id="contactForm" class="contact-form" action="https://formspree.io/f/mlgojadk" method="POST">
+      <input type="hidden" name="_subject" id="contactSubject" value="PsyStat Lab — Contact">
+      <input type="hidden" name="source" value="contact page">
+
+      <label for="contactTopic">What is it about?</label>
+      <select id="contactTopic" name="topic" required>
+        <option value="general">General question</option>
+        <option value="support">Help using PsyStat Lab</option>
+        <option value="feedback">Feedback or a feature idea</option>
+        <option value="billing">Billing or a refund</option>
+        <option value="privacy">Privacy or a data request (access, correction, export)</option>
+        <option value="deletion">Account deletion</option>
+        <option value="security">Security report or suspected account misuse</option>
+        <option value="accessibility">Accessibility</option>
+        <option value="educators">Educator pilot or classroom use</option>
+        <option value="correction">Correction to something on our site</option>
+        <option value="terms">Terms of Service question</option>
+        <option value="testimonial">Happy to be quoted (testimonial)</option>
+        <option value="press">Press, partnership or research collaboration</option>
+      </select>
+      <p class="topic-hint" id="topicHint" hidden></p>
+
+      <label for="contactName">Your name <span class="optional">(optional)</span></label>
+      <input type="text" id="contactName" name="name" autocomplete="name" maxlength="200">
+
+      <label for="contactEmail">Your email, so we can reply</label>
+      <input type="email" id="contactEmail" name="email" autocomplete="email" required maxlength="320">
+
+      <label for="contactMessage">Message</label>
+      <textarea id="contactMessage" name="message" rows="8" required maxlength="5000"></textarea>
+
+      <!-- Spam trap: people never see or fill this field. -->
+      <div class="hp" aria-hidden="true">
+        <label for="contactGotcha">Leave this empty</label>
+        <input type="text" id="contactGotcha" name="_gotcha" tabindex="-1" autocomplete="off">
+      </div>
+
+      <button type="submit" id="contactSubmit">Send message</button>
+      <p class="contact-status" id="contactStatus" role="status" aria-live="polite"></p>
+    </form>
+    <p class="form-note">Messages are delivered through Formspree, our form service (see the <a href="privacy.html#third-party">Privacy Policy</a>). Please don&rsquo;t include passwords, payment card numbers or research data in your message.</p>
+  </div>
+</main>
+
+<footer>
+  <p>&copy; 2026 Moonlit Social Labs. All rights reserved. &middot; <a href="terms.html">Terms</a> &middot; <a href="privacy.html">Privacy</a> &middot; <a href="landing.html">Home</a> &middot; <a href="about.html">About</a></p>
+</footer>
+
+<script src="/js/contact.js"></script>
+<script src="/js/stat-backgrounds.js"></script>
+</body>
+</html>
