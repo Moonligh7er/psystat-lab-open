@@ -254,6 +254,24 @@ class TestBayesianAdvanced:
         assert "best_model" in data
         assert len(data["models"]) == 2
 
+    def test_ppc_replicates_match_data_size(self):
+        """Replicated datasets must be the size of the data, or min/max p-values are biased
+        towards 0 and 1 and well-fitting small samples get flagged as poor fits."""
+        import numpy as np
+        data = np.random.RandomState(3).normal(10, 2, 20).tolist()
+        res = client.post("/api/bayesian-advanced/posterior-predictive",
+                          json={"data": data, "n_simulations": 2000, "seed": 1})
+        assert res.status_code == 200
+        out = res.json()
+        assert out["replicate_size"] == 20
+        for stat in ("min", "max"):
+            assert 0.05 < out["bayesian_p_values"][stat]["bayesian_p"] < 0.95
+        assert out["model_adequate"] is True
+        # An explicit size still works (and is reported)
+        res2 = client.post("/api/bayesian-advanced/posterior-predictive",
+                           json={"data": data, "n_samples": 50, "n_simulations": 100, "seed": 1})
+        assert res2.json()["replicate_size"] == 50
+
 
 # ── SEM ───────────────────────────────────────────────────────────────
 

@@ -33,7 +33,9 @@ class BayesModelCompareRequest(BaseModel):
 class PosteriorPredictiveRequest(BaseModel):
     data: list[float]
     model: str = "normal"
-    n_samples: int = Field(1000, ge=1, le=MAX_PPC_SAMPLES)
+    # Size of each replicated dataset. Leave empty to match the observed data, which is
+    # what a posterior predictive check needs (min/max/sd comparisons depend on n).
+    n_samples: int | None = Field(None, ge=1, le=MAX_PPC_SAMPLES)
     n_simulations: int = Field(500, ge=1, le=MAX_RESAMPLES)
     seed: int | None = None
 
@@ -348,7 +350,8 @@ def posterior_predictive_check(req: PosteriorPredictiveRequest):
     data = np.array(req.data)
     if len(data) < 2:
         raise HTTPException(400, "Need at least 2 observations.")
-    check_work(req.n_simulations * req.n_samples, MAX_RESAMPLE_WORK,
+    rep_n = req.n_samples or len(data)
+    check_work(req.n_simulations * rep_n, MAX_RESAMPLE_WORK,
                f"Too many simulated values: n_simulations x n_samples must not exceed {MAX_RESAMPLE_WORK:,}.")
 
     rng = np.random.RandomState(req.seed)
@@ -369,7 +372,7 @@ def posterior_predictive_check(req: PosteriorPredictiveRequest):
             # Draw mu from posterior
             mu = rng.normal(x_bar, sigma / np.sqrt(n))
             # Generate replicated data
-            y_rep = rng.normal(mu, sigma, req.n_samples)
+            y_rep = rng.normal(mu, sigma, rep_n)
 
             test_stats["mean"].append(float(y_rep.mean()))
             test_stats["std"].append(float(y_rep.std()))
@@ -401,6 +404,7 @@ def posterior_predictive_check(req: PosteriorPredictiveRequest):
         return {
             "model": req.model,
             "n_simulations": req.n_simulations,
+            "replicate_size": int(rep_n),
             "test_statistics": test_stats,
             "bayesian_p_values": p_values,
             "model_adequate": all_adequate,

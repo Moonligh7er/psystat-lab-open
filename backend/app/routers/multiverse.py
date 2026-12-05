@@ -5,7 +5,7 @@ finding is across the full specification space.
 from __future__ import annotations
 import math
 from itertools import product
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Union
 import numpy as np
 import pandas as pd
 from fastapi import APIRouter, HTTPException
@@ -28,7 +28,8 @@ class DecisionPoint(BaseModel):
     options: List[Dict[str, Any]] = Field(..., max_length=MAX_OPTIONS)
 
 class MultiverseRequest(BaseModel):
-    data: Dict[str, List[float]]
+    # Numbers, or text labels for a grouping column (t-test / ANOVA groups such as "A", "B").
+    data: Dict[str, List[Union[float, str, None]]]
     dv: str; iv: str
     covariates: Optional[List[str]] = None
     test_type: str  # "t-test", "correlation", "regression", "anova"
@@ -97,6 +98,27 @@ def _apply_transform(df: pd.DataFrame, col: str, method: str) -> pd.DataFrame:
 def _pooled_sd(g1, g2):
     return np.sqrt(((len(g1)-1)*g1.std()**2 + (len(g2)-1)*g2.std()**2) / (len(g1)+len(g2)-2))
 
+BOOTSTRAP_RESAMPLES = 200
+
+
+def _welch_anova(groups):
+    """Welch's one-way ANOVA (Welch, 1951); returns (F, p) or (None, None)."""
+    k = len(groups)
+    n = np.array([len(g) for g in groups], float)
+    m = np.array([g.mean() for g in groups])
+    v = np.array([g.var(ddof=1) for g in groups])
+    if np.any(v <= 0): return None, None
+    w = n / v
+    W = w.sum()
+    mw = (w * m).sum() / W
+    a = (w * (m - mw) ** 2).sum() / (k - 1)
+    tmp = ((1 - w / W) ** 2 / (n - 1)).sum()
+    b = 1 + 2 * (k - 2) / (k ** 2 - 1) * tmp
+    F = a / b
+    df2 = (k ** 2 - 1) / (3 * tmp)
+    return float(F), float(sp_stats.f.sf(F, k - 1, df2))
+
+
 def _run_test(df, dv, iv, covariates, test_type, variant="default"):
     """Run the statistical test; return dict with stat/p/es/n or None."""
     try:
@@ -107,7 +129,8 @@ def _run_test(df, dv, iv, covariates, test_type, variant="default"):
             if len(g1) < 2 or len(g2) < 2: return None
             if variant == "mann_whitney":
                 stat, p = sp_stats.mannwhitneyu(g1, g2, alternative="two-sided")
-                es = 1 - (2*stat)/(len(g1)*len(g2))
+                # Rank-biserial r, signed like Cohen's d (positive when group 1 scores higher).
+                es = (2*stat)/(len(g1)*len(g2)) - 1
             else:
                 eq = variant != "welch"
                 stat, p = sp_stats.ttest_ind(g1, g2, equal_var=eq)
@@ -117,26 +140,55 @@ def _run_test(df, dv, iv, covariates, test_type, variant="default"):
         elif test_type == "correlation":
             common = df[[iv, dv]].dropna()
             if len(common) < 3: return None
-            r, p = sp_stats.pearsonr(common[iv], common[dv])
+            if variant == "spearman":
+                r, p = sp_stats.spearmanr(common[iv], common[dv])
+            elif variant == "kendall":
+                r, p = sp_stats.kendalltau(common[iv], common[dv])
+            else:
+                r, p = sp_stats.pearsonr(common[iv], common[dv])
             return {"stat": r, "p": p, "es": r, "n": len(common)}
         elif test_type == "regression":
             cols = [iv] + (covariates or [])
             sub = df[[dv]+cols].dropna()
             if len(sub) < len(cols)+2: return None
-            X = sm.add_constant(sub[cols]); model = sm.OLS(sub[dv], X).fit()
+            X = sm.add_constant(sub[cols])
+            # Robust SE: HC3 heteroscedasticity-consistent standard errors (same slope).
+            model = sm.OLS(sub[dv], X).fit(cov_type="HC3") if variant == "robust" else sm.OLS(sub[dv], X).fit()
             beta = model.params.get(iv, model.params.iloc[1])
             p = model.pvalues.get(iv, model.pvalues.iloc[1])
+            stat = float(model.fvalue)
+            if variant == "bootstrap":
+                # Case-resampling bootstrap of the slope; two-sided percentile p-value.
+                rng = np.random.RandomState(0)
+                y, Xv = sub[dv].to_numpy(float), X.to_numpy(float)
+                j = list(X.columns).index(iv) if iv in X.columns else 1
+                betas = []
+                for _ in range(BOOTSTRAP_RESAMPLES):
+                    idx = rng.randint(0, len(y), len(y))
+                    coef, *_ = np.linalg.lstsq(Xv[idx], y[idx], rcond=None)
+                    betas.append(coef[j])
+                betas = np.asarray(betas)
+                p = float(min(1.0, 2 * min(np.mean(betas <= 0), np.mean(betas >= 0))))
+                stat = float(model.tvalues.get(iv, model.tvalues.iloc[1]))
             es = beta*(sub[iv].std()/sub[dv].std()) if sub[dv].std() > 0 else 0
-            return {"stat": float(model.fvalue), "p": float(p), "es": float(es), "n": len(sub)}
+            return {"stat": stat, "p": float(p), "es": float(es), "n": len(sub)}
         elif test_type == "anova":
             groups = [g[dv].dropna().values for _, g in df.groupby(iv)]
             groups = [g for g in groups if len(g) >= 2]
             if len(groups) < 2: return None
-            stat, p = sp_stats.f_oneway(*groups)
             grand = np.concatenate(groups)
             ssb = sum(len(g)*(g.mean()-grand.mean())**2 for g in groups)
             sst = np.sum((grand-grand.mean())**2)
-            return {"stat": stat, "p": p, "es": ssb/sst if sst > 0 else 0, "n": len(grand)}
+            es = ssb/sst if sst > 0 else 0   # eta-squared
+            if variant == "kruskal":
+                stat, p = sp_stats.kruskal(*groups)
+                es = stat / (len(grand) - 1)   # epsilon-squared (rank-based, eta-squared scale)
+            elif variant == "welch":
+                stat, p = _welch_anova(groups)
+                if stat is None: return None
+            else:
+                stat, p = sp_stats.f_oneway(*groups)
+            return {"stat": stat, "p": p, "es": es, "n": len(grand)}
     except Exception:
         return None
     return None
@@ -155,12 +207,25 @@ def run_multiverse(req: MultiverseRequest):
     if n_specs > MAX_SPECIFICATIONS:
         raise too_large(f"Too many specifications ({n_specs:,}); the maximum is {MAX_SPECIFICATIONS:,}.")
     n_rows = max((len(v) for v in req.data.values()), default=0)
-    if n_specs * max(n_rows, 1) > MAX_RESAMPLE_WORK:
+    uses_bootstrap = any(o.get("method", o.get("value")) == "bootstrap"
+                         for d in req.decisions if d.name == "test_variant" for o in d.options)
+    if n_specs * max(n_rows, 1) * (BOOTSTRAP_RESAMPLES if uses_bootstrap else 1) > MAX_RESAMPLE_WORK:
         raise too_large(f"This multiverse is too large: specifications x rows must be at most {MAX_RESAMPLE_WORK:,}.")
     try:
         df_base = pd.DataFrame(req.data)
     except ValueError:
         raise HTTPException(422, "All data columns must have the same length.")
+    # Every column except a t-test / ANOVA grouping column must be numeric.
+    numeric_cols = [c for c in df_base.columns if not (c == req.iv and req.test_type in ("t-test", "anova"))]
+    for c in numeric_cols:
+        conv = pd.to_numeric(df_base[c].replace("", np.nan), errors="coerce")
+        if conv.notna().sum() < df_base[c].replace("", np.nan).notna().sum():
+            if c in (req.dv, req.iv) or c in (req.covariates or []):
+                what = "outcome (DV)" if c == req.dv else "predictor (IV)" if c == req.iv else "covariate"
+                raise HTTPException(422, f"The {what} column '{_short(c)}' must contain numbers"
+                                         + (" (text group labels only work with the t-test or ANOVA)." if c == req.iv else "."))
+            continue  # an unused text column (e.g. a subgroup label) is left as it is
+        df_base[c] = conv
     decision_names = [d.name for d in req.decisions]
     combos = list(product(*[d.options for d in req.decisions]))
     results: List[Dict[str, Any]] = []

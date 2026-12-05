@@ -447,9 +447,6 @@ let activeCategory = "All";
 let searchQuery = "";
 
 // ── Count methods ──────────────────────────────────────────────────
-const totalMethods = FEATURES.reduce((sum, f) => sum + f.methods.length, 0);
-document.getElementById("methodCount").textContent = totalMethods + "+";
-document.getElementById("moduleCount").textContent = FEATURES.length;
 
 // ── Render category tabs ───────────────────────────────────────────
 const tabsContainer = document.getElementById("categoryTabs");
@@ -494,8 +491,7 @@ const countEl = document.getElementById("searchCount");
 
 function renderCards() {
   const filtered = getFiltered();
-  const methodTotal = filtered.reduce((s, f) => s + f.methods.length, 0);
-  countEl.textContent = `Showing ${filtered.length} module${filtered.length !== 1 ? "s" : ""} with ${methodTotal} methods`;
+  countEl.textContent = `Showing ${filtered.length} of ${FEATURES.length} entries`;
 
   grid.innerHTML = "";
 
@@ -517,7 +513,7 @@ function renderCards() {
           <div class="card-cat">${f.category}</div>
         </div>
       </div>
-      <div class="card-method-count">${f.methods.length} method${f.methods.length !== 1 ? "s" : ""}</div>
+      <div class="card-method-count">${f.methods.length} feature${f.methods.length !== 1 ? "s" : ""}</div>
       <div class="card-plain">${f.plain}</div>
       <button class="card-toggle" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>

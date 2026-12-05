@@ -470,7 +470,7 @@ def dual_framework(req: DualFrameworkRequest):
     """Run both frequentist and Bayesian analysis on the same data."""
     test = req.test_type.lower()
 
-    if test == "t-test":
+    if test in ("t-test", "ttest", "t_test"):   # the app's Dual Framework panel sends "ttest"
         return _dual_ttest(req)
     elif test == "correlation":
         return _dual_correlation(req)

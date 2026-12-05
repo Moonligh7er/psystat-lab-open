@@ -402,9 +402,6 @@ let activeCategory = "All";
 let searchQuery = "";
 
 // ── Count methods ──────────────────────────────────────────────────
-const totalMethods = FEATURES.reduce((sum, f) => sum + f.methodCount, 0);
-document.getElementById("methodCount").textContent = totalMethods + "+";
-document.getElementById("moduleCount").textContent = FEATURES.length;
 
 // ── Render category tabs ───────────────────────────────────────────
 const tabsContainer = document.getElementById("categoryTabs");
@@ -447,8 +444,7 @@ const countEl = document.getElementById("searchCount");
 
 function renderCards() {
   const filtered = getFiltered();
-  const methodTotal = filtered.reduce((s, f) => s + f.methodCount, 0);
-  countEl.textContent = "Showing " + filtered.length + " module" + (filtered.length !== 1 ? "s" : "") + " with " + methodTotal + " methods";
+  countEl.textContent = "Showing " + filtered.length + " of " + FEATURES.length + " entries";
 
   grid.innerHTML = "";
 
@@ -469,7 +465,7 @@ function renderCards() {
         '<div class="card-cat">' + f.category + '</div>' +
       '</div>' +
     '</div>' +
-    '<div class="card-method-count">' + f.methodCount + ' method' + (f.methodCount !== 1 ? 's' : '') + '</div>' +
+    '<div class="card-method-count">' + f.methodCount + ' feature' + (f.methodCount !== 1 ? 's' : '') + '</div>' +
     '<div class="card-plain">' + f.plain + '</div>';
 
     grid.appendChild(card);
